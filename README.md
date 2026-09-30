@@ -18,5 +18,17 @@ Adds go to the cart only; checkout happens in the King Soopers app. The public A
 ## Adding a module
 Create `modules/<name>/__init__.py` with `register(mcp)`, prefix tool names, add it to `MODULES` in `server.py`.
 
-## Deploy (Phase 4, not finished)
-`fly.toml` and `Dockerfile` are ready, but **endpoint auth is not implemented yet**; do not deploy publicly until it is.
+## Deploy (Fly.io)
+Live at `https://your-fly-app.fly.dev` (app `your-fly-app`, Dallas, 1 GB volume at `/data`).
+
+- **Endpoint auth:** single-owner OAuth 2.1 (`auth_provider.py`). Claude registers via DCR, only
+  `https://claude.ai/api/mcp/auth_callback` is an allowed redirect, and you approve on `/login` with `OWNER_PASSWORD`.
+  Tokens are hashed in SQLite; refresh tokens rotate; 5 bad passwords lock login for 15 minutes.
+- **Secrets** (`fly secrets set`): `KROGER_CLIENT_ID`, `KROGER_CLIENT_SECRET`, `KROGER_ZIP`, `TOKEN_ENCRYPTION_KEY`, `OWNER_PASSWORD`.
+  Non-secret config (`PUBLIC_URL`, `KROGER_REDIRECT_URI`) lives in `fly.toml`.
+- **Deploy:** `fly deploy --ha=false`
+- **Kroger app registration** must list both `http://localhost:8000/callback` and `https://your-fly-app.fly.dev/callback`.
+- **Connect Claude:** claude.ai -> Settings -> Connectors -> Add custom connector -> `https://your-fly-app.fly.dev/mcp`, then enter the owner password.
+- **First use:** set the store, then run `kroger_auth_status` and open the login link once (local and cloud keep separate tokens, preferences and history).
+
+Run `uv run pytest` before deploying.
