@@ -1,0 +1,59 @@
+"""Entrypoint: builds the MCP app, registers modules, picks the transport."""
+import logging
+import sys
+
+from mcp.server.auth.settings import AuthSettings, ClientRegistrationOptions
+from mcp.server.mcpserver import MCPServer
+from starlette.requests import Request
+from starlette.responses import PlainTextResponse
+
+import config
+from auth_provider import SCOPE, OwnerOAuthProvider
+from modules import kroger
+
+logging.basicConfig(level=logging.INFO, stream=sys.stderr, format="%(asctime)s %(name)s %(levelname)s %(message)s")
+
+MODULES = [kroger]
+INSTRUCTIONS = (
+    "Household helper. kroger_* tools search King Soopers products and add them to the user's cart. "
+    "Cart adds are not orders; the user checks out in the King Soopers app."
+)
+
+
+def build(remote: bool = False) -> MCPServer:
+    if not remote:
+        mcp = MCPServer("household", instructions=INSTRUCTIONS)
+    else:
+        if not config.PUBLIC_URL.startswith("https://") or not config.OWNER_PASSWORD:
+            raise SystemExit("Remote mode needs PUBLIC_URL (https://...) and OWNER_PASSWORD")
+        provider = OwnerOAuthProvider(config.OWNER_PASSWORD, config.OAUTH_ALLOWED_REDIRECTS)
+        mcp = MCPServer(
+            "household",
+            instructions=INSTRUCTIONS,
+            auth_server_provider=provider,
+            auth=AuthSettings(
+                issuer_url=config.PUBLIC_URL,
+                resource_server_url=f"{config.PUBLIC_URL}/mcp",
+                validate_token_resource=False,
+                required_scopes=[SCOPE],
+                client_registration_options=ClientRegistrationOptions(
+                    enabled=True, valid_scopes=[SCOPE], default_scopes=[SCOPE]),
+            ),
+        )
+        mcp.custom_route("/login", methods=["GET"])(provider.login_get)
+        mcp.custom_route("/login", methods=["POST"])(provider.login_post)
+
+    @mcp.custom_route("/health", methods=["GET"])
+    async def health(request: Request) -> PlainTextResponse:
+        return PlainTextResponse("ok")
+
+    for m in MODULES:
+        m.register(mcp)
+    return mcp
+
+
+if __name__ == "__main__":
+    if config.MCP_TRANSPORT == "stdio":
+        build().run("stdio")
+    else:
+        build(remote=True).run("streamable-http", host=config.HOST, port=config.PORT)

@@ -1,0 +1,31 @@
+"""Environment-driven configuration."""
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+DATA_DIR = Path(os.environ.get("DATA_DIR", "./data")).resolve()
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+KROGER_CLIENT_ID = os.environ.get("KROGER_CLIENT_ID", "")
+KROGER_CLIENT_SECRET = os.environ.get("KROGER_CLIENT_SECRET", "")
+KROGER_REDIRECT_URI = os.environ.get("KROGER_REDIRECT_URI", "http://localhost:8000/callback")
+KROGER_ZIP = os.environ.get("KROGER_ZIP", "")
+KROGER_API_BASE = os.environ.get("KROGER_API_BASE", "https://api.kroger.com/v1")
+
+TOKEN_ENCRYPTION_KEY = os.environ.get("TOKEN_ENCRYPTION_KEY", "")
+
+MCP_TRANSPORT = os.environ.get("MCP_TRANSPORT", "stdio")
+HOST = os.environ.get("HOST", "0.0.0.0")
+PORT = int(os.environ.get("PORT", "8000"))
+
+DB_PATH = DATA_DIR / "household.db"
+
+# Remote (http) mode: public base URL and owner login for the OAuth endpoint auth
+PUBLIC_URL = os.environ.get("PUBLIC_URL", "").rstrip("/")
+OWNER_PASSWORD = os.environ.get("OWNER_PASSWORD", "")
+OAUTH_ALLOWED_REDIRECTS = {
+    u.strip() for u in os.environ.get("OAUTH_ALLOWED_REDIRECTS", "https://claude.ai/api/mcp/auth_callback").split(",") if u.strip()
+}
