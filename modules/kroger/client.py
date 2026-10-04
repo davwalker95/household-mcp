@@ -4,7 +4,7 @@ import logging
 import httpx
 
 import config
-from .auth import KrogerAuth
+from .auth import IPV4_ONLY, KrogerAuth
 
 log = logging.getLogger("kroger.client")
 
@@ -41,7 +41,7 @@ def _summarize(p: dict) -> dict:
 class KrogerClient:
     def __init__(self, auth: KrogerAuth, http: httpx.AsyncClient | None = None):
         self.auth = auth
-        self._http = http or httpx.AsyncClient(timeout=20, base_url=config.KROGER_API_BASE)
+        self._http = http or httpx.AsyncClient(timeout=20, base_url=config.KROGER_API_BASE, transport=IPV4_ONLY())
 
     async def _get(self, path: str, params: dict) -> dict:
         token = await self.auth.app_token()

@@ -18,6 +18,11 @@ APP_SCOPES = "product.compact"
 STATE_TTL = 600  # seconds a login may remain in progress
 
 
+def IPV4_ONLY() -> httpx.AsyncHTTPTransport:
+    """Kroger's firewall 403s Fly's IPv6 egress range, so only ever connect over IPv4."""
+    return httpx.AsyncHTTPTransport(local_address="0.0.0.0")
+
+
 class KrogerAuthError(Exception):
     pass
 
@@ -38,7 +43,7 @@ def _fernet() -> Fernet:
 
 class KrogerAuth:
     def __init__(self, http: httpx.AsyncClient | None = None):
-        self._http = http or httpx.AsyncClient(timeout=20)
+        self._http = http or httpx.AsyncClient(timeout=20, transport=IPV4_ONLY())
         self._app_token: tuple[str, float] | None = None
         self._pending: dict[str, float] = {}  # state -> expiry
         self._token_file = config.DATA_DIR / "kroger_user_token.enc"
