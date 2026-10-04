@@ -1,6 +1,6 @@
 # household-mcp
 
-Personal MCP server. First module: **Kroger / King Soopers** (search products, add to cart).
+Personal MCP server. Modules: **Kroger / King Soopers** (search products, add to cart) and **ESPN Fantasy Football** (read-only league, roster, standings, matchups; `espn_*` tools).
 Adds go to the cart only; checkout happens in the King Soopers app. The public API can't read the cart or orders.
 
 ## Local setup
@@ -24,7 +24,7 @@ Live at `https://your-fly-app.fly.dev` (app `your-fly-app`, Dallas, 1 GB volume 
 - **Endpoint auth:** single-owner OAuth 2.1 (`auth_provider.py`). Claude registers via DCR, only
   `https://claude.ai/api/mcp/auth_callback` is an allowed redirect, and you approve on `/login` with `OWNER_PASSWORD`.
   Tokens are hashed in SQLite; refresh tokens rotate; 5 bad passwords lock login for 15 minutes.
-- **Secrets** (`fly secrets set`): `KROGER_CLIENT_ID`, `KROGER_CLIENT_SECRET`, `KROGER_ZIP`, `TOKEN_ENCRYPTION_KEY`, `OWNER_PASSWORD`.
+- **Secrets** (`fly secrets set`): `KROGER_CLIENT_ID`, `KROGER_CLIENT_SECRET`, `KROGER_ZIP`, `TOKEN_ENCRYPTION_KEY`, `OWNER_PASSWORD`, and for private ESPN leagues `ESPN_S2` and `SWID`.
   Non-secret config (`PUBLIC_URL`, `KROGER_REDIRECT_URI`) lives in `fly.toml`.
 - **Deploy:** `fly deploy --ha=false`
 - **Kroger app registration** must list both `http://localhost:8000/callback` and `https://your-fly-app.fly.dev/callback`.

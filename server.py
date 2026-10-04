@@ -9,14 +9,15 @@ from starlette.responses import PlainTextResponse
 
 import config
 from auth_provider import SCOPE, OwnerOAuthProvider
-from modules import kroger
+from modules import espn_ff, kroger
 
 logging.basicConfig(level=logging.INFO, stream=sys.stderr, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 
-MODULES = [kroger]
+MODULES = [kroger, espn_ff]
 INSTRUCTIONS = (
     "Household helper. kroger_* tools search King Soopers products and add them to the user's cart. "
-    "Cart adds are not orders; the user checks out in the King Soopers app."
+    "Cart adds are not orders; the user checks out in the King Soopers app. "
+    "espn_* tools read ESPN fantasy football leagues (read-only)."
 )
 
 

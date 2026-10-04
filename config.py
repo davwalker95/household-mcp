@@ -15,6 +15,9 @@ KROGER_REDIRECT_URI = os.environ.get("KROGER_REDIRECT_URI", "http://localhost:80
 KROGER_ZIP = os.environ.get("KROGER_ZIP", "")
 KROGER_API_BASE = os.environ.get("KROGER_API_BASE", "https://api.kroger.com/v1")
 
+ESPN_S2 = os.environ.get("ESPN_S2", "")
+ESPN_SWID = os.environ.get("SWID", "")
+
 TOKEN_ENCRYPTION_KEY = os.environ.get("TOKEN_ENCRYPTION_KEY", "")
 
 MCP_TRANSPORT = os.environ.get("MCP_TRANSPORT", "stdio")
