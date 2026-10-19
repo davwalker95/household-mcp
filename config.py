@@ -32,3 +32,10 @@ OWNER_PASSWORD = os.environ.get("OWNER_PASSWORD", "")
 OAUTH_ALLOWED_REDIRECTS = {
     u.strip() for u in os.environ.get("OAUTH_ALLOWED_REDIRECTS", "https://claude.ai/api/mcp/auth_callback").split(",") if u.strip()
 }
+
+# Garmin Connect (unofficial API). Tokens live in DATA_DIR/garmin; the password is only a fallback
+# for when the saved refresh token is gone or revoked.
+GARMIN_EMAIL = os.environ.get("GARMIN_EMAIL", "")
+GARMIN_PASSWORD = os.environ.get("GARMIN_PASSWORD", "")
+GARMIN_TOKEN_DIR = DATA_DIR / "garmin"
+GARMIN_TZ = os.environ.get("GARMIN_TZ", "America/Denver")

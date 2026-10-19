@@ -9,11 +9,11 @@ from starlette.responses import PlainTextResponse
 
 import config
 from auth_provider import SCOPE, OwnerOAuthProvider
-from modules import espn_ff, kroger
+from modules import espn_ff, garmin, kroger
 
 logging.basicConfig(level=logging.INFO, stream=sys.stderr, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 
-MODULES = [kroger, espn_ff]
+MODULES = [kroger, espn_ff, garmin]
 INSTRUCTIONS = (
     "Household helper. kroger_* tools search King Soopers products and add them to the user's cart. "
     "Cart adds are not orders; the user checks out in the King Soopers app. "
@@ -21,7 +21,10 @@ INSTRUCTIONS = (
     "recommendation: call espn_injury_report (and espn_player_injury for free agents), then cross-check "
     "reputable outside sources (official NFL injury report, team beat reporters, FantasyPros/ESPN/Yahoo "
     "rankings and news) with web search, and cite them. Report designation, body part and news date; "
-    "no real play probability exists, so never invent percentages. Say when data is stale or unavailable."
+    "no real play probability exists, so never invent percentages. Say when data is stale or unavailable. "
+    "garmin_* tools read the user's Garmin Connect fitness and health data (read-only, imperial units). "
+    "Start with garmin_weekly_overview, then drill in. You are not a doctor: frame health observations as "
+    "trends to discuss with a professional when they look concerning."
 )
 
 

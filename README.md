@@ -1,6 +1,6 @@
 # household-mcp
 
-Personal MCP server. Modules: **Kroger / King Soopers** (search products, add to cart) and **ESPN Fantasy Football** (read-only league, roster, standings, matchups; `espn_*` tools).
+Personal MCP server. Modules: **Kroger / King Soopers** (search products, add to cart) **ESPN Fantasy Football** (read-only league, roster, standings, matchups; `espn_*` tools) and **Garmin Connect** (read-only fitness and health data; `garmin_*` tools).
 Adds go to the cart only; checkout happens in the King Soopers app. The public API can't read the cart or orders.
 
 ## Local setup
@@ -15,6 +15,19 @@ Adds go to the cart only; checkout happens in the King Soopers app. The public A
 ```
 6. In Claude: "set my store from zip 80xxx", then "find chicken thighs". For cart adds, ask Claude to check `kroger_auth_status` and open the login link once.
 
+## Garmin Connect
+Uses the unofficial `garminconnect` library (Garmin's mobile SSO flow; `garth` is deprecated and no longer logs in).
+Tools: `garmin_weekly_overview` (main one), `garmin_recent_activities`, `garmin_activity_detail`, `garmin_daily_summary`,
+`garmin_sleep`, `garmin_hrv`, `garmin_training_status`, `garmin_body_composition`, `garmin_auth_status`. Imperial units,
+weeks are Mon-Sun in `GARMIN_TZ` (default America/Denver).
+
+- **Garmin tokens:** run `uv run python scripts/garmin_login.py` once locally (prompts for an MFA code if Garmin asks).
+  It writes `data/garmin/garmin_tokens.json` (gitignored). The access token auto-refreshes and the refresh token is
+  written back to that file, so the server normally never sends your password.
+- **Politeness:** at most 1 request/second, 15-minute response cache (6 h for date ranges entirely in the past), a
+  429 pauses all Garmin calls for 15 minutes, and a failed login waits 30 minutes before retrying.
+- **If tools say the session expired:** re-run the login script and re-upload the token file (below).
+
 ## Adding a module
 Create `modules/<name>/__init__.py` with `register(mcp)`, prefix tool names, add it to `MODULES` in `server.py`.
 
@@ -24,11 +37,16 @@ Live at `https://your-fly-app.fly.dev` (app `your-fly-app`, Dallas, 1 GB volume 
 - **Endpoint auth:** single-owner OAuth 2.1 (`auth_provider.py`). Claude registers via DCR, only
   `https://claude.ai/api/mcp/auth_callback` is an allowed redirect, and you approve on `/login` with `OWNER_PASSWORD`.
   Tokens are hashed in SQLite; refresh tokens rotate; 5 bad passwords lock login for 15 minutes.
-- **Secrets** (`fly secrets set`): `KROGER_CLIENT_ID`, `KROGER_CLIENT_SECRET`, `KROGER_ZIP`, `TOKEN_ENCRYPTION_KEY`, `OWNER_PASSWORD`, and for private ESPN leagues `ESPN_S2` and `SWID`.
+- **Secrets** (`fly secrets set`): `KROGER_CLIENT_ID`, `KROGER_CLIENT_SECRET`, `KROGER_ZIP`, `TOKEN_ENCRYPTION_KEY`, `OWNER_PASSWORD`, for private ESPN leagues `ESPN_S2` and `SWID`, and optionally `GARMIN_EMAIL` / `GARMIN_PASSWORD` (fallback login only).
   Non-secret config (`PUBLIC_URL`, `KROGER_REDIRECT_URI`) lives in `fly.toml`.
 - **Deploy:** `fly deploy --ha=false`
 - **Kroger app registration** must list both `http://localhost:8000/callback` and `https://your-fly-app.fly.dev/callback`.
 - **Connect Claude:** claude.ai -> Settings -> Connectors -> Add custom connector -> `https://your-fly-app.fly.dev/mcp`, then enter the owner password.
 - **First use:** set the store, then run `kroger_auth_status` and open the login link once (local and cloud keep separate tokens, preferences and history).
+- **Garmin tokens on Fly:** the server reads `/data/garmin/garmin_tokens.json`. Upload the file from your local login:
+  wake the machine first (it auto-stops when idle, and ssh needs it running) with `curl.exe https://your-fly-app.fly.dev/health` (on Windows PowerShell plain `curl` is `Invoke-WebRequest`),
+  then `fly ssh console -C "mkdir -p /data/garmin"`, then `fly ssh sftp shell` and
+  `put data/garmin/garmin_tokens.json /data/garmin/garmin_tokens.json`. Log in from your own computer rather than
+  letting Fly do it: Garmin is much more likely to rate-limit or challenge logins from datacenter IPs.
 
 Run `uv run pytest` before deploying.
