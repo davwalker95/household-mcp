@@ -56,3 +56,32 @@ async def test_free_agents_clamps_size_and_reads_week_stats():
     lg.free_agents = lambda **kw: calls.update(kw) or [p]
     out = json.loads(await espn_ff._run(espn_ff.free_agents)(1, "WR", 999, 1, 2026))
     assert calls["size"] == 50 and out[0]["week_projected"] == 7.5
+
+
+from modules.espn_ff import injuries as inj
+
+
+def test_name_normalisation_matches_suffixes_and_punctuation():
+    assert inj.norm("Marvin Harrison Jr.") == inj.norm("marvin harrison") == "marvin harrison"
+    assert inj.norm("Kyle Pitts Sr.") == "kyle pitts"
+
+
+def test_parse_and_lookup():
+    feed = {"injuries": [{"displayName": "Arizona Cardinals", "injuries": [{
+        "athlete": {"displayName": "Jeremiyah Love"}, "status": "Questionable",
+        "shortComment": "ankle", "date": "2026-10-05T22:03Z",
+        "details": {"type": "Ankle", "returnDate": "2026-10-11"}}]}]}
+    m = inj.parse(feed)
+    hit = inj.lookup(m, "Jeremiyah Love")
+    assert hit["status"] == "Questionable" and hit["body_part"] == "Ankle" and hit["return_date"] == "2026-10-11"
+    assert inj.lookup(m, "Nobody Here")["status"] == "No injury report"
+
+
+async def test_injury_report_tool(monkeypatch):
+    async def fake_load(force=False):
+        return {"josh allen": {"name": "Josh Allen", "status": "Questionable", "body_part": "Elbow",
+                               "return_date": None, "news": "n", "news_date": "d", "team": "BUF"}}
+    monkeypatch.setattr(inj, "load", fake_load)
+    monkeypatch.setattr(espn_ff, "_roster_names", lambda *a: [("Josh Allen", "QB", "QB"), ("Steelers D/ST", "D/ST", "D/ST")])
+    out = json.loads(await espn_ff.injury_report(1, 2, None, 2026))
+    assert [p["status"] for p in out["players"]] == ["Questionable"] and "probab" in out["note"]

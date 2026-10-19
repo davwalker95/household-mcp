@@ -8,12 +8,20 @@ from functools import lru_cache
 from espn_api.football import League
 
 import config
+from . import injuries
 
 log = logging.getLogger("espn_ff")
 
 PRIVATE_HINT = (
     "This looks like a private league. Set the ESPN_S2 and SWID secrets on the server "
     "(from your ESPN login cookies) and restart."
+)
+
+
+INJURY_NOTE = (
+    "ESPN designation, body part, expected return date and latest news. No source publishes a true "
+    "play probability: weigh the designation, practice participation (check the official NFL injury "
+    "report) and news recency, and say it is a judgment call. Cross-check outside sources."
 )
 
 
@@ -226,6 +234,24 @@ def free_agents(league_id: int, position: str | None, size: int, week: int | Non
     return out
 
 
+def _roster_names(league_id: int, team_id: int, week: int | None, year: int) -> list:
+    return [(p["name"], p["slot"], p["position"]) for p in lineup(league_id, team_id, week, year)["lineup"]]
+
+
+async def injury_report(league_id: int, team_id: int, week: int | None, year: int) -> str:
+    try:
+        roster = await asyncio.to_thread(_roster_names, league_id, team_id, week, year)
+        by_name = await injuries.load()
+    except ValueError as e:
+        return str(e)
+    except Exception as e:
+        log.exception("injury report failed")
+        return PRIVATE_HINT if "401" in str(e) or "Private" in str(e) else f"Injury lookup error: {e}"
+    rows = [{"slot": slot, "position": pos, **injuries.lookup(by_name, name)}
+            for name, slot, pos in roster if pos != "D/ST"]
+    return json.dumps({"note": INJURY_NOTE, "players": rows}, default=str)
+
+
 def register(mcp) -> None:
     year0 = current_year()
 
@@ -319,3 +345,31 @@ def register(mcp) -> None:
             year: Season year (defaults to the current season)
         """
         return await _run(free_agents)(league_id, position, size, week, year)
+
+    @mcp.tool()
+    async def espn_injury_report(league_id: int, team_id: int, week: int | None = None, year: int = year0) -> str:
+        """Injury check for every player on a team's roster: ESPN designation, body part, expected return date
+        and latest news with its date. Call this BEFORE any start/sit, waiver or lineup recommendation.
+        There is no official play probability; do not invent percentages.
+
+        Args:
+            league_id: ESPN league ID
+            team_id: Team ID within the league
+            week: Week number (defaults to the current week)
+            year: Season year (defaults to the current season)
+        """
+        return await injury_report(league_id, team_id, week, year)
+
+    @mcp.tool()
+    async def espn_player_injury(player_names: list[str]) -> str:
+        """Injury status and latest news for specific players by name (e.g. free agents you are considering).
+
+        Args:
+            player_names: Full player names
+        """
+        try:
+            by_name = await injuries.load()
+        except Exception as e:
+            return f"Injury lookup error: {e}"
+        return json.dumps({"note": INJURY_NOTE, "players": [injuries.lookup(by_name, n) for n in player_names]},
+                          default=str)
