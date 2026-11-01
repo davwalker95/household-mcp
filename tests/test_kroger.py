@@ -76,3 +76,13 @@ async def test_login_roundtrip_encrypts_tokens():
     await a.complete_login("code", state)
     assert b"ACCESS" not in a._token_file.read_bytes()
     assert await a.user_token() == "ACCESS"
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_long_search_terms_are_trimmed_to_8_words():
+    respx.post(f"{BASE}/connect/oauth2/token").mock(
+        return_value=httpx.Response(200, json={"access_token": "a", "expires_in": 1800}))
+    route = respx.get(f"{BASE}/products").mock(return_value=httpx.Response(200, json={"data": []}))
+    await KrogerClient(KrogerAuth()).search_products("one two three four five six seven eight nine ten", "123")
+    assert route.calls.last.request.url.params["filter.term"] == "one two three four five six seven eight"

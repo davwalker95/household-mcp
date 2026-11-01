@@ -146,17 +146,23 @@ def register(mcp) -> None:
         to_add, needs_pick, meta = [], [], {}
         for line in lines:
             text, qty = line["item"], int(line.get("quantity", 1))
-            pref = prefs.get(text)
-            if pref:
-                p = await client.get_product(pref["product_id"], loc)
-                if p and p["in_stock"]:
-                    to_add.append({"upc": pref["upc"], "quantity": qty, "item": text})
-                    meta[pref["upc"]] = p
-                    continue
-                reason = "preferred product is out of stock" if p else "preferred product not found at this store"
-            else:
-                reason = "no saved preference"
-            cands = await client.search_products(text, loc, 5)
+            try:
+                pref = prefs.get(text)
+                if pref:
+                    p = await client.get_product(pref["product_id"], loc)
+                    if p and p["in_stock"]:
+                        to_add.append({"upc": pref["upc"], "quantity": qty, "item": text})
+                        meta[pref["upc"]] = p
+                        continue
+                    reason = "preferred product is out of stock" if p else "preferred product not found at this store"
+                else:
+                    reason = "no saved preference"
+                cands = await client.search_products(text, loc, 5)
+            except KrogerError as e:  # one bad line must not sink the whole list
+                log.error("add_list line %r failed: %s", text, e)
+                needs_pick.append({"item": text, "quantity": qty, "reason": f"lookup failed: {e}",
+                                   "preferred": None, "candidates": []})
+                continue
             needs_pick.append({"item": text, "quantity": qty, "reason": reason,
                                "preferred": pref["product_name"] if pref else None, "candidates": cands})
         added = []
@@ -166,6 +172,8 @@ def register(mcp) -> None:
             except NeedsLogin:
                 return {"error": "Not logged in to King Soopers", "action": "Call kroger_auth_status for the login link",
                         "needs_pick": needs_pick}
+            except KrogerError as e:
+                return {"error": str(e), "needs_pick": needs_pick}
             for a in to_add:
                 p = meta[a["upc"]]
                 prefs.record_add(a["item"], a["upc"], p["name"], a["quantity"], p["price"], p["product_id"], p["size"])

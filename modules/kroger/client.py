@@ -8,6 +8,8 @@ from .auth import IPV4_ONLY, KrogerAuth
 
 log = logging.getLogger("kroger.client")
 
+MAX_TERM_WORDS = 8
+
 
 class KrogerError(Exception):
     pass
@@ -73,6 +75,7 @@ class KrogerClient:
         return out
 
     async def search_products(self, term: str, location_id: str, limit: int = 8) -> list[dict]:
+        term = " ".join(term.split()[:MAX_TERM_WORDS])  # Kroger 400s on more than 8 words (PRODUCT-2019)
         data = await self._get(
             "/products",
             {"filter.term": term, "filter.locationId": location_id, "filter.limit": limit},
