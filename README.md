@@ -50,3 +50,8 @@ Live at `https://your-fly-app.fly.dev` (app `your-fly-app`, Dallas, 1 GB volume 
   letting Fly do it: Garmin is much more likely to rate-limit or challenge logins from datacenter IPs.
 
 Run `uv run pytest` before deploying.
+
+## Kroger firewall note
+Kroger's firewall (Akamai) 403s `/products` from Fly's shared egress IPs (IPv6 first, later the shared IPv4 too).
+The app has a dedicated egress IP (`fly ips allocate-egress -a your-fly-app -r dfw`, ~$3.50/mo) and Kroger clients
+are forced to IPv4. If searches 403 again: probe from the machine with `fly ssh console`, and compare with a local run.
