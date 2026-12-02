@@ -4,3 +4,23 @@ data/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# credentials, sessions and local state (never commit)
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+*.enc
+*.pem
+*.key
+*.p12
+*.pfx
+*token*
+!scripts/*
+garmin_tokens*
+owner_password*
+.claude/
+.vscode/
+.idea/
+*.log
