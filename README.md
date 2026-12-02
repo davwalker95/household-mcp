@@ -79,3 +79,9 @@ weights/costs and warnings; the user reviews it; `kroger_commit_basket` adds exa
 and nothing else. Created with a 1-year lifetime (Dec 2026); renew with
 `fly auth login` then `fly tokens create deploy -a your-fly-app -x 8760h > ~/.fly/household-mcp-token`.
 Usage: `bash scripts/fly.sh deploy --ha=false --yes`, `bash scripts/fly.sh status`, `bash scripts/fly.sh logs --no-tail`.
+
+## Source control
+Private GitHub repo: https://github.com/davwalker95/household-mcp (branch `master`). Keep it private: it identifies
+the deployment (Fly app name/URL, store). No secrets are tracked; `scripts/check_secrets.sh` runs as a pre-commit hook
+(install on a new clone with `bash scripts/install_hooks.sh`). Never bypass it with `--no-verify`. If a secret is ever
+pushed, rotate it first (Kroger secret, Fly token, owner password), then clean the history.
