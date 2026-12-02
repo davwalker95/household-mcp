@@ -20,20 +20,26 @@ class NeedsLogin(KrogerError):
 
 
 def _summarize(p: dict) -> dict:
-    """Flatten a Kroger product into the fields Claude cares about."""
+    """Flatten a Kroger product into the fields Claude (and the safety rails) care about."""
     items = p.get("items") or [{}]
     it = items[0]
     price = it.get("price") or {}
     stock = (it.get("inventory") or {}).get("stockLevel")
     aisles = p.get("aisleLocations") or []
+    regular, promo = price.get("regular"), price.get("promo") or None
+    effective = promo if promo is not None else regular
+    by_weight = it.get("soldBy") == "WEIGHT"
     return {
         "product_id": p.get("productId"),
         "upc": p.get("upc"),
         "name": p.get("description"),
         "brand": p.get("brand"),
         "size": it.get("size"),
-        "price": price.get("regular"),
-        "promo_price": price.get("promo") or None,
+        "price": regular,
+        "promo_price": promo,
+        "effective_price": effective,  # what you actually pay per unit (per lb when sold_by_weight)
+        "sold_by_weight": by_weight,
+        "price_unit": "per lb" if by_weight else "each",
         "stock": stock or "UNKNOWN",  # HIGH / LOW / TEMPORARILY_OUT_OF_STOCK
         "in_stock": stock != "TEMPORARILY_OUT_OF_STOCK",
         "aisle": aisles[0].get("description") if aisles else None,

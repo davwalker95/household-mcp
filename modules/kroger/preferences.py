@@ -57,14 +57,16 @@ def forget(name: str) -> bool:
 
 
 def record_add(item_text: str, upc: str, product_name: str | None, quantity: int,
-               price: float | None, product_id: str | None = None, size: str | None = None) -> str | None:
+               price: float | None, product_id: str | None = None, size: str | None = None,
+               basket_id: str | None = None, est_line_total: float | None = None) -> str | None:
     """Log an add and bump/learn preferences. Returns 'learned' if this add created a learned preference."""
     n = normalise(item_text)
     result = None
     with db.connect() as c:
         c.execute(
-            "INSERT INTO add_history(item_text,item_name,upc,product_name,quantity,price) VALUES(?,?,?,?,?,?)",
-            (item_text, n, upc, product_name, quantity, price),
+            "INSERT INTO add_history(item_text,item_name,upc,product_name,quantity,price,basket_id,est_line_total,cleared) "
+            "VALUES(?,?,?,?,?,?,?,?,0)",
+            (item_text, n, upc, product_name, quantity, price, basket_id, est_line_total),
         )
         pref = c.execute("SELECT upc FROM preferences WHERE item_name=?", (n,)).fetchone()
         if pref and pref["upc"] == upc:
@@ -86,7 +88,7 @@ def record_add(item_text: str, upc: str, product_name: str | None, quantity: int
 def recent(days: int = 14) -> list[dict]:
     with db.connect() as c:
         rows = c.execute(
-            "SELECT ts,item_text,upc,product_name,quantity,price FROM add_history "
+            "SELECT ts,item_text,upc,product_name,quantity,price,est_line_total FROM add_history "
             "WHERE ts >= strftime('%Y-%m-%dT%H:%M:%SZ', 'now', ?) ORDER BY ts DESC", (f"-{int(days)} days",)
         ).fetchall()
     return [dict(r) for r in rows]

@@ -31,7 +31,43 @@ CREATE TABLE IF NOT EXISTS settings (
     key   TEXT PRIMARY KEY,
     value TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS baskets (
+    id           TEXT PRIMARY KEY,
+    created      TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+    status       TEXT NOT NULL DEFAULT 'staged',  -- staged | committing | committed | cancelled
+    location_id  TEXT NOT NULL,
+    fingerprint  TEXT NOT NULL DEFAULT '',
+    est_total    REAL NOT NULL DEFAULT 0,
+    basket_ack   INTEGER NOT NULL DEFAULT 0,
+    result       TEXT
+);
+CREATE TABLE IF NOT EXISTS basket_lines (
+    basket_id    TEXT NOT NULL,
+    idx          INTEGER NOT NULL,
+    data         TEXT NOT NULL,  -- JSON: request, product, units, estimates, flags, acks
+    PRIMARY KEY (basket_id, idx)
+);
+CREATE TABLE IF NOT EXISTS unit_weights (
+    upc          TEXT PRIMARY KEY,
+    lb_per_unit  REAL NOT NULL,
+    samples      INTEGER NOT NULL DEFAULT 1
+);
 """
+
+# Columns added after the first release: (table, column, ddl). Existing rows default to cleared=1 so the
+# cart ledger starts empty instead of counting months of old adds.
+MIGRATIONS = [
+    ("add_history", "basket_id", "TEXT"),
+    ("add_history", "est_line_total", "REAL"),
+    ("add_history", "cleared", "INTEGER NOT NULL DEFAULT 1"),
+]
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    for table, col, ddl in MIGRATIONS:
+        have = {r["name"] for r in conn.execute(f"PRAGMA table_info({table})")}
+        if col not in have:
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN {col} {ddl}")
 
 
 @contextmanager
@@ -40,6 +76,7 @@ def connect(path: Path | None = None):
     conn.row_factory = sqlite3.Row
     try:
         conn.executescript(SCHEMA)
+        _migrate(conn)
         yield conn
         conn.commit()
     finally:

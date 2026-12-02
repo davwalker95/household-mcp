@@ -17,6 +17,13 @@ MODULES = [kroger, espn_ff, garmin]
 INSTRUCTIONS = (
     "Household helper. kroger_* tools search King Soopers products and add them to the user's cart. "
     "Cart adds are not orders; the user checks out in the King Soopers app. "
+    "ADDING TO THE CART IS ALWAYS TWO STEPS: kroger_stage_list builds a draft (nothing is added), you show the "
+    "user EVERY line with its estimated cost and every warning plus the estimated total, and only after they "
+    "explicitly approve do you call kroger_commit_basket with the latest fingerprint and the total they saw. "
+    "Never acknowledge a warning on the user's behalf and never guess when a line needs a pick. Items sold by "
+    "weight (produce, deli, meat) are priced per lb and weighed by the store: ask whether the user means a "
+    "weight or a number of packages, and pass unit=\"lb\" for weights. After the user checks out, offer "
+    "kroger_reconcile_receipt with their receipt so the server learns from any differences. "
     "espn_* tools read ESPN fantasy football leagues (read-only). Before ANY start/sit, waiver or lineup "
     "recommendation: call espn_injury_report (and espn_player_injury for free agents), then cross-check "
     "reputable outside sources (official NFL injury report, team beat reporters, FantasyPros/ESPN/Yahoo "

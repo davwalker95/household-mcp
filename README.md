@@ -55,3 +55,20 @@ Run `uv run pytest` before deploying.
 Kroger's firewall (Akamai) 403s `/products` from Fly's shared egress IPs (IPv6 first, later the shared IPv4 too).
 The app has a dedicated egress IP (`fly ips allocate-egress -a your-fly-app -r dfw`, ~$3.50/mo) and Kroger clients
 are forced to IPv4. If searches 403 again: probe from the machine with `fly ssh console`, and compare with a local run.
+
+## Cart safety rails (stage -> review -> commit)
+Nothing reaches the King Soopers cart directly. `kroger_stage_list` builds a draft basket (no cart changes) with estimated
+weights/costs and warnings; the user reviews it; `kroger_commit_basket` adds exactly the approved basket
+(fingerprint + approved total must match, prices/stock are re-checked first, and a basket can never be added twice).
+
+- **Checks per line:** by-weight items (priced per lb, weighed by the store; `unit="lb"` for weights), high quantity,
+  high line/basket total, price spike vs last time, duplicates (recent un-cleared adds or same product twice), product
+  that doesn't match the request, out of stock, never-add list. Block-level warnings need an explicit acknowledgement;
+  out-of-stock / not-found / blocklisted lines must be fixed or removed.
+- **Ledger:** `kroger_cart_ledger` = what we added since the last checkout (estimate). After checkout run
+  `kroger_reconcile_receipt` with the receipt: it reports removed/extra items and teaches the server real by-weight sizes.
+- **Limits** are code defaults overridden by `KROGER_RULES` (JSON) and `KROGER_BLOCKLIST` (comma-separated) in `fly.toml`
+  `[env]`. They are deliberately not editable through MCP tools. `kroger_get_rules` shows them.
+- `kroger_add_to_cart` / `kroger_add_list` were removed so nothing bypasses the checks.
+- The server can't prove a human approved: it forces the real numbers into the commit call. Claude is instructed (server
+  instructions) to show every line and warning first.

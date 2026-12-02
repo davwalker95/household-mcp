@@ -1,5 +1,6 @@
 """Kroger / King Soopers module: register(mcp) adds the kroger_* tools."""
 import asyncio
+import json
 import logging
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -10,7 +11,9 @@ from starlette.responses import HTMLResponse
 
 import config
 from storage import db
+from . import ledger, staging
 from . import preferences as prefs
+from . import rules as rules_mod
 from .auth import KrogerAuth, KrogerAuthError
 from .client import KrogerClient, KrogerError, NeedsLogin
 
@@ -104,82 +107,203 @@ def register(mcp) -> None:
         p = await client.get_product(product_id, home_store(location_id))
         return p or {"error": "Product not found at this store"}
 
-    async def _lookup(upc: str) -> dict:
-        try:
-            return await client.get_product(upc, home_store(None)) or {}
-        except KrogerError:
-            return {}
+    # ---------- stage -> review -> commit (the only way items reach the cart) ----------
+    @mcp.tool()
+    async def kroger_stage_list(lines: list[dict]) -> dict:
+        """Step 1 of adding groceries. Builds a DRAFT basket; nothing touches the King Soopers cart yet.
+        lines: [{"item": "chicken thighs", "quantity": 2, "unit": "lb" (optional, for by-weight items),
+        "upc": "..." (optional, a candidate you already picked)}]. Lines with a saved preference are resolved
+        automatically; others come back as needs_pick with candidates. Returns every line with units,
+        estimated weight and cost (by-weight items such as produce and deli are priced per lb and weighed
+        by the store), warnings, the estimated basket total, a basket_id and a fingerprint. You MUST show the
+        user all lines, totals and warnings and get explicit approval before kroger_commit_basket."""
+        loc, rules = home_store(None), rules_mod.load()
+        if not lines:
+            return {"error": "No lines given."}
+        if len(lines) > rules["max_lines"]:
+            return {"error": f"Too many lines ({len(lines)}); stage at most {rules['max_lines']} at a time."}
+        last, dup = staging._history(rules)
+        resolved = await asyncio.gather(
+            *[staging.resolve(client, loc, spec, i, rules, last, dup) for i, spec in enumerate(lines)])
+        return staging.save(staging.new_basket_id(), loc, list(resolved), rules, False)
 
     @mcp.tool()
-    async def kroger_add_to_cart(items: list[dict]) -> dict:
-        """Add products to the King Soopers cart. items: [{"upc": "...", "quantity": 1, "item": "chicken
-        thighs"}]; `item` is the generic name the user asked for (used to learn preferences; optional).
-        Returns per-item results. Adds to the cart only - nothing is ordered and the cart can't be read back."""
-        for i in items:
-            if not i.get("upc") or int(i.get("quantity", 0)) < 1:
-                return {"error": "Each item needs a upc and quantity >= 1"}
+    async def kroger_get_basket(basket_id: str) -> dict:
+        """Current state of a staged or committed basket (lines, estimates, warnings, fingerprint)."""
+        b, lines = staging.load(basket_id)
+        if not b:
+            return {"error": "Unknown basket_id."}
+        return staging.view(basket_id, b["location_id"], lines, rules_mod.load(), bool(b["basket_ack"]),
+                            b["status"], b["fingerprint"], b["est_total"])
+
+    @mcp.tool()
+    async def kroger_update_basket(basket_id: str, changes: list[dict] | None = None, add: list[dict] | None = None,
+                                   acknowledge_basket: bool = False) -> dict:
+        """Edit a staged basket. changes: [{"line": 0, "quantity": 2, "unit": "lb", "upc": "<candidate upc>",
+        "remove": true, "acknowledge": true}] (all keys except line optional). Changing quantity, unit or product
+        re-checks the line and clears its acknowledgements. Use "acknowledge" ONLY after the user has seen that
+        line's warning and said it is OK (it never overrides unavailable lines: remove or replace those).
+        add: new line specs like kroger_stage_list. acknowledge_basket confirms a high basket total.
+        Returns the updated basket with a NEW fingerprint."""
+        b, lines = staging.load(basket_id)
+        if not b:
+            return {"error": "Unknown basket_id."}
+        rules = rules_mod.load()
+        if b["status"] != "staged":
+            return {"error": f"Basket is {b['status']}; only staged baskets can be edited. Stage a new one."}
+        if staging.expired(b, rules):
+            return {"error": "Basket expired (prices go stale). Stage a new one."}
+        loc = b["location_id"]
+        last, dup = staging._history(rules)
+        by_idx, errors, acks = {ln["idx"]: ln for ln in lines}, [], []
+        for ch in changes or []:
+            ln = by_idx.get(ch.get("line"))
+            if not ln or ln.get("removed"):
+                errors.append(f"No such line: {ch.get('line')}")
+                continue
+            if ch.get("remove"):
+                ln["removed"] = True
+                continue
+            touched = False
+            try:
+                if "quantity" in ch:
+                    ln["requested_qty"], touched = float(ch["quantity"]), True
+            except (TypeError, ValueError):
+                errors.append(f"Line {ln['idx']}: bad quantity")
+                continue
+            if "unit" in ch:
+                ln["requested_unit"], touched = ch["unit"], True
+            if ch.get("upc"):
+                p = await client.get_product(str(ch["upc"]), loc)
+                if not p:
+                    errors.append(f"Line {ln['idx']}: UPC {ch['upc']} not found at your store")
+                    continue
+                pref = prefs.get(ln["item"])
+                ln.update(product=staging._slim(p), source="upc", candidates=[],
+                          locked=bool(pref and pref["upc"] == str(ch["upc"])))
+                touched = True
+            if touched:
+                ln["acked"] = []
+                if ln.get("product"):
+                    staging.evaluate(ln, rules, last, dup)
+            if ch.get("acknowledge"):
+                acks.append(ln["idx"])
+        staging._apply_basket_dups(lines)
+        for idx in acks:
+            ln = by_idx[idx]
+            if ln.get("product") and not ln.get("removed"):
+                ln["acked"] = sorted({f["code"] for f in ln["flags"] if f["severity"] == "block"})
+        for spec in add or []:
+            idx = max([ln["idx"] for ln in lines], default=-1) + 1
+            ln = await staging.resolve(client, loc, spec, idx, rules, last, dup)
+            lines.append(ln)
+            by_idx[idx] = ln
+        if len(staging.active(lines)) > rules["max_lines"]:
+            return {"error": f"Too many lines; at most {rules['max_lines']}."}
+        out = staging.save(basket_id, loc, lines, rules, bool(b["basket_ack"]) or acknowledge_basket)
+        if errors:
+            out["update_errors"] = errors
+        return out
+
+    @mcp.tool()
+    async def kroger_commit_basket(basket_id: str, fingerprint: str, approved_total: float) -> dict:
+        """Step 2: add an approved basket to the King Soopers cart. Call ONLY after the user has seen the full
+        basket and explicitly approved it. fingerprint must be the latest from kroger_stage_list /
+        kroger_update_basket / kroger_get_basket, and approved_total the estimated total the user was shown.
+        Re-checks live prices and stock first; if anything got worse it returns the basket for a new review
+        instead of adding. Safe to retry: a committed basket is never added twice. Adds to the cart only (not an
+        order); the user checks out in the King Soopers app."""
+        b, lines = staging.load(basket_id)
+        if not b:
+            return {"error": "Unknown basket_id."}
+        if b["status"] == "committed":
+            return {**json.loads(b["result"] or "{}"), "already_committed": True,
+                    "note": "This basket was already added; nothing was added again."}
+        if b["status"] == "committing":
+            return {"error": "A previous commit of this basket may or may not have completed. Do NOT retry blindly: "
+                             "ask the user to look at their King Soopers cart, then stage a new basket for anything missing."}
+        if b["status"] != "staged":
+            return {"error": f"Basket is {b['status']}."}
+        rules, loc = rules_mod.load(), b["location_id"]
+        if staging.expired(b, rules):
+            return {"error": "Basket expired (prices go stale). Stage a new one."}
+        if fingerprint != b["fingerprint"]:
+            return {"error": "The basket changed since it was reviewed. Call kroger_get_basket and show the user again."}
+        if abs(float(approved_total) - b["est_total"]) > 0.01:
+            return {"error": f"approved_total {approved_total} does not match the basket's estimated total "
+                             f"{b['est_total']}. Show the user the real total and get approval for it."}
+        v = staging.view(basket_id, loc, lines, rules, bool(b["basket_ack"]), "staged", b["fingerprint"], b["est_total"])
+        if not v["ready_to_commit"]:
+            return {"error": "Basket is not ready to commit: some lines need a pick, acknowledgement or removal.",
+                    "basket": v}
+        try:
+            changed = await staging.revalidate(client, loc, lines, rules)
+        except KrogerError as e:
+            return {"error": f"Could not re-check live prices ({e}). Nothing was added; try again."}
+        if changed:
+            fresh = staging.save(basket_id, loc, lines, rules, bool(b["basket_ack"]))
+            if not fresh["ready_to_commit"] or fresh["est_total"] > b["est_total"] + 0.01:
+                return {"error": "Prices or stock changed since you reviewed this basket. Nothing was added. "
+                                 "Show the user the updated basket and get approval again.", "basket": fresh}
+        if not staging.set_status(basket_id, "committing", expect="staged"):
+            return {"error": "Basket is already being committed."}
+        items = [{"upc": ln["product"]["upc"], "quantity": ln["units"]} for ln in staging.active(lines)]
         try:
             await client.add_to_cart(items)
         except NeedsLogin:
+            staging.set_status(basket_id, "staged")
             return {"error": "Not logged in to King Soopers", "action": "Call kroger_auth_status for the login link"}
         except KrogerError as e:
-            return {"error": str(e)}
-        results = []
-        for i in items:
-            info = await _lookup(i["upc"])
-            name = info.get("name")
-            learned = prefs.record_add(
-                i.get("item") or name or i["upc"], i["upc"], name, int(i["quantity"]),
-                info.get("price"), info.get("product_id"), info.get("size"),
-            )
-            results.append({"upc": i["upc"], "name": name, "quantity": i["quantity"], "price": info.get("price"),
-                            "added": True, **({"learned_preference": True} if learned else {})})
-        return {"results": results, "note": CART_NOTE}
+            staging.set_status(basket_id, "staged")
+            return {"error": f"Kroger rejected the cart add ({e}). Nothing was added."}
+        except Exception as e:  # network blip mid-request: the add may have gone through
+            log.exception("commit outcome unknown")
+            return {"error": f"Outcome unknown ({type(e).__name__}). The items may be in the cart; ask the user "
+                             "to check before staging again."}
+        learned = staging.record_committed(basket_id, lines)
+        total = staging.basket_total(lines)
+        result = {
+            "committed": True, "basket_id": basket_id, "estimated_total": total,
+            "items_added": [{"item": ln["item"], "product": ln["product"]["name"], "units": ln["units"],
+                             "est_weight_lb": ln.get("est_weight_lb"), "est_line_total": ln["est_line_total"]}
+                            for ln in staging.active(lines)],
+            "learned_preferences": learned,
+            "cart_ledger_expected_total": ledger.current()["expected_total_before_tax_and_coupons"],
+            "note": CART_NOTE + " At checkout, compare the cart total to cart_ledger_expected_total (it is an "
+                    "estimate before tax and coupons). After checking out, run kroger_reconcile_receipt.",
+        }
+        staging.set_status(basket_id, "committed", result=result)
+        return result
 
     @mcp.tool()
-    async def kroger_add_list(lines: list[dict]) -> dict:
-        """Convenience for a whole grocery list. lines: [{"item": "chicken thighs", "quantity": 2}].
-        Items with a saved preference that is in stock are added straight away. Everything else comes
-        back under needs_pick with candidates - choose one and call kroger_add_to_cart (passing `item`).
-        Never guesses on ambiguous items."""
-        loc = home_store(None)
-        to_add, needs_pick, meta = [], [], {}
-        for line in lines:
-            text, qty = line["item"], int(line.get("quantity", 1))
-            try:
-                pref = prefs.get(text)
-                if pref:
-                    p = await client.get_product(pref["product_id"], loc)
-                    if p and p["in_stock"]:
-                        to_add.append({"upc": pref["upc"], "quantity": qty, "item": text})
-                        meta[pref["upc"]] = p
-                        continue
-                    reason = "preferred product is out of stock" if p else "preferred product not found at this store"
-                else:
-                    reason = "no saved preference"
-                cands = await client.search_products(text, loc, 5)
-            except KrogerError as e:  # one bad line must not sink the whole list
-                log.error("add_list line %r failed: %s", text, e)
-                needs_pick.append({"item": text, "quantity": qty, "reason": f"lookup failed: {e}",
-                                   "preferred": None, "candidates": []})
-                continue
-            needs_pick.append({"item": text, "quantity": qty, "reason": reason,
-                               "preferred": pref["product_name"] if pref else None, "candidates": cands})
-        added = []
-        if to_add:
-            try:
-                await client.add_to_cart(to_add)
-            except NeedsLogin:
-                return {"error": "Not logged in to King Soopers", "action": "Call kroger_auth_status for the login link",
-                        "needs_pick": needs_pick}
-            except KrogerError as e:
-                return {"error": str(e), "needs_pick": needs_pick}
-            for a in to_add:
-                p = meta[a["upc"]]
-                prefs.record_add(a["item"], a["upc"], p["name"], a["quantity"], p["price"], p["product_id"], p["size"])
-                added.append({"item": a["item"], "name": p["name"], "quantity": a["quantity"],
-                              "price": p["price"], "promo_price": p["promo_price"], "stock": p["stock"]})
-        return {"added": added, "needs_pick": needs_pick, "note": CART_NOTE}
+    async def kroger_cart_ledger() -> dict:
+        """What this server has added to the cart since the last checkout, with an estimated total (before tax
+        and coupons). The King Soopers API can't read the cart, so this is only a record of our adds: items the
+        user added or removed in the app are not reflected. Use it to sanity-check the cart before checkout."""
+        out = ledger.current()
+        out["note"] = "Only reflects items added through this server."
+        return out
+
+    @mcp.tool()
+    async def kroger_cart_cleared() -> dict:
+        """Mark the ledger as checked out/cleared (use when the user emptied or checked out the cart without a
+        receipt to reconcile). Resets duplicate warnings and the expected total."""
+        return {"cleared_items": ledger.mark_cleared()}
+
+    @mcp.tool()
+    async def kroger_reconcile_receipt(receipt: list[dict], mark_cleared: bool = True) -> dict:
+        """After checkout, compare the real order with what we added. receipt: [{"name": "<product name as on
+        the receipt>", "quantity": 2, "paid": 16.28, "weight_lb": 6.54 (only for by-weight items)}]. Returns
+        matched lines (estimate vs paid), items added but missing from the receipt (user removed them or the
+        store skipped them), receipt items we never added (user added them in the app), and totals. Also
+        teaches the server how heavy one unit of each by-weight item really is. Marks the ledger cleared."""
+        return ledger.reconcile(receipt, mark=mark_cleared)
+
+    @mcp.tool()
+    async def kroger_get_rules() -> dict:
+        """The cart safety limits currently in force (quantity, dollar and price-change thresholds, duplicate
+        window, never-add list). Read-only: the owner changes them in the server configuration."""
+        return rules_mod.load()
 
     @mcp.tool()
     async def kroger_save_preference(item_name: str, product_id: str) -> dict:
