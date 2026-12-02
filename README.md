@@ -72,3 +72,10 @@ weights/costs and warnings; the user reviews it; `kroger_commit_basket` adds exa
 - `kroger_add_to_cart` / `kroger_add_list` were removed so nothing bypasses the checks.
 - The server can't prove a human approved: it forces the real numbers into the commit call. Claude is instructed (server
   instructions) to show every line and warning first.
+
+## Fly deploy token (no more `fly auth login`)
+`scripts/fly.sh` runs flyctl with an app-scoped deploy token kept OUTSIDE the repo at `~/.fly/household-mcp-token`
+(file permissions limited to the owner). It can deploy, restart, read status/logs/IPs and SSH into `your-fly-app`
+and nothing else. Created 2026-12-02 with a 1-year lifetime; renew with
+`fly auth login` then `fly tokens create deploy -a your-fly-app -x 8760h > ~/.fly/household-mcp-token`.
+Usage: `bash scripts/fly.sh deploy --ha=false --yes`, `bash scripts/fly.sh status`, `bash scripts/fly.sh logs --no-tail`.
