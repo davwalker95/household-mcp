@@ -3,8 +3,8 @@
 A personal [MCP](https://modelcontextprotocol.io) server that lets Claude do household chores for you. The main
 feature, and the reason it exists, is **King Soopers grocery shopping**: plan a recipe or a week of meals with Claude,
 and Claude fills your King Soopers cart for you, with a built-in review step so nothing wrong ends up in your order.
-Smaller modules for **ESPN fantasy football** and **Garmin fitness data** share the same server (see
-[Other modules](#other-modules)).
+Two smaller modules share the same server: **ESPN fantasy football** (league, lineup and waiver help) and
+**Garmin** (training, sleep and recovery data). See [Other modules](#other-modules).
 
 ---
 
@@ -129,18 +129,72 @@ search terms are trimmed to Kroger's 8-word limit, and the server was built and 
 These share the server but are secondary to the grocery workflow.
 
 ## ESPN Fantasy Football (read-only)
-`espn_*` tools for your league: `espn_league_info`, `espn_league_standings`, `espn_matchups`, `espn_team_info`,
-`espn_team_roster`, `espn_lineup`, `espn_player_stats`, `espn_free_agents`, and the injury tools `espn_injury_report`
-and `espn_player_injury`. Private leagues need the `ESPN_S2` and `SWID` cookies from your ESPN login (set as secrets;
-they expire and need refreshing). Claude is instructed to check injuries and cite reputable outside sources before any
-start/sit or waiver recommendation, and never to invent play probabilities.
+Ask Claude about your ESPN fantasy football league in plain English and get answers based on your real league data.
+It is **read-only**: it can look at everything, but it can't set your lineup, add or drop players, or make trades.
+
+**What it can do**
+- **League overview:** league name, current week, scoring settings, and every team (with the team IDs the other
+  tools need) via `espn_league_info`.
+- **Standings and matchups:** standings sorted by wins then points for (`espn_league_standings`), and this week's (or
+  any week's) matchups and scores (`espn_matchups`).
+- **Your team:** record, points, adds/drops/trades and playoff odds (`espn_team_info`), the full roster with points,
+  projections and injury status (`espn_team_roster`), and a week's lineup with starters and bench, opponent,
+  projection and injury status (`espn_lineup`) for start/sit decisions.
+- **Waivers:** the top available free agents ranked by ESPN, with ownership and projections, filterable by position
+  (`espn_free_agents`).
+- **Players:** season stats for any rostered player found by partial name (`espn_player_stats`).
+- **Injuries:** an injury check for every player on a roster, with ESPN's designation, body part, expected return
+  date and latest news with its date (`espn_injury_report`), plus lookups for specific players by name, such as free
+  agents you're considering (`espn_player_injury`).
+
+**Things you might ask**
+- "Who should I start at flex this week?"
+- "Who are the best available running backs on waivers, and are any of them hurt?"
+- "How does my week's matchup look, and where am I in the standings?"
+
+**Built-in guardrails.** Before any start/sit, waiver or lineup recommendation, Claude is instructed to check the
+injury report, cross-check reputable outside sources (the official NFL injury report, team beat reporters,
+FantasyPros, ESPN and Yahoo news) with web search, and cite them. It reports the designation, body part and news date.
+ESPN doesn't publish a real chance-to-play, so Claude must never invent percentages, and it should say when data is
+stale or missing.
+
+**Setup.** Public leagues work as is. Private leagues need the `ESPN_S2` and `SWID` cookies from your ESPN login,
+set as secrets. They expire eventually and need refreshing. The data comes from ESPN's unofficial API, which can change
+without warning.
 
 ## Garmin Connect (read-only)
-Uses the unofficial `garminconnect` library (Garmin's mobile SSO flow; `garth` is deprecated and no longer logs in).
-Tools: `garmin_weekly_overview` (main one), `garmin_recent_activities`, `garmin_activity_detail`, `garmin_daily_summary`,
-`garmin_sleep`, `garmin_hrv`, `garmin_training_status`, `garmin_body_composition`, `garmin_auth_status`. Imperial units,
-weeks are Mon-Sun in `GARMIN_TZ` (default America/Denver).
+Ask Claude about your fitness and health data from Garmin Connect: training, sleep, recovery and body trends. It is
+**read-only** and uses imperial units. Weeks run Monday to Sunday in `GARMIN_TZ` (default America/Denver).
 
+**What it can do**
+- **Weekly big picture (start here):** `garmin_weekly_overview` rolls up the last 1 to 12 weeks: training volume by
+  activity type, training load, average sleep, average HRV, resting heart rate, weight and average daily steps, plus
+  first-to-last-week trends.
+- **Workouts:** `garmin_recent_activities` lists recent sessions (lifting, indoor cycling such as Peloton, tennis,
+  and so on) with type, duration, distance, heart rate, calories, training effect and load. `garmin_activity_detail`
+  digs into one: time in heart-rate zones, and for lifting the actual sets (exercise, reps and weight), or laps and
+  splits for cardio.
+- **Daily snapshot:** steps, resting heart rate, stress, Body Battery, intensity minutes and calories
+  (`garmin_daily_summary`).
+- **Sleep:** nightly duration, deep, light, REM and awake minutes, sleep score, and bed and wake times (`garmin_sleep`).
+- **Recovery:** nightly HRV with 7-day average, baseline range and Garmin's HRV status (`garmin_hrv`), and current
+  training status with acute and chronic load, the 4-week load focus versus targets, VO2 max, training readiness and
+  recovery time (`garmin_training_status`).
+- **Body composition:** weigh-ins from a Withings scale synced to Garmin: weight, body fat %, muscle and bone mass,
+  water % and BMI (`garmin_body_composition`).
+- **Connection check:** `garmin_auth_status` reports whether the session and saved tokens are working.
+
+**Things you might ask**
+- "How has my training and sleep looked over the last month?"
+- "Am I recovering well enough to lift heavy today?"
+- "Show my last leg day: exercises, sets and weights."
+- "Is my weight and body fat trending the way I expect?"
+
+**Guardrails.** Claude is not a doctor: it's instructed to describe health data as trends to discuss with a
+professional if something looks concerning, not to diagnose.
+
+**Setup and politeness.** It uses the unofficial `garminconnect` library (Garmin's mobile SSO flow; `garth` is
+deprecated and no longer logs in), so it can break if Garmin changes things.
 - **Garmin tokens:** run `uv run python scripts/garmin_login.py` once locally (prompts for an MFA code if Garmin asks).
   It writes `data/garmin/garmin_tokens.json` (gitignored). The access token auto-refreshes and the refresh token is
   written back to that file, so the server normally never sends your password.
