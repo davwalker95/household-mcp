@@ -1,5 +1,5 @@
-app = "your-fly-app"
-primary_region = "dfw"  # Dallas: Denver (den) isn't offered on Fly, this is the nearest
+app = "your-fly-app"          # globally unique Fly app name
+primary_region = "dfw"          # pick the region nearest you (fly platform regions)
 
 [build]
 

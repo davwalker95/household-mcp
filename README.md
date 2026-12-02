@@ -230,8 +230,9 @@ Create `modules/<name>/__init__.py` with `register(mcp)`, prefix tool names, add
    `kroger_auth_status` and open the login link once.
 
 ## Deploy (Fly.io)
-Live at `https://your-fly-app.fly.dev` (app `your-fly-app`, Dallas, 1 GB volume at `/data`). This is what makes
-it work from the Claude mobile app.
+Runs as one small Fly.io machine with a 1 GB volume at `/data`. This is what makes it work from the Claude mobile app.
+Copy `fly.example.toml` to `fly.toml` (gitignored, so your app name and URL never land in the repo) and set your app
+name and URL there.
 
 - **Endpoint auth:** single-owner OAuth 2.1 (`auth_provider.py`). Claude registers via DCR, only
   `https://claude.ai/api/mcp/auth_callback` is an allowed redirect, and you approve on `/login` with `OWNER_PASSWORD`.
@@ -239,25 +240,25 @@ it work from the Claude mobile app.
 - **Secrets** (`fly secrets set`): `KROGER_CLIENT_ID`, `KROGER_CLIENT_SECRET`, `KROGER_ZIP`, `TOKEN_ENCRYPTION_KEY`, `OWNER_PASSWORD`, for private ESPN leagues `ESPN_S2` and `SWID`, and optionally `GARMIN_EMAIL` / `GARMIN_PASSWORD` (fallback login only).
   Non-secret config (`PUBLIC_URL`, `KROGER_REDIRECT_URI`) lives in `fly.toml`.
 - **Deploy:** `bash scripts/fly.sh deploy --ha=false --yes` (see the deploy token section). Run `uv run pytest` first.
-- **Kroger app registration** must list both `http://localhost:8000/callback` and `https://your-fly-app.fly.dev/callback`.
-- **Connect Claude:** claude.ai -> Settings -> Connectors -> Add custom connector -> `https://your-fly-app.fly.dev/mcp`, then enter the owner password.
+- **Kroger app registration** must list both `http://localhost:8000/callback` and `https://<your-app>.fly.dev/callback`.
+- **Connect Claude:** claude.ai -> Settings -> Connectors -> Add custom connector -> `https://<your-app>.fly.dev/mcp`, then enter the owner password.
 - **First use:** set the store, then run `kroger_auth_status` and open the login link once (local and cloud keep separate tokens, preferences and history).
 - **Garmin tokens on Fly:** the server reads `/data/garmin/garmin_tokens.json`. Upload the file from your local login:
-  wake the machine first (it auto-stops when idle, and ssh needs it running) with `curl.exe https://your-fly-app.fly.dev/health` (on Windows PowerShell plain `curl` is `Invoke-WebRequest`),
+  wake the machine first (it auto-stops when idle, and ssh needs it running) with `curl.exe https://<your-app>.fly.dev/health` (on Windows PowerShell plain `curl` is `Invoke-WebRequest`),
   then `fly ssh console -C "mkdir -p /data/garmin"`, then `fly ssh sftp shell` and
   `put data/garmin/garmin_tokens.json /data/garmin/garmin_tokens.json`. Log in from your own computer rather than
   letting Fly do it: Garmin is much more likely to rate-limit or challenge logins from datacenter IPs.
 
 ## Kroger firewall note
 Kroger's firewall (Akamai) 403s `/products` from Fly's shared egress IPs (IPv6 first, later the shared IPv4 too).
-The app has a dedicated egress IP (`fly ips allocate-egress -a your-fly-app -r dfw`, ~$3.50/mo) and Kroger clients
+The fix is a dedicated egress IP (`fly ips allocate-egress -a <your-app> -r <region>`, ~$3.50/mo) and Kroger clients
 are forced to IPv4. If searches 403 again: probe from the machine with `fly ssh console`, and compare with a local run.
 
 ## Fly deploy token (no more `fly auth login`)
 `scripts/fly.sh` runs flyctl with an app-scoped deploy token kept OUTSIDE the repo at `~/.fly/household-mcp-token`
-(file permissions limited to the owner). It can deploy, restart, read status/logs/IPs and SSH into `your-fly-app`
+(file permissions limited to the owner). It can deploy, restart, read status/logs/IPs and SSH into `<your-app>`
 and nothing else. Created with a 1-year lifetime (Dec 2026); renew with
-`fly auth login` then `fly tokens create deploy -a your-fly-app -x 8760h > ~/.fly/household-mcp-token`.
+`fly auth login` then `fly tokens create deploy -a <your-app> -x 8760h > ~/.fly/household-mcp-token`.
 Usage: `bash scripts/fly.sh deploy --ha=false --yes`, `bash scripts/fly.sh status`, `bash scripts/fly.sh logs --no-tail`.
 
 ## Health checks
@@ -265,8 +266,31 @@ A scheduled task in the Claude desktop app tests the King Soopers tools twice a 
 live search, the safety-rail staging check, the Fly egress IP, and that code is committed, pushed and deployed. It fixes
 and redeploys problems on its own, but it never adds anything to the real cart.
 
-## Source control
-Private GitHub repo: https://github.com/davwalker95/household-mcp (branch `master`). Keep it private: it identifies
-the deployment (Fly app name/URL, store). No secrets are tracked; `scripts/check_secrets.sh` runs as a pre-commit hook
-(install on a new clone with `bash scripts/install_hooks.sh`). Never bypass it with `--no-verify`. If a secret is ever
-pushed, rotate it first (Kroger secret, Fly token, owner password), then clean the history.
+## Source control and secrets
+GitHub repo: https://github.com/davwalker95/household-mcp. No credentials or deployment-specific values are tracked:
+secrets live in `.env` (local) and Fly secrets, and your app name, URL and store live in your untracked `fly.toml`,
+`.env` and the server database. Guards against leaks:
+
+- `scripts/check_secrets.sh` runs as a pre-commit hook (install on a new clone with `bash scripts/install_hooks.sh`). It
+  blocks env files, databases and token/key files, credential-shaped strings, and the actual values in your `.env`.
+  Never bypass it with `--no-verify`.
+- CI (`.github/workflows/ci.yml`) runs the tests and a gitleaks secret scan on every push and pull request.
+- If a secret is ever pushed, rotate it first (Kroger secret, Fly token, owner password), then clean the history.
+
+# Using it yourself
+This is a personal project, shared as-is. To run your own copy you need your own accounts and keys: a Kroger
+Developer app (free, developer.kroger.com) for King Soopers or any Kroger-family store, optionally your own ESPN league
+cookies and Garmin login, and a Fly.io app if you want it on your phone. Nothing in this repo gives access to anyone
+else's server, cart or data. Follow [Local setup](#local-setup), then [Deploy](#deploy-flyio).
+
+# Disclaimer
+Not affiliated with or endorsed by King Soopers, The Kroger Co., ESPN or Garmin. King Soopers uses the public Kroger
+Developer API under your own developer account and its terms. The ESPN and Garmin modules use unofficial, undocumented
+APIs that can change or break at any time; use them for your own personal data only and at your own risk. Cart adds are
+not orders: always review your cart and check out yourself.
+
+# Security
+See [SECURITY.md](SECURITY.md) to report a vulnerability privately.
+
+# License
+[MIT](LICENSE)

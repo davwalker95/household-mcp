@@ -96,3 +96,37 @@ async def test_full_flow(app):
         old = await c.post("/token", data={"grant_type": "refresh_token", "refresh_token": t["refresh_token"],
                                            "client_id": reg["client_id"]})
         assert old.status_code == 400  # rotated
+
+
+async def _new_rid(c) -> str:
+    challenge = base64.urlsafe_b64encode(hashlib.sha256(b"v" * 48).digest()).rstrip(b"=").decode()
+    reg = (await c.post("/register", json={
+        "redirect_uris": [CB], "client_name": "Claude", "token_endpoint_auth_method": "none",
+        "grant_types": ["authorization_code", "refresh_token"], "response_types": ["code"]})).json()
+    r = await c.get("/authorize", params={
+        "response_type": "code", "client_id": reg["client_id"], "redirect_uri": CB, "state": "s",
+        "code_challenge": challenge, "code_challenge_method": "S256", "scope": "household"})
+    return parse_qs(urlparse(r.headers["location"]).query)["rid"][0]
+
+
+async def test_attacker_lockout_does_not_lock_out_the_owner(app):
+    async with client(app) as c:
+        rid = await _new_rid(c)
+        attacker, owner = {"Fly-Client-IP": "203.0.113.9"}, {"Fly-Client-IP": "198.51.100.7"}
+        for _ in range(5):
+            r = await c.post("/login", data={"rid": rid, "password": "guess"}, headers=attacker)
+            assert r.status_code == 401
+        blocked = await c.post("/login", data={"rid": rid, "password": "correct horse battery"}, headers=attacker)
+        assert blocked.status_code == 429  # attacker is locked out, even with the right password
+        ok = await c.post("/login", data={"rid": rid, "password": "correct horse battery"}, headers=owner)
+        assert ok.status_code == 302  # the owner, from another address, still gets in
+
+
+async def test_global_ceiling_slows_distributed_guessing(app):
+    async with client(app) as c:
+        rid = await _new_rid(c)
+        for i in range(30):
+            r = await c.post("/login", data={"rid": rid, "password": "guess"}, headers={"Fly-Client-IP": f"10.0.0.{i}"})
+            assert r.status_code == 401
+        r = await c.post("/login", data={"rid": rid, "password": "guess"}, headers={"Fly-Client-IP": "10.0.1.1"})
+        assert r.status_code == 429

@@ -24,3 +24,6 @@ owner_password*
 .vscode/
 .idea/
 *.log
+
+# real deployment config stays local (copy fly.example.toml to fly.toml)
+fly.toml

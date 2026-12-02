@@ -30,7 +30,9 @@ CODE_TTL = 300
 PENDING_TTL = 600
 ACCESS_TTL = 3600
 REFRESH_TTL = 90 * 86400
-MAX_FAILS, LOCKOUT = 5, 900  # failed password attempts before a 15-minute lockout
+# Failed owner-password attempts within LOCKOUT seconds before logins are refused. Counted per client IP so a
+# stranger can only lock out themselves, with a higher global ceiling to slow down distributed guessing.
+MAX_FAILS_PER_IP, MAX_FAILS_GLOBAL, LOCKOUT = 5, 30, 900
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS oauth_clients (client_id TEXT PRIMARY KEY, info TEXT NOT NULL);
@@ -60,7 +62,7 @@ class OwnerOAuthProvider:
             raise ValueError("OWNER_PASSWORD must be at least 12 characters")
         self._pw = owner_password.encode()
         self._allowed = allowed_redirects
-        self._fails: list[float] = []
+        self._fails: dict[str, list[float]] = {}
         with db.connect() as c:
             _init(c)
 
@@ -99,10 +101,16 @@ class OwnerOAuthProvider:
                 c.execute("DELETE FROM oauth_pending WHERE rid=?", (rid,))
         return row
 
-    def _locked(self) -> bool:
-        now = time.time()
-        self._fails = [t for t in self._fails if t > now - LOCKOUT]
-        return len(self._fails) >= MAX_FAILS
+    @staticmethod
+    def _client_ip(request: Request) -> str:
+        # Fly's proxy sets Fly-Client-IP to the real caller; fall back to the socket peer elsewhere.
+        return request.headers.get("fly-client-ip") or (request.client.host if request.client else "unknown")
+
+    def _locked(self, ip: str) -> bool:
+        cutoff = time.time() - LOCKOUT
+        self._fails = {k: kept for k, v in self._fails.items() if (kept := [t for t in v if t > cutoff])}
+        total = sum(len(v) for v in self._fails.values())
+        return len(self._fails.get(ip, [])) >= MAX_FAILS_PER_IP or total >= MAX_FAILS_GLOBAL
 
     async def login_get(self, request: Request) -> HTMLResponse:
         rid = request.query_params.get("rid", "")
@@ -115,10 +123,11 @@ class OwnerOAuthProvider:
         rid, pw = str(form.get("rid", "")), str(form.get("password", ""))
         if not self._pending(rid):
             return HTMLResponse("Login link expired. Start again from Claude.", status_code=400)
-        if self._locked():
+        ip = self._client_ip(request)
+        if self._locked(ip):
             return HTMLResponse("Too many attempts. Try again in 15 minutes.", status_code=429)
         if not hmac.compare_digest(pw.encode(), self._pw):
-            self._fails.append(time.time())
+            self._fails.setdefault(ip, []).append(time.time())
             log.warning("failed owner login")
             return HTMLResponse(_FORM.format(rid=html.escape(rid), msg="Wrong password."), status_code=401)
         row = self._pending(rid, consume=True)
