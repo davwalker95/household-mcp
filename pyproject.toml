@@ -6,7 +6,7 @@ dependencies = [
     "cryptography>=50.0.1",
     "espn-api>=0.44.1",
     "garminconnect>=0.3.19",
-    "httpx>=0.28.1",
+    "httpx>=0.29.0",
     "mcp[cli]>=2.2.0",
     "python-dotenv>=1.2.3",
 ]
