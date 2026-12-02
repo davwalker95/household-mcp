@@ -17,6 +17,7 @@ BASE = "https://mcp.example.test"
 
 @pytest.fixture
 def app(tmp_path, monkeypatch):
+    monkeypatch.setenv("FLY_APP_NAME", "test-app")  # behave as on Fly: trust Fly-Client-IP
     monkeypatch.setattr(config, "DATA_DIR", tmp_path)
     monkeypatch.setattr(config, "DB_PATH", tmp_path / "t.db")
     monkeypatch.setattr(config, "PUBLIC_URL", BASE)
@@ -130,3 +131,82 @@ async def test_global_ceiling_slows_distributed_guessing(app):
             assert r.status_code == 401
         r = await c.post("/login", data={"rid": rid, "password": "guess"}, headers={"Fly-Client-IP": "10.0.1.1"})
         assert r.status_code == 429
+
+
+async def test_forwarded_for_is_ignored_only_fly_client_ip_counts(app):
+    """On Fly, Fly-Client-IP is overwritten by the proxy with the real caller (verified live), while
+    X-Forwarded-For keeps whatever the client sent. Rotating fake X-Forwarded-For values must not help."""
+    async with client(app) as c:
+        rid = await _new_rid(c)
+        for i in range(5):
+            r = await c.post("/login", data={"rid": rid, "password": "guess"},
+                             headers={"X-Forwarded-For": f"1.1.1.{i}", "Fly-Client-IP": "203.0.113.9"})
+            assert r.status_code == 401
+        r = await c.post("/login", data={"rid": rid, "password": "guess"},
+                         headers={"X-Forwarded-For": "8.8.8.8", "Fly-Client-IP": "203.0.113.9"})
+        assert r.status_code == 429
+
+
+async def test_off_fly_forged_client_ip_header_is_ignored(app, monkeypatch):
+    """Not on Fly: nothing rewrites Fly-Client-IP, so it must not be trusted (only the socket peer counts)."""
+    monkeypatch.delenv("FLY_APP_NAME")
+    async with client(app) as c:
+        rid = await _new_rid(c)
+        for i in range(5):
+            r = await c.post("/login", data={"rid": rid, "password": "guess"}, headers={"Fly-Client-IP": f"5.5.5.{i}"})
+            assert r.status_code == 401
+        r = await c.post("/login", data={"rid": rid, "password": "guess"}, headers={"Fly-Client-IP": "5.5.5.99"})
+        assert r.status_code == 429  # all five counted against the same real peer despite forged headers
+
+
+async def _register(c):
+    return await c.post("/register", json={
+        "redirect_uris": [CB], "client_name": "Claude", "token_endpoint_auth_method": "none",
+        "grant_types": ["authorization_code", "refresh_token"], "response_types": ["code"]})
+
+
+async def test_registration_rate_limit(app):
+    async with client(app) as c:
+        for _ in range(20):
+            assert (await _register(c)).status_code == 201
+        assert (await _register(c)).status_code == 400
+
+
+async def test_client_table_is_capped_by_pruning_unused_clients(app, monkeypatch):
+    import auth_provider
+    from storage import db
+    monkeypatch.setattr(auth_provider, "MAX_CLIENTS", 3)
+    async with client(app) as c:
+        ids = [(await _register(c)).json()["client_id"] for _ in range(6)]
+    with db.connect() as conn:
+        left = [r[0] for r in conn.execute("SELECT client_id FROM oauth_clients ORDER BY rowid")]
+    assert len(left) == 3 and left == ids[-3:]  # oldest unused ones pruned, newest kept
+
+
+async def test_outstanding_login_links_are_capped(app, monkeypatch):
+    import auth_provider
+    monkeypatch.setattr(auth_provider, "MAX_PENDING", 2)
+    async with client(app) as c:
+        await _new_rid(c)
+        await _new_rid(c)
+        challenge = base64.urlsafe_b64encode(hashlib.sha256(b"v" * 48).digest()).rstrip(b"=").decode()
+        reg = (await _register(c)).json()
+        r = await c.get("/authorize", params={
+            "response_type": "code", "client_id": reg["client_id"], "redirect_uri": CB, "state": "s",
+            "code_challenge": challenge, "code_challenge_method": "S256", "scope": "household"})
+        assert "/login" not in r.headers.get("location", "")
+        assert "temporarily_unavailable" in (r.headers.get("location", "") + r.text)
+
+
+async def test_clients_with_live_tokens_are_never_pruned(app, monkeypatch):
+    import time as _t
+    import auth_provider
+    from storage import db
+    monkeypatch.setattr(auth_provider, "MAX_CLIENTS", 2)
+    async with client(app) as c:
+        ids = [(await _register(c)).json()["client_id"] for _ in range(2)]
+        with db.connect() as conn:  # both clients are in active use
+            for i, cid in enumerate(ids):
+                conn.execute("INSERT INTO oauth_tokens VALUES (?,?,?,?,?,?)",
+                             (f"h{i}", "access", cid, "[]", None, _t.time() + 3600))
+        assert (await _register(c)).status_code == 400  # refused rather than evicting a live connection

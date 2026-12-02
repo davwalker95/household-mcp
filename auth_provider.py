@@ -6,6 +6,7 @@ Only Claude's callback URL may be registered as a redirect. Tokens are stored ha
 """
 import hashlib
 import hmac
+import os
 import html
 import json
 import logging
@@ -13,6 +14,7 @@ import secrets
 import time
 
 from mcp.server.auth.provider import (
+    AuthorizeError,
     AccessToken, AuthorizationCode, AuthorizationParams, RefreshToken, TokenError, construct_redirect_uri,
     RegistrationError,
 )
@@ -33,6 +35,10 @@ REFRESH_TTL = 90 * 86400
 # Failed owner-password attempts within LOCKOUT seconds before logins are refused. Counted per client IP so a
 # stranger can only lock out themselves, with a higher global ceiling to slow down distributed guessing.
 MAX_FAILS_PER_IP, MAX_FAILS_GLOBAL, LOCKOUT = 5, 30, 900
+# Abuse limits for the public OAuth endpoints (registration and authorize need no password, so cap them).
+MAX_CLIENTS = 50              # registered clients kept; oldest ones without live tokens are pruned first
+MAX_REGISTRATIONS_PER_HOUR = 20
+MAX_PENDING = 50              # login links that may be outstanding at once
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS oauth_clients (client_id TEXT PRIMARY KEY, info TEXT NOT NULL);
@@ -63,6 +69,7 @@ class OwnerOAuthProvider:
         self._pw = owner_password.encode()
         self._allowed = allowed_redirects
         self._fails: dict[str, list[float]] = {}
+        self._registrations: list[float] = []
         with db.connect() as c:
             _init(c)
 
@@ -78,10 +85,30 @@ class OwnerOAuthProvider:
             if str(uri) not in self._allowed:
                 log.warning("rejected client registration with redirect %s", uri)
                 raise RegistrationError(error="invalid_redirect_uri", error_description="Redirect URI not allowed")
+        now = time.time()
+        self._registrations = [t for t in self._registrations if t > now - 3600]
+        if len(self._registrations) >= MAX_REGISTRATIONS_PER_HOUR:
+            log.warning("client registration refused: hourly limit reached")
+            raise RegistrationError(error="invalid_client_metadata",
+                                    error_description="Too many registrations; try again later")
+        full = False
         with db.connect() as c:
             _init(c)
-            c.execute("INSERT OR REPLACE INTO oauth_clients VALUES (?,?)",
-                      (client_info.client_id, client_info.model_dump_json()))
+            count = c.execute("SELECT COUNT(*) FROM oauth_clients").fetchone()[0]
+            if count >= MAX_CLIENTS:
+                # prune the oldest clients that hold no live tokens (Claude re-registers on each new connection)
+                c.execute(
+                    "DELETE FROM oauth_clients WHERE client_id IN (SELECT client_id FROM oauth_clients "
+                    "WHERE client_id NOT IN (SELECT client_id FROM oauth_tokens WHERE expires > ?) "
+                    "ORDER BY rowid LIMIT ?)", (now, count - MAX_CLIENTS + 1))
+                full = c.execute("SELECT COUNT(*) FROM oauth_clients").fetchone()[0] >= MAX_CLIENTS
+            if not full:
+                c.execute("INSERT OR REPLACE INTO oauth_clients VALUES (?,?)",
+                          (client_info.client_id, client_info.model_dump_json()))
+        if full:  # raised outside the `with`: the SDK's error types are frozen and can't pass through it
+            log.warning("client registration refused: client table full")
+            raise RegistrationError(error="invalid_client_metadata", error_description="Too many registered clients")
+        self._registrations.append(now)
 
     # ---- authorization (owner login) ----
     async def authorize(self, client: OAuthClientInformationFull, params: AuthorizationParams) -> str:
@@ -89,8 +116,14 @@ class OwnerOAuthProvider:
         with db.connect() as c:
             _init(c)
             c.execute("DELETE FROM oauth_pending WHERE expires < ?", (time.time(),))
-            c.execute("INSERT INTO oauth_pending VALUES (?,?,?,?)",
-                      (rid, client.client_id, params.model_dump_json(), time.time() + PENDING_TTL))
+            full = c.execute("SELECT COUNT(*) FROM oauth_pending").fetchone()[0] >= MAX_PENDING
+            if not full:
+                c.execute("INSERT INTO oauth_pending VALUES (?,?,?,?)",
+                          (rid, client.client_id, params.model_dump_json(), time.time() + PENDING_TTL))
+        if full:
+            log.warning("authorize refused: too many outstanding login links")
+            raise AuthorizeError(error="temporarily_unavailable",
+                                 error_description="Too many pending logins; try again in a few minutes")
         return f"{config.PUBLIC_URL}/login?rid={rid}"
 
     def _pending(self, rid: str, consume: bool = False):
@@ -103,8 +136,13 @@ class OwnerOAuthProvider:
 
     @staticmethod
     def _client_ip(request: Request) -> str:
-        # Fly's proxy sets Fly-Client-IP to the real caller; fall back to the socket peer elsewhere.
-        return request.headers.get("fly-client-ip") or (request.client.host if request.client else "unknown")
+        """The caller's real IP. On Fly (FLY_APP_NAME is set), Fly's proxy OVERWRITES Fly-Client-IP with the
+        address it accepted the connection from, so a forged value never reaches us (verified on the live
+        server). X-Forwarded-For is NOT used: Fly keeps client-supplied entries and appends its own edge address.
+        Anywhere else, only the socket peer is trusted."""
+        if os.environ.get("FLY_APP_NAME") and request.headers.get("fly-client-ip"):
+            return request.headers["fly-client-ip"]
+        return request.client.host if request.client else "unknown"
 
     def _locked(self, ip: str) -> bool:
         cutoff = time.time() - LOCKOUT
@@ -128,7 +166,7 @@ class OwnerOAuthProvider:
             return HTMLResponse("Too many attempts. Try again in 15 minutes.", status_code=429)
         if not hmac.compare_digest(pw.encode(), self._pw):
             self._fails.setdefault(ip, []).append(time.time())
-            log.warning("failed owner login")
+            log.warning("failed owner login from %s", ip)
             return HTMLResponse(_FORM.format(rid=html.escape(rid), msg="Wrong password."), status_code=401)
         row = self._pending(rid, consume=True)
         params = AuthorizationParams.model_validate_json(row["params"])
