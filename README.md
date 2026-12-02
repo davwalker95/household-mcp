@@ -1,10 +1,17 @@
 # household-mcp
 
-A personal [MCP](https://modelcontextprotocol.io) server that lets Claude do household chores for you. The main
-feature, and the reason it exists, is **King Soopers grocery shopping**: plan a recipe or a week of meals with Claude,
-and Claude fills your King Soopers cart for you, with a built-in review step so nothing wrong ends up in your order.
-Two smaller modules share the same server: **ESPN fantasy football** (league, lineup and waiver help) and
-**Garmin** (training, sleep and recovery data). See [Other modules](#other-modules).
+A personal [MCP](https://modelcontextprotocol.io) server that lets Claude handle everyday chores for you, from your
+phone or computer. It is one server made of **three separate products**, each with its own set of tools:
+
+| | Product | What it does | Status |
+|---|---|---|---|
+| 1 | **[King Soopers](#king-soopers-from-recipe-to-pickup-order)** (primary) | Turns a recipe or grocery list into a King Soopers cart for pickup, with a built-in staging and review step so nothing wrong ends up in your order | Read and write (adds to your cart; you check out in the King Soopers app) |
+| 2 | **[Fantasy football](#espn-fantasy-football-read-only)** | Answers questions about your ESPN fantasy league: standings, matchups, lineups, waivers and injuries | Read-only |
+| 3 | **[Garmin](#garmin-connect-read-only)** | Answers questions about your training, sleep, recovery and body data from Garmin Connect | Read-only |
+
+King Soopers is the main reason this exists and gets the most detail below. Fantasy football and Garmin are smaller
+add-ons that share the same server, login and hosting. Setup, deployment and operations for all three are in
+[Setup and operations](#setup-and-operations).
 
 ---
 
