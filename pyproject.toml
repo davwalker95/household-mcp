@@ -21,3 +21,8 @@ dev = [
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 pythonpath = ["."]
+
+[tool.uv]
+# espn-api 0.46 caps urllib3 at 2.2.3 (vulnerable; Dependabot alerts) but only uses it through requests,
+# and every espn-api 1.x pins idna<3.16, which conflicts with mcp. Lift the stale cap instead.
+override-dependencies = ["urllib3>=2.8.0"]
