@@ -9,11 +9,11 @@ from starlette.responses import PlainTextResponse
 
 import config
 from auth_provider import SCOPE, OwnerOAuthProvider
-from modules import espn_ff, garmin, kroger
+from modules import espn_ff, formula_watch, garmin, kroger
 
 logging.basicConfig(level=logging.INFO, stream=sys.stderr, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 
-MODULES = [kroger, espn_ff, garmin]
+MODULES = [kroger, espn_ff, garmin, formula_watch]
 INSTRUCTIONS = (
     "Household helper. kroger_* tools search King Soopers products and add them to the user's cart. "
     "Cart adds are not orders; the user checks out in the King Soopers app. "
@@ -31,7 +31,10 @@ INSTRUCTIONS = (
     "no real play probability exists, so never invent percentages. Say when data is stale or unavailable. "
     "garmin_* tools read the user's Garmin Connect fitness and health data (read-only, imperial units). "
     "Start with garmin_weekly_overview, then drill in. You are not a doctor: frame health observations as "
-    "trends to discuss with a professional when they look concerning."
+    "trends to discuss with a professional when they look concerning. "
+    "formula_stock_check checks whether Kendamil Goat infant formula is in stock at nearby King Soopers and "
+    "Target stores and Kendamil.com (read-only). Lead with in-stock places, nearest first, with address and "
+    "aisle; say stock data can lag the shelf and to call ahead; mention Walmart isn't checked."
 )
 
 

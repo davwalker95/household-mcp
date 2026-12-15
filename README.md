@@ -209,6 +209,23 @@ deprecated and no longer logs in), so it can break if Garmin changes things.
   429 pauses all Garmin calls for 15 minutes, and a failed login waits 30 minutes before retrying.
 - **If tools say the session expired:** re-run the login script and re-upload the token file (see Deploy below).
 
+## Formula watch (read-only)
+Checks whether Kendamil Goat infant formula is in stock near home, because it keeps selling out.
+
+- **Ask Claude:** `formula_stock_check` covers every King Soopers and Target within 15 miles of your center point,
+  plus Kendamil.com. It returns in-stock places first, nearest first, with miles, address, phone, price and aisle.
+  No logins: King Soopers uses the app credentials (the official Kroger API), Target uses the public availability
+  service its own product page calls, and Kendamil.com uses the store's public product feed. One check is about 45
+  requests, so results are reused for 10 minutes. Walmart and Amazon block automated requests and are not checked.
+- **Daily report on your PC:** `uv run python scripts/formula_watch.py --notify`, scheduled with Windows Task
+  Scheduler. It writes `data/formula_watch/latest.html` and `history.jsonl`, shows a Windows notification and, if
+  configured, updates a Google Sheet (a "Latest" tab plus one "History" row a day).
+- **Google Sheet:** paste `scripts/formula_watch_sheet.gs` into the sheet's Apps Script, set its `SECRET` to
+  `SHEET_SECRET` from `.env`, deploy it as a web app and put the `/exec` URL in `SHEET_WEBHOOK_URL`. The web app
+  only accepts posts carrying that secret. The server never writes to the sheet, so it never needs these two values.
+- **Your location stays private:** set `FORMULA_WATCH_CENTER_NAME`, `_LAT`, `_LON` and `_ZIP` in `.env` (and as Fly
+  secrets for the deployed server). The defaults are downtown Denver.
+
 ## Adding a module
 Create `modules/<name>/__init__.py` with `register(mcp)`, prefix tool names, add it to `MODULES` in `server.py`.
 

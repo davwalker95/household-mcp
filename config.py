@@ -15,6 +15,15 @@ KROGER_REDIRECT_URI = os.environ.get("KROGER_REDIRECT_URI", "http://localhost:80
 KROGER_ZIP = os.environ.get("KROGER_ZIP", "")
 KROGER_API_BASE = os.environ.get("KROGER_API_BASE", "https://api.kroger.com/v1")
 
+# Formula watch: center point to search around (defaults are downtown Denver; set your own in .env)
+FORMULA_WATCH_CENTER_NAME = os.environ.get("FORMULA_WATCH_CENTER_NAME") or "Downtown Denver, CO"
+FORMULA_WATCH_LAT = float(os.environ.get("FORMULA_WATCH_LAT") or "39.7392")
+FORMULA_WATCH_LON = float(os.environ.get("FORMULA_WATCH_LON") or "-104.9903")
+FORMULA_WATCH_ZIP = os.environ.get("FORMULA_WATCH_ZIP") or "80202"
+# Daily script only (never needed on the server): Google Sheet web app + shared secret
+SHEET_WEBHOOK_URL = os.environ.get("SHEET_WEBHOOK_URL", "").strip()
+SHEET_SECRET = os.environ.get("SHEET_SECRET", "").strip()
+
 ESPN_S2 = os.environ.get("ESPN_S2", "")
 ESPN_SWID = os.environ.get("SWID", "")
 
