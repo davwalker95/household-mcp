@@ -1,0 +1,219 @@
+# year | genre | source | artist | title
+1970 | folk | hit | Simon & Garfunkel | Bridge over Troubled Water
+1970 | rock | hit | The Beatles | Let It Be
+1970 | soul | hit | The Jackson 5 | ABC
+1970 | soul | hit | The Jackson 5 | I'll Be There
+1970 | soul | hit | Edwin Starr | War
+1970 | pop | hit | The Carpenters | (They Long to Be) Close to You
+1970 | rock | hit | The Guess Who | American Woman
+1970 | soul | hit | Diana Ross | Ain't No Mountain High Enough
+1970 | rock | hit | Three Dog Night | Mama Told Me (Not to Come)
+1970 | soul | hit | The Temptations | Ball of Confusion
+1970 | rock | hit | Creedence Clearwater Revival | Lookin' Out My Back Door
+1970 | rock | acclaim | Derek and the Dominos | Layla
+1970 | rock | acclaim | Black Sabbath | Paranoid
+1970 | folk | acclaim | Neil Young | Only Love Can Break Your Heart
+1970 | funk | genre | James Brown | Get Up (I Feel Like Being a) Sex Machine
+1970 | latin | hit | Santana | Black Magic Woman
+1970 | soul | genre | Stevie Wonder | Signed, Sealed, Delivered I'm Yours
+1970 | rock | acclaim | The Velvet Underground | Sweet Jane
+1971 | rock | hit | Three Dog Night | Joy to the World
+1971 | rock | hit | Rod Stewart | Maggie May
+1971 | soul | acclaim | Marvin Gaye | What's Going On
+1971 | soul | genre | Bill Withers | Ain't No Sunshine
+1971 | soul | hit | Isaac Hayes | Theme from Shaft
+1971 | folk | hit | Carole King | It's Too Late
+1971 | folk | hit | James Taylor | You've Got a Friend
+1971 | country | hit | John Denver | Take Me Home, Country Roads
+1971 | rock | acclaim | Led Zeppelin | Stairway to Heaven
+1971 | rock | acclaim | The Who | Baba O'Riley
+1971 | rock | acclaim | John Lennon | Imagine
+1971 | folk | acclaim | Joni Mitchell | A Case of You
+1971 | soul | hit | The Temptations | Just My Imagination (Running Away with Me)
+1971 | rock | acclaim | The Rolling Stones | Brown Sugar
+1971 | soul | genre | Al Green | Let's Stay Together
+1971 | funk | genre | Sly & the Family Stone | Family Affair
+1971 | rock | hit | Janis Joplin | Me and Bobby McGee
+1971 | rock | acclaim | David Bowie | Life on Mars?
+1971 | country | genre | Loretta Lynn & Conway Twitty | After the Fire Is Gone
+1972 | folk | hit | Don McLean | American Pie
+1972 | folk | hit | America | A Horse with No Name
+1972 | folk | hit | Neil Young | Heart of Gold
+1972 | soul | hit | Roberta Flack | The First Time Ever I Saw Your Face
+1972 | soul | hit | Bill Withers | Lean on Me
+1972 | soul | hit | The Temptations | Papa Was a Rollin' Stone
+1972 | funk | hit | Curtis Mayfield | Superfly
+1972 | soul | genre | The O'Jays | Back Stabbers
+1972 | soul | hit | Al Green | I'm Still in Love with You
+1972 | rock | hit | Looking Glass | Brandy (You're a Fine Girl)
+1972 | pop | hit | Gilbert O'Sullivan | Alone Again (Naturally)
+1972 | soul | hit | Johnny Nash | I Can See Clearly Now
+1972 | reggae | acclaim | Jimmy Cliff | The Harder They Come
+1972 | rock | acclaim | David Bowie | Starman
+1972 | rock | acclaim | Lou Reed | Walk on the Wild Side
+1972 | soul | acclaim | Stevie Wonder | Superstition
+1972 | rock | hit | Elton John | Rocket Man
+1972 | rock | acclaim | The Rolling Stones | Tumbling Dice
+1972 | soul | genre | The Staple Singers | I'll Take You There
+1972 | jazz | hit | Deodato | Also Sprach Zarathustra (2001)
+1973 | soul | hit | Marvin Gaye | Let's Get It On
+1973 | soul | hit | Gladys Knight & the Pips | Midnight Train to Georgia
+1973 | rock | hit | Elton John | Crocodile Rock
+1973 | rock | acclaim | Elton John | Goodbye Yellow Brick Road
+1973 | soul | genre | Stevie Wonder | Living for the City
+1973 | soul | hit | Stevie Wonder | You Are the Sunshine of My Life
+1973 | rock | hit | Paul McCartney & Wings | Live and Let Die
+1973 | rock | acclaim | Pink Floyd | Money
+1973 | rock | hit | The Allman Brothers Band | Ramblin' Man
+1973 | rock | acclaim | Lynyrd Skynyrd | Free Bird
+1973 | rock | hit | Steely Dan | Reelin' in the Years
+1973 | pop | hit | Tony Orlando and Dawn | Tie a Yellow Ribbon Round the Ole Oak Tree
+1973 | pop | hit | Carly Simon | You're So Vain
+1973 | folk | hit | Jim Croce | Bad, Bad Leroy Brown
+1973 | soul | hit | Roberta Flack | Killing Me Softly with His Song
+1973 | reggae | acclaim | Bob Marley & The Wailers | Get Up, Stand Up
+1973 | country | genre | Charlie Rich | Behind Closed Doors
+1973 | rock | acclaim | Bruce Springsteen | Rosalita (Come Out Tonight)
+1973 | funk | genre | Kool & the Gang | Jungle Boogie
+1973 | rock | acclaim | Iggy and the Stooges | Search and Destroy
+1973 | folk | acclaim | Gram Parsons | Return of the Grievous Angel
+1974 | pop | hit | Barbra Streisand | The Way We Were
+1974 | soul | hit | Terry Jacks | Seasons in the Sun
+1974 | rock | hit | Lynyrd Skynyrd | Sweet Home Alabama
+1974 | rock | hit | Bachman–Turner Overdrive | You Ain't Seen Nothing Yet
+1974 | soul | hit | George McCrae | Rock Your Baby
+1974 | soul | genre | Barry White | Can't Get Enough of Your Love, Babe
+1974 | rock | hit | Steve Miller Band | The Joker
+1974 | rock | hit | Paul McCartney & Wings | Band on the Run
+1974 | folk | hit | Gordon Lightfoot | Sundown
+1974 | country | hit | John Denver | Annie's Song
+1974 | pop | hit | ABBA | Waterloo
+1974 | soul | acclaim | Stevie Wonder | Boogie On Reggae Woman
+1974 | reggae | hit | Eric Clapton | I Shot the Sheriff
+1974 | country | genre | Dolly Parton | Jolene
+1974 | country | genre | Dolly Parton | I Will Always Love You
+1974 | rock | acclaim | Joni Mitchell | Help Me
+1974 | funk | genre | Ohio Players | Skin Tight
+1974 | rock | acclaim | Big Star | Thirteen
+1974 | latin | genre | Willie Colón & Héctor Lavoe | El Día de Mi Suerte
+1975 | rock | hit | Captain & Tennille | Love Will Keep Us Together
+1975 | rock | acclaim | Bruce Springsteen | Born to Run
+1975 | rock | acclaim | Queen | Bohemian Rhapsody
+1975 | rock | hit | Eagles | One of These Nights
+1975 | rock | hit | Elton John | Philadelphia Freedom
+1975 | funk | hit | Earth, Wind & Fire | Shining Star
+1975 | funk | hit | KC and the Sunshine Band | That's the Way (I Like It)
+1975 | soul | hit | The Bee Gees | Jive Talkin'
+1975 | soul | hit | Van McCoy | The Hustle
+1975 | soul | genre | LaBelle | Lady Marmalade
+1975 | country | hit | Glen Campbell | Rhinestone Cowboy
+1975 | country | genre | Willie Nelson | Blue Eyes Crying in the Rain
+1975 | country | hit | Freddy Fender | Before the Next Teardrop Falls
+1975 | rock | hit | Pink Floyd | Wish You Were Here
+1975 | rock | hit | Fleetwood Mac | Rhiannon
+1975 | rock | acclaim | Patti Smith | Gloria
+1975 | reggae | acclaim | Bob Marley & The Wailers | No Woman, No Cry
+1975 | rock | hit | Aerosmith | Walk This Way
+1975 | funk | genre | Parliament | P. Funk (Wants to Get Funked Up)
+1975 | rock | acclaim | Bob Dylan | Tangled Up in Blue
+1976 | rock | hit | Wings | Silly Love Songs
+1976 | soul | hit | Wild Cherry | Play That Funky Music
+1976 | rock | hit | Elton John & Kiki Dee | Don't Go Breaking My Heart
+1976 | pop | hit | ABBA | Dancing Queen
+1976 | soul | hit | Johnnie Taylor | Disco Lady
+1976 | rock | hit | Boston | More Than a Feeling
+1976 | rock | hit | Steve Miller Band | Rock'n Me
+1976 | rock | hit | Blue Öyster Cult | (Don't Fear) The Reaper
+1976 | rock | hit | Eagles | Hotel California
+1976 | funk | genre | Parliament | Give Up the Funk (Tear the Roof off the Sucker)
+1976 | soul | genre | Stevie Wonder | Sir Duke
+1976 | punk-metal | acclaim | Ramones | Blitzkrieg Bop
+1976 | rock | acclaim | Thin Lizzy | The Boys Are Back in Town
+1976 | soul | hit | Lou Rawls | You'll Never Find Another Love Like Mine
+1976 | country | genre | Waylon Jennings | Luckenbach, Texas (Back to the Basics of Love)
+1976 | electronic | acclaim | Kraftwerk | Trans-Europe Express
+1977 | rock | hit | Fleetwood Mac | Dreams
+1977 | rock | hit | Fleetwood Mac | Go Your Own Way
+1977 | soul | hit | Bee Gees | Stayin' Alive
+1977 | soul | hit | Bee Gees | How Deep Is Your Love
+1977 | electronic | acclaim | Donna Summer | I Feel Love
+1977 | pop | hit | Debby Boone | You Light Up My Life
+1977 | rock | hit | Andy Gibb | I Just Want to Be Your Everything
+1977 | rock | acclaim | David Bowie | "Heroes"
+1977 | punk-metal | acclaim | Sex Pistols | God Save the Queen
+1977 | punk-metal | acclaim | The Clash | White Riot
+1977 | rock | acclaim | Television | Marquee Moon
+1977 | rock | hit | Steely Dan | Peg
+1977 | reggae | acclaim | Bob Marley & The Wailers | Exodus
+1977 | reggae | genre | Bob Marley & The Wailers | Jamming
+1977 | soul | genre | Thelma Houston | Don't Leave Me This Way
+1977 | country | hit | Kenny Rogers | Lucille
+1977 | country | genre | Crystal Gayle | Don't It Make My Brown Eyes Blue
+1977 | rock | hit | Queen | We Are the Champions
+1977 | rock | hit | Billy Joel | Just the Way You Are
+1977 | funk | hit | Earth, Wind & Fire | Fantasy
+1978 | funk | hit | Chic | Le Freak
+1978 | soul | hit | Gloria Gaynor | I Will Survive
+1978 | soul | hit | Village People | Y.M.C.A.
+1978 | rock | hit | Player | Baby Come Back
+1978 | rock | hit | Gerry Rafferty | Baker Street
+1978 | rock | hit | Bee Gees | Night Fever
+1978 | pop | hit | John Travolta & Olivia Newton-John | You're the One That I Want
+1978 | rock | hit | The Rolling Stones | Miss You
+1978 | rock | hit | Foreigner | Hot Blooded
+1978 | rock | hit | Toto | Hold the Line
+1978 | rock | acclaim | Blondie | Heart of Glass
+1978 | rock | acclaim | The Cars | Just What I Needed
+1978 | rock | acclaim | Talking Heads | Take Me to the River
+1978 | punk-metal | acclaim | Buzzcocks | Ever Fallen in Love (With Someone You Shouldn't've)
+1978 | punk-metal | genre | Van Halen | Runnin' with the Devil
+1978 | country | genre | Willie Nelson | Georgia on My Mind
+1978 | country | genre | Waylon Jennings & Willie Nelson | Mammas Don't Let Your Babies Grow Up to Be Cowboys
+1978 | funk | genre | Parliament | Flash Light
+1978 | rock | acclaim | Bruce Springsteen | Badlands
+1978 | latin | genre | Rubén Blades & Willie Colón | Pedro Navaja
+1979 | rock | hit | The Knack | My Sharona
+1979 | soul | hit | Donna Summer | Bad Girls
+1979 | soul | hit | Donna Summer | Hot Stuff
+1979 | soul | hit | Michael Jackson | Don't Stop 'Til You Get Enough
+1979 | funk | hit | Chic | Good Times
+1979 | soul | hit | Sister Sledge | We Are Family
+1979 | soul | hit | Anita Ward | Ring My Bell
+1979 | rock | hit | The Doobie Brothers | What a Fool Believes
+1979 | rock | hit | Rod Stewart | Da Ya Think I'm Sexy?
+1979 | rock | hit | Supertramp | The Logical Song
+1979 | hiphop | acclaim | The Sugarhill Gang | Rapper's Delight
+1979 | punk-metal | acclaim | The Clash | London Calling
+1979 | rock | acclaim | Joy Division | Transmission
+1979 | rock | acclaim | Pink Floyd | Another Brick in the Wall, Pt. 2
+1979 | rock | acclaim | The Police | Message in a Bottle
+1979 | punk-metal | genre | AC/DC | Highway to Hell
+1979 | country | hit | Charlie Daniels Band | The Devil Went Down to Georgia
+1979 | country | hit | Kenny Rogers | The Gambler
+1979 | reggae | genre | Peter Tosh | Legalize It
+1979 | electronic | hit | M | Pop Muzik
+1979 | electronic | acclaim | Gary Numan | Cars
+1971 | jazz | acclaim | Weather Report | Birdland
+1973 | jazz | acclaim | Herbie Hancock | Chameleon
+1975 | jazz | genre | Grover Washington Jr. | Mister Magic
+1976 | jazz | hit | George Benson | This Masquerade
+1977 | jazz | genre | Chuck Mangione | Feels So Good
+1972 | blues | genre | Bonnie Raitt | Love Me Like a Man
+1974 | blues | acclaim | Bobby "Blue" Bland | Ain't No Love in the Heart of the City
+1977 | hiphop | genre | Gil Scott-Heron | The Bottle
+1970 | hiphop | acclaim | Gil Scott-Heron | The Revolution Will Not Be Televised
+1971 | latin | acclaim | Santana | Oye Como Va
+1976 | latin | genre | Celia Cruz | Quimbara
+1977 | electronic | genre | Giorgio Moroder | Chase
+1978 | electronic | acclaim | Kraftwerk | The Model
+1976 | folk | acclaim | Emmylou Harris | Boulder to Birmingham
+1975 | folk | acclaim | Townes Van Zandt | Pancho and Lefty
+1977 | folk | genre | Jackson Browne | Running on Empty
+1972 | folk | genre | Cat Stevens | Morning Has Broken
+1970 | folk | hit | Cat Stevens | Wild World
+1979 | soul | genre | McFadden & Whitehead | Ain't No Stoppin' Us Now
+1974 | soul | acclaim | Minnie Riperton | Lovin' You
+1976 | soul | acclaim | Marvin Gaye | I Want You
+1978 | funk | acclaim | Funkadelic | One Nation Under a Groove
+1977 | punk-metal | acclaim | Iggy Pop | Lust for Life
+1979 | punk-metal | genre | Judas Priest | Hell Bent for Leather

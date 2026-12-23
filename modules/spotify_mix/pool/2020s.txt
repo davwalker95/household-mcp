@@ -1,0 +1,162 @@
+# year | genre | source | artist | title
+2020 | soul | hit | The Weeknd | Blinding Lights
+2020 | soul | hit | The Weeknd | Save Your Tears
+2020 | pop | hit | Dua Lipa | Don't Start Now
+2020 | pop | hit | Dua Lipa | Levitating
+2020 | pop | hit | Harry Styles | Watermelon Sugar
+2020 | pop | hit | Harry Styles | Adore You
+2020 | hiphop | hit | Roddy Ricch | The Box
+2020 | hiphop | hit | DaBaby feat. Roddy Ricch | Rockstar
+2020 | hiphop | hit | Megan Thee Stallion | Savage
+2020 | hiphop | acclaim | Cardi B feat. Megan Thee Stallion | WAP
+2020 | soul | hit | Doja Cat | Say So
+2020 | pop | hit | Lady Gaga & Ariana Grande | Rain on Me
+2020 | pop | acclaim | Taylor Swift | cardigan
+2020 | rock | acclaim | Phoebe Bridgers | Kyoto
+2020 | rock | acclaim | Fiona Apple | Shameika
+2020 | electronic | acclaim | Jessie Ware | Spotlight
+2020 | latin | hit | Bad Bunny | Dákiti
+2020 | country | genre | Gabby Barrett | I Hope
+2020 | country | genre | Morgan Wallen | 7 Summers
+2020 | folk | acclaim | Waxahatchee | Fire
+2020 | soul | genre | Chloe x Halle | Do It
+2020 | pop | hit | Dominic Fike | 3 Nights
+2021 | pop | hit | Olivia Rodrigo | drivers license
+2021 | pop | hit | Olivia Rodrigo | good 4 u
+2021 | hiphop | hit | Lil Nas X | MONTERO (Call Me by Your Name)
+2021 | hiphop | hit | The Kid LAROI & Justin Bieber | Stay
+2021 | soul | hit | Silk Sonic | Leave the Door Open
+2021 | soul | hit | Doja Cat feat. SZA | Kiss Me More
+2021 | pop | hit | Justin Bieber feat. Daniel Caesar & Giveon | Peaches
+2021 | hiphop | acclaim | Tyler, the Creator | WUSYANAME
+2021 | hiphop | acclaim | Little Simz | Introvert
+2021 | rock | acclaim | Japanese Breakfast | Be Sweet
+2021 | rock | acclaim | Wolf Alice | Smile
+2021 | rock | acclaim | Turnstile | Mystery
+2021 | electronic | acclaim | Fred again.. | Marea (We've Lost Dancing)
+2021 | country | genre | Chris Stapleton | You Should Probably Leave
+2021 | country | genre | Walker Hayes | Fancy Like
+2021 | latin | genre | Bad Bunny & Jhay Cortez | Dákiti
+2021 | latin | genre | Kali Uchis | telepatía
+2021 | folk | acclaim | Adele | Easy on Me
+2021 | soul | acclaim | Jazmine Sullivan | Pick Up Your Feelings
+2022 | pop | hit | Harry Styles | As It Was
+2022 | pop | hit | Glass Animals | Heat Waves
+2022 | soul | hit | Lizzo | About Damn Time
+2022 | pop | hit | Taylor Swift | Anti-Hero
+2022 | latin | hit | Bad Bunny & Chencho Corleone | Me Porto Bonito
+2022 | latin | acclaim | Bad Bunny | Tití Me Preguntó
+2022 | latin | acclaim | Rosalía | DESPECHÁ
+2022 | soul | acclaim | Beyoncé | Break My Soul
+2022 | soul | acclaim | Steve Lacy | Bad Habit
+2022 | hiphop | acclaim | Kendrick Lamar | N95
+2022 | hiphop | genre | Jack Harlow | First Class
+2022 | rock | acclaim | Wet Leg | Chaise Longue
+2022 | rock | acclaim | Big Thief | Simulation Swarm
+2022 | rock | hit | Kate Bush | Running Up That Hill (A Deal with God)
+2022 | country | hit | Morgan Wallen | You Proof
+2022 | country | genre | Zach Bryan | Something in the Orange
+2022 | electronic | acclaim | Fred again.. | Delilah (pull me out of this)
+2022 | soul | genre | SZA | Kill Bill
+2022 | folk | acclaim | Ethel Cain | American Teenager
+2023 | pop | hit | Miley Cyrus | Flowers
+2023 | country | hit | Morgan Wallen | Last Night
+2023 | country | hit | Luke Combs | Fast Car
+2023 | country | hit | Zach Bryan feat. Kacey Musgraves | I Remember Everything
+2023 | country | genre | Jason Aldean | Try That in a Small Town
+2023 | country | acclaim | Jason Isbell and the 400 Unit | King of Oklahoma
+2023 | pop | hit | Olivia Rodrigo | vampire
+2023 | pop | hit | Doja Cat | Paint the Town Red
+2023 | soul | hit | SZA | Snooze
+2023 | pop | acclaim | Billie Eilish | What Was I Made For?
+2023 | hiphop | genre | Travis Scott | FE!N
+2023 | hiphop | genre | Metro Boomin, The Weeknd & 21 Savage | Creepin'
+2023 | rock | acclaim | boygenius | Not Strong Enough
+2023 | rock | acclaim | Sufjan Stevens | Will Anybody Ever Love Me?
+2023 | electronic | acclaim | PinkPantheress feat. Ice Spice | Boy's a Liar Pt. 2
+2023 | latin | hit | Peso Pluma & Eslabon Armado | Ella Baila Sola
+2023 | latin | genre | Karol G & Shakira | TQG
+2023 | folk | acclaim | Noah Kahan | Stick Season
+2023 | soul | acclaim | Victoria Monét | On My Mama
+2024 | pop | hit | Sabrina Carpenter | Espresso
+2024 | pop | hit | Sabrina Carpenter | Please Please Please
+2024 | pop | hit | Chappell Roan | Good Luck, Babe!
+2024 | pop | acclaim | Charli XCX | 360
+2024 | pop | hit | Billie Eilish | Birds of a Feather
+2024 | hiphop | hit | Kendrick Lamar | Not Like Us
+2024 | country | hit | Shaboozey | A Bar Song (Tipsy)
+2024 | country | hit | Post Malone feat. Morgan Wallen | I Had Some Help
+2024 | country | acclaim | Beyoncé | Texas Hold 'Em
+2024 | folk | hit | Hozier | Too Sweet
+2024 | folk | hit | Noah Kahan | Stick Season
+2024 | soul | hit | Tommy Richman | Million Dollar Baby
+2024 | rock | hit | Benson Boone | Beautiful Things
+2024 | rock | acclaim | MJ Lenderman | She's Leaving You
+2024 | rock | acclaim | Fontaines D.C. | Starburster
+2024 | electronic | genre | Fred again.. & Baby Keem | leavemealone
+2024 | latin | genre | Bad Bunny | MONACO
+2024 | soul | genre | Muni Long | Made for Me
+2024 | hiphop | acclaim | Doechii | Denial Is a River
+2025 | pop | hit | Lady Gaga & Bruno Mars | Die with a Smile
+2025 | latin | hit | Bad Bunny | DtMF
+2025 | hiphop | hit | Kendrick Lamar & SZA | luther
+2025 | country | genre | Morgan Wallen | I'm the Problem
+2025 | hiphop | acclaim | Clipse | Ace Trumpets
+2025 | latin | acclaim | Bad Bunny | BAILE INoLVIDABLE
+2025 | soul | acclaim | Doechii | Anxiety
+2021 | jazz | acclaim | Jon Batiste | Freedom
+2023 | jazz | genre | Laufey | From the Start
+2022 | jazz | acclaim | Samara Joy | Can't Get Out of This Mood
+2020 | blues | acclaim | Gary Clark Jr. | This Land
+2023 | blues | genre | Christone "Kingfish" Ingram | Midnight Heat
+2021 | reggae | genre | Koffee | West Indies
+2022 | reggae | acclaim | Protoje | Hills of Life
+2020 | funk | genre | Thundercat | Dragonball Durag
+2023 | funk | acclaim | Khruangbin | A Love International
+2021 | punk-metal | acclaim | Spiritbox | Holy Roller
+2022 | punk-metal | genre | Ghost | Mary on a Cross
+2020 | punk-metal | acclaim | Run the Jewels | Ooh La La
+2022 | folk | genre | Zach Bryan | Burn, Burn, Burn
+2024 | folk | acclaim | Waxahatchee | Right Back to It
+2020 | pop | hit | Ariana Grande | positions
+2020 | pop | hit | 24kGoldn feat. iann dior | Mood
+2020 | hiphop | hit | Jack Harlow feat. DaBaby, Tory Lanez & Lil Wayne | WHATS POPPIN
+2020 | hiphop | genre | Pop Smoke | Dior
+2020 | soul | acclaim | H.E.R. | I Can't Breathe
+2020 | rock | hit | Måneskin | Beggin'
+2020 | country | genre | Maren Morris | The Bones
+2020 | electronic | genre | SAINt JHN | Roses (Imanbek Remix)
+2020 | latin | genre | J Balvin | Rojo
+2021 | pop | hit | Ed Sheeran | Bad Habits
+2021 | pop | hit | Dua Lipa feat. DaBaby | Levitating
+2021 | hiphop | genre | Polo G | RAPSTAR
+2021 | soul | acclaim | Silk Sonic | Smokin out the Window
+2021 | country | hit | Luke Combs | Forever After All
+2021 | rock | hit | Måneskin | Zitti e buoni
+2021 | electronic | genre | Elton John & Dua Lipa | Cold Heart (PNAU Remix)
+2021 | latin | hit | Bad Bunny & Rosalía | La Noche de Anoche
+2022 | pop | hit | Lizzo | 2 Be Loved (Am I Ready)
+2022 | hiphop | hit | Future feat. Drake & Tems | Wait for U
+2022 | soul | hit | Beyoncé | Cuff It
+2022 | pop | hit | Nicky Youre & dazy | Sunroof
+2022 | country | genre | Cole Swindell | She Had Me at Heads Carolina
+2022 | latin | genre | Bad Bunny | Ojitos Lindos
+2022 | rock | acclaim | Black Country, New Road | Concorde
+2022 | electronic | acclaim | Beyoncé | Alien Superstar
+2023 | pop | hit | Taylor Swift | Cruel Summer
+2023 | hiphop | genre | Lil Durk feat. J. Cole | All My Life
+2023 | soul | genre | Coco Jones | ICU
+2023 | country | genre | Bailey Zimmerman | Rock and a Hard Place
+2023 | country | genre | Oliver Anthony Music | Rich Men North of Richmond
+2023 | latin | genre | Grupo Frontera & Bad Bunny | un x100to
+2023 | rock | acclaim | Olivia Rodrigo | all-american bitch
+2023 | electronic | genre | Tyla | Water
+2024 | pop | hit | Taylor Swift feat. Post Malone | Fortnight
+2024 | hiphop | genre | Future & Metro Boomin | Like That
+2024 | country | genre | Zach Bryan | Pink Skies
+2024 | soul | genre | SZA | Saturn
+2024 | latin | genre | Karol G | Si Antes Te Hubiera Conocido
+2024 | pop | hit | Teddy Swims | Lose Control
+2024 | electronic | acclaim | Charli XCX | Von dutch
+2025 | pop | hit | Alex Warren | Ordinary
+2025 | country | hit | Shaboozey | Good News

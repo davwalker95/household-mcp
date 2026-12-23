@@ -48,3 +48,15 @@ GARMIN_EMAIL = os.environ.get("GARMIN_EMAIL", "")
 GARMIN_PASSWORD = os.environ.get("GARMIN_PASSWORD", "")
 GARMIN_TOKEN_DIR = DATA_DIR / "garmin"
 GARMIN_TZ = os.environ.get("GARMIN_TZ", "America/Denver")
+
+# Spotify "everything,everywhere" mix. Personal-tier app from https://developer.spotify.com/dashboard
+# (owner needs Premium). The redirect URI must be registered on the app exactly: HTTPS, or a loopback
+# address with a port such as http://127.0.0.1:8765/spotify/callback (never "localhost").
+SPOTIFY_CLIENT_ID = os.environ.get("SPOTIFY_CLIENT_ID", "")
+SPOTIFY_CLIENT_SECRET = os.environ.get("SPOTIFY_CLIENT_SECRET", "")
+SPOTIFY_REDIRECT_URI = os.environ.get("SPOTIFY_REDIRECT_URI", "http://127.0.0.1:8765/spotify/callback")
+SPOTIFY_MARKET = os.environ.get("SPOTIFY_MARKET", "US")
+SPOTIFY_PLAYLIST_ID = os.environ.get("SPOTIFY_PLAYLIST_ID", "").strip()
+SPOTIFY_PLAYLIST_NAME = os.environ.get("SPOTIFY_PLAYLIST_NAME", "everything,everywhere")
+# Shared secret for the scheduled trigger (POST /jobs/spotify-refresh). Unset = the endpoint is off.
+SPOTIFY_JOB_SECRET = os.environ.get("SPOTIFY_JOB_SECRET", "").strip()
