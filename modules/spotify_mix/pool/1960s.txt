@@ -1,0 +1,213 @@
+# year | genre | source | artist | title
+1960 | pop | hit | Percy Faith | Theme from A Summer Place
+1960 | soul | hit | Chubby Checker | The Twist
+1960 | rock | hit | Elvis Presley | It's Now or Never
+1960 | rock | hit | Roy Orbison | Only the Lonely
+1960 | soul | hit | Sam Cooke | Chain Gang
+1960 | soul | acclaim | Ray Charles | Georgia on My Mind
+1960 | soul | genre | Etta James | At Last
+1960 | soul | hit | The Drifters | Save the Last Dance for Me
+1960 | country | genre | Johnny Horton | North to Alaska
+1960 | pop | hit | Brenda Lee | I'm Sorry
+1960 | soul | genre | The Shirelles | Will You Love Me Tomorrow
+1960 | rock | hit | The Ventures | Walk, Don't Run
+1960 | pop | hit | Connie Francis | Everybody's Somebody's Fool
+1961 | soul | hit | Ben E. King | Stand by Me
+1961 | rock | hit | Del Shannon | Runaway
+1961 | country | hit | Patsy Cline | Crazy
+1961 | soul | hit | The Marvelettes | Please Mr. Postman
+1961 | pop | hit | The Tokens | The Lion Sleeps Tonight
+1961 | rock | hit | Roy Orbison | Crying
+1961 | soul | hit | Ray Charles | Hit the Road Jack
+1961 | country | hit | Jimmy Dean | Big Bad John
+1961 | pop | hit | Bobby Lewis | Tossin' and Turnin'
+1961 | soul | hit | Gene Chandler | Duke of Earl
+1961 | jazz | acclaim | John Coltrane | My Favorite Things
+1961 | soul | genre | Booker T. & the M.G.'s | Green Onions
+1961 | pop | hit | Henry Mancini | Moon River
+1962 | soul | hit | Ray Charles | I Can't Stop Loving You
+1962 | rock | hit | The Four Seasons | Sherry
+1962 | rock | hit | The Four Seasons | Big Girls Don't Cry
+1962 | rock | hit | The Beach Boys | Surfin' Safari
+1962 | soul | hit | Little Eva | The Loco-Motion
+1962 | soul | hit | Sam Cooke | Twistin' the Night Away
+1962 | pop | hit | Neil Sedaka | Breaking Up Is Hard to Do
+1962 | soul | hit | The Crystals | He's a Rebel
+1962 | pop | hit | Bobby Vinton | Roses Are Red (My Love)
+1962 | rock | hit | Dick Dale and the Del-Tones | Misirlou
+1962 | jazz | hit | Stan Getz & Charlie Byrd | Desafinado
+1962 | soul | genre | Mary Wells | You Beat Me to the Punch
+1962 | folk | acclaim | Bob Dylan | Blowin' in the Wind
+1963 | soul | hit | The Ronettes | Be My Baby
+1963 | rock | hit | The Kingsmen | Louie Louie
+1963 | rock | hit | The Beach Boys | Surfin' U.S.A.
+1963 | soul | hit | The Chiffons | He's So Fine
+1963 | country | hit | Johnny Cash | Ring of Fire
+1963 | soul | hit | Martha and the Vandellas | Heat Wave
+1963 | soul | hit | The Crystals | Da Doo Ron Ron
+1963 | pop | hit | Lesley Gore | It's My Party
+1963 | folk | hit | Peter, Paul and Mary | Puff, the Magic Dragon
+1963 | rock | hit | The Surfaris | Wipe Out
+1963 | soul | hit | Little Stevie Wonder | Fingertips
+1963 | soul | acclaim | Sam Cooke | A Change Is Gonna Come
+1963 | jazz | acclaim | Stan Getz & João Gilberto | The Girl from Ipanema
+1963 | folk | acclaim | Bob Dylan | Don't Think Twice, It's All Right
+1963 | pop | hit | Kyu Sakamoto | Sukiyaki
+1964 | rock | hit | The Beatles | I Want to Hold Your Hand
+1964 | rock | hit | The Beatles | A Hard Day's Night
+1964 | soul | hit | The Supremes | Where Did Our Love Go
+1964 | soul | hit | The Supremes | Baby Love
+1964 | rock | hit | The Animals | The House of the Rising Sun
+1964 | rock | hit | Roy Orbison | Oh, Pretty Woman
+1964 | soul | hit | Martha and the Vandellas | Dancing in the Street
+1964 | soul | hit | Mary Wells | My Guy
+1964 | rock | hit | The Kinks | You Really Got Me
+1964 | rock | hit | The Beach Boys | I Get Around
+1964 | jazz | hit | Louis Armstrong | Hello, Dolly!
+1964 | soul | hit | The Shangri-Las | Leader of the Pack
+1964 | rock | hit | Manfred Mann | Do Wah Diddy Diddy
+1964 | soul | hit | The Dixie Cups | Chapel of Love
+1964 | rock | hit | The Righteous Brothers | You've Lost That Lovin' Feelin'
+1964 | folk | acclaim | Bob Dylan | The Times They Are a-Changin'
+1964 | soul | genre | The Impressions | Keep On Pushing
+1964 | country | genre | Buck Owens | Act Naturally
+1964 | soul | genre | Marvin Gaye | How Sweet It Is (To Be Loved by You)
+1964 | reggae | hit | Millie Small | My Boy Lollipop
+1965 | rock | hit | The Rolling Stones | (I Can't Get No) Satisfaction
+1965 | rock | acclaim | Bob Dylan | Like a Rolling Stone
+1965 | soul | hit | The Four Tops | I Can't Help Myself (Sugar Pie Honey Bunch)
+1965 | soul | hit | The Temptations | My Girl
+1965 | rock | hit | The Beatles | Yesterday
+1965 | rock | hit | The Beatles | Help!
+1965 | folk | hit | The Byrds | Mr. Tambourine Man
+1965 | folk | hit | Sonny & Cher | I Got You Babe
+1965 | folk | hit | Barry McGuire | Eve of Destruction
+1965 | soul | hit | James Brown | I Got You (I Feel Good)
+1965 | soul | genre | James Brown | Papa's Got a Brand New Bag
+1965 | soul | hit | Wilson Pickett | In the Midnight Hour
+1965 | soul | genre | Otis Redding | I've Been Loving You Too Long
+1965 | rock | hit | The Who | My Generation
+1965 | country | hit | Roger Miller | King of the Road
+1965 | pop | hit | Petula Clark | Downtown
+1965 | rock | hit | The Beach Boys | California Girls
+1965 | soul | acclaim | Sam & Dave | Hold On, I'm Comin'
+1965 | soul | genre | The Miracles | The Tracks of My Tears
+1965 | folk | hit | Simon & Garfunkel | The Sound of Silence
+1966 | rock | acclaim | The Beach Boys | God Only Knows
+1966 | rock | hit | The Beach Boys | Good Vibrations
+1966 | folk | hit | The Mamas & the Papas | California Dreamin'
+1966 | folk | hit | The Mamas & the Papas | Monday, Monday
+1966 | soul | hit | Percy Sledge | When a Man Loves a Woman
+1966 | soul | hit | Ike & Tina Turner | River Deep – Mountain High
+1966 | rock | hit | The Rolling Stones | Paint It Black
+1966 | rock | hit | The Lovin' Spoonful | Summer in the City
+1966 | rock | hit | The Monkees | I'm a Believer
+1966 | rock | hit | The Troggs | Wild Thing
+1966 | pop | hit | Nancy Sinatra | These Boots Are Made for Walkin'
+1966 | soul | hit | The Supremes | You Can't Hurry Love
+1966 | soul | genre | The Four Tops | Reach Out I'll Be There
+1966 | rock | acclaim | The Beatles | Eleanor Rigby
+1966 | soul | genre | James Brown | It's a Man's Man's Man's World
+1966 | rock | hit | Question Mark & the Mysterians | 96 Tears
+1966 | country | genre | Merle Haggard | Swinging Doors
+1966 | pop | hit | Frank Sinatra | Strangers in the Night
+1966 | soul | genre | Otis Redding | Try a Little Tenderness
+1967 | soul | hit | Aretha Franklin | Respect
+1967 | soul | acclaim | Aretha Franklin | (You Make Me Feel Like) A Natural Woman
+1967 | rock | hit | The Doors | Light My Fire
+1967 | rock | hit | Procol Harum | A Whiter Shade of Pale
+1967 | rock | hit | The Box Tops | The Letter
+1967 | rock | hit | Jefferson Airplane | Somebody to Love
+1967 | rock | acclaim | Jefferson Airplane | White Rabbit
+1967 | rock | acclaim | The Jimi Hendrix Experience | Purple Haze
+1967 | rock | acclaim | The Velvet Underground | I'm Waiting for the Man
+1967 | rock | hit | The Turtles | Happy Together
+1967 | rock | hit | Buffalo Springfield | For What It's Worth
+1967 | soul | hit | Marvin Gaye & Tammi Terrell | Ain't No Mountain High Enough
+1967 | soul | hit | Sam & Dave | Soul Man
+1967 | country | hit | Bobbie Gentry | Ode to Billie Joe
+1967 | rock | hit | The Beatles | All You Need Is Love
+1967 | rock | acclaim | The Beatles | A Day in the Life
+1967 | rock | hit | Van Morrison | Brown Eyed Girl
+1967 | pop | hit | Lulu | To Sir with Love
+1967 | rock | acclaim | Cream | Sunshine of Your Love
+1967 | soul | hit | Jackie Wilson | (Your Love Keeps Lifting Me) Higher and Higher
+1967 | funk | genre | James Brown | Cold Sweat
+1967 | latin | hit | Sérgio Mendes & Brasil '66 | Mas que Nada
+1968 | rock | hit | The Beatles | Hey Jude
+1968 | soul | hit | Otis Redding | (Sittin' On) The Dock of the Bay
+1968 | soul | hit | Marvin Gaye | I Heard It Through the Grapevine
+1968 | rock | hit | Simon & Garfunkel | Mrs. Robinson
+1968 | rock | hit | Steppenwolf | Born to Be Wild
+1968 | rock | acclaim | The Jimi Hendrix Experience | All Along the Watchtower
+1968 | rock | hit | The Rolling Stones | Jumpin' Jack Flash
+1968 | rock | acclaim | The Rolling Stones | Sympathy for the Devil
+1968 | soul | hit | Sly & the Family Stone | Dance to the Music
+1968 | country | genre | Tammy Wynette | Stand by Your Man
+1968 | country | hit | Glen Campbell | Wichita Lineman
+1968 | country | hit | Jeannie C. Riley | Harper Valley PTA
+1968 | soul | genre | James Brown | Say It Loud – I'm Black and I'm Proud
+1968 | soul | genre | Aretha Franklin | Think
+1968 | rock | hit | Cream | White Room
+1968 | rock | hit | Creedence Clearwater Revival | Suzie Q
+1968 | pop | hit | Herb Alpert | This Guy's in Love with You
+1968 | rock | acclaim | The Kinks | Waterloo Sunset
+1968 | folk | acclaim | Leonard Cohen | Suzanne
+1968 | rock | hit | Iron Butterfly | In-A-Gadda-Da-Vida
+1968 | reggae | genre | Desmond Dekker & the Aces | Israelites
+1969 | rock | hit | Creedence Clearwater Revival | Proud Mary
+1969 | rock | hit | Creedence Clearwater Revival | Bad Moon Rising
+1969 | rock | acclaim | Creedence Clearwater Revival | Fortunate Son
+1969 | soul | hit | Sly & the Family Stone | Everyday People
+1969 | rock | hit | The Beatles | Get Back
+1969 | rock | acclaim | The Beatles | Come Together
+1969 | rock | hit | The Rolling Stones | Honky Tonk Women
+1969 | rock | acclaim | The Rolling Stones | Gimme Shelter
+1969 | rock | acclaim | Led Zeppelin | Whole Lotta Love
+1969 | rock | acclaim | David Bowie | Space Oddity
+1969 | pop | hit | The 5th Dimension | Aquarius/Let the Sunshine In
+1969 | pop | hit | The Archies | Sugar, Sugar
+1969 | country | hit | Johnny Cash | A Boy Named Sue
+1969 | soul | hit | The Jackson 5 | I Want You Back
+1969 | soul | hit | Marvin Gaye | Too Busy Thinking About My Baby
+1969 | rock | hit | Zager and Evans | In the Year 2525
+1969 | rock | hit | Tommy James and the Shondells | Crimson and Clover
+1969 | folk | acclaim | Joni Mitchell | Both Sides, Now
+1969 | country | genre | Merle Haggard | Okie from Muskogee
+1969 | soul | genre | The Isley Brothers | It's Your Thing
+1969 | rock | hit | Elvis Presley | Suspicious Minds
+1969 | folk | hit | Simon & Garfunkel | The Boxer
+1969 | soul | genre | Diana Ross & the Supremes | Someday We'll Be Together
+1969 | latin | genre | Santana | Evil Ways
+1966 | reggae | genre | The Skatalites | Guns of Navarone
+1969 | reggae | genre | Jimmy Cliff | Many Rivers to Cross
+1962 | jazz | acclaim | Duke Ellington & John Coltrane | In a Sentimental Mood
+1964 | jazz | acclaim | Lee Morgan | The Sidewinder
+1965 | jazz | acclaim | John Coltrane | A Love Supreme, Pt. I – Acknowledgement
+1964 | jazz | genre | Herbie Hancock | Cantaloupe Island
+1966 | jazz | hit | Ramsey Lewis Trio | The 'In' Crowd
+1962 | blues | genre | Muddy Waters | You Shook Me
+1965 | blues | acclaim | Howlin' Wolf | Killing Floor
+1967 | blues | acclaim | Albert King | Born Under a Bad Sign
+1969 | blues | hit | B.B. King | The Thrill Is Gone
+1962 | country | genre | Hank Snow | I've Been Everywhere
+1963 | country | genre | Buck Owens | Love's Gonna Live Here
+1966 | country | genre | Loretta Lynn | You Ain't Woman Enough
+1967 | country | genre | Dolly Parton | Dumb Blonde
+1968 | country | genre | Johnny Cash | Jackson
+1960 | country | genre | Patsy Cline | I Fall to Pieces
+1964 | folk | acclaim | Joan Baez | There but for Fortune
+1967 | folk | acclaim | Nick Drake | Day Is Done
+1968 | folk | acclaim | Van Morrison | Astral Weeks
+1969 | folk | acclaim | Crosby, Stills & Nash | Suite: Judy Blue Eyes
+1966 | rock | acclaim | The Yardbirds | Shapes of Things
+1967 | rock | acclaim | Pink Floyd | See Emily Play
+1969 | rock | acclaim | The Stooges | I Wanna Be Your Dog
+1968 | rock | acclaim | The Band | The Weight
+1965 | rock | acclaim | The Zombies | She's Not There
+1964 | latin | hit | Astrud Gilberto | Agua de Beber
+1968 | latin | hit | José Feliciano | Light My Fire
+1966 | latin | genre | Joe Cuba Sextet | Bang Bang
+1968 | pop | hit | Mary Hopkin | Those Were the Days
+1961 | pop | hit | Ricky Nelson | Travelin' Man
+1962 | pop | hit | Shelley Fabares | Johnny Angel

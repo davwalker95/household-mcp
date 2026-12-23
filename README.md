@@ -226,6 +226,40 @@ Checks whether Kendamil Goat infant formula is in stock near home, because it ke
 - **Your location stays private:** set `FORMULA_WATCH_CENTER_NAME`, `_LAT`, `_LON` and `_ZIP` in `.env` (and as Fly
   secrets for the deployed server). The defaults are downtown Denver.
 
+## Spotify: "everything,everywhere"
+
+A private 200-song playlist of popular music from every decade and genre, refreshed every 2 weeks.
+
+- **What goes in:** 25 songs from each decade, 1950s through 2020s, picked at random from a song pool in
+  `modules/spotify_mix/pool/` (about 1,500 songs). Each decade's share is roughly half Billboard year-end
+  hits, a quarter genre-chart hits (country, R&B/hip-hop, rock, Latin, dance) and a quarter critics' picks
+  (Rolling Stone, Pitchfork, Grammy winners). Each slot goes to the least-used genre, there are at most 2 songs
+  per artist per decade, and there is no taste profile, so favourite artists get no extra weight.
+- **No repeats for ~6 months.** Songs used in the last 182 days are skipped. If a decade's pool runs short,
+  the least recently used songs fill the gap. The pool is a list compiled from chart and critics' knowledge;
+  add lines (`year | genre | source | artist | title`) to grow it.
+- **Safe swap.** Every song is matched on Spotify (playable in `SPOTIFY_MARKET`) before the playlist is
+  touched; if fewer than 190 match, nothing changes. Songs Spotify can't play are skipped and reported.
+- **Tools:** `spotify_auth_status` (sign-in link), `spotify_mix_status`, `spotify_mix_refresh` (preview by
+  default; `dry_run=false` to replace the songs, `force=true` to refresh early).
+
+**Setup**
+1. Create an app at https://developer.spotify.com/dashboard (Personal tier; the owner needs Premium).
+   Add the redirect URI exactly: `https://<your-app>.fly.dev/spotify/callback` (and/or
+   `http://127.0.0.1:8765/spotify/callback` for local use; never `localhost`).
+2. Set `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` (Fly secrets in production, `.env` locally),
+   plus `SPOTIFY_REDIRECT_URI` to the URI above. Optionally `SPOTIFY_PLAYLIST_ID` to reuse an existing playlist.
+3. Ask Claude to run `spotify_auth_status` and open the link. Spotify sign-ins last 180 days, then sign in again.
+
+**Every-2-weeks trigger (optional).** `.github/workflows/spotify-refresh.yml` runs daily at 2 AM Mountain and
+calls `POST /jobs/spotify-refresh`; the server only refreshes once 14 days have passed, so the playlist changes
+every other week on the same weekday. `SPOTIFY_MIX_FIRST_REFRESH=YYYY-MM-DD` holds off the first scheduled
+refresh until that date. This repo is public, so the route answers the workflow with only a status (no playlist
+id or song names) and the workflow logs only a pass/fail line. Set the Fly secret
+`SPOTIFY_JOB_SECRET` (32+ random characters) and the GitHub secrets `SPOTIFY_JOB_URL`
+(`https://<your-app>.fly.dev/jobs/spotify-refresh`) and `SPOTIFY_JOB_SECRET` (same value). Without them the
+route returns 404 and the workflow does nothing. It can also be started by hand from the Actions tab.
+
 ## Adding a module
 Create `modules/<name>/__init__.py` with `register(mcp)`, prefix tool names, add it to `MODULES` in `server.py`.
 

@@ -47,6 +47,24 @@ CREATE TABLE IF NOT EXISTS basket_lines (
     data         TEXT NOT NULL,  -- JSON: request, product, units, estimates, flags, acks
     PRIMARY KEY (basket_id, idx)
 );
+CREATE TABLE IF NOT EXISTS spotify_tracks (
+    song_key     TEXT PRIMARY KEY,       -- normalised "artist|title" from the song pool
+    uri          TEXT,                   -- NULL: no playable match found
+    match_name   TEXT,
+    checked      TEXT NOT NULL           -- ISO date of the lookup; re-checked after 30 days
+);
+CREATE TABLE IF NOT EXISTS spotify_history (
+    song_key     TEXT NOT NULL,
+    uri          TEXT NOT NULL,
+    picked_on    TEXT NOT NULL,          -- ISO date of the refresh that used it
+    PRIMARY KEY (song_key, picked_on)
+);
+CREATE TABLE IF NOT EXISTS spotify_runs (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    ts           TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+    ok           INTEGER NOT NULL,
+    summary      TEXT NOT NULL           -- JSON
+);
 CREATE TABLE IF NOT EXISTS unit_weights (
     upc          TEXT PRIMARY KEY,
     lb_per_unit  REAL NOT NULL,

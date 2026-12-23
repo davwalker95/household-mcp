@@ -1,0 +1,198 @@
+# year | genre | source | artist | title
+1990 | soul | hit | Wilson Phillips | Hold On
+1990 | pop | hit | Madonna | Vogue
+1990 | soul | hit | Mariah Carey | Vision of Love
+1990 | hiphop | hit | MC Hammer | U Can't Touch This
+1990 | hiphop | hit | Vanilla Ice | Ice Ice Baby
+1990 | rock | hit | Sinéad O'Connor | Nothing Compares 2 U
+1990 | rock | hit | Roxette | It Must Have Been Love
+1990 | soul | hit | Bell Biv DeVoe | Poison
+1990 | electronic | hit | Snap! | The Power
+1990 | rock | acclaim | Depeche Mode | Enjoy the Silence
+1990 | hiphop | acclaim | A Tribe Called Quest | Can I Kick It?
+1990 | hiphop | acclaim | Ice Cube | AmeriKKKa's Most Wanted
+1990 | electronic | acclaim | Deee-Lite | Groove Is in the Heart
+1990 | country | genre | Garth Brooks | Friends in Low Places
+1990 | country | genre | Alan Jackson | Chattahoochee
+1990 | rock | acclaim | The La's | There She Goes
+1990 | punk-metal | genre | Megadeth | Holy Wars... The Punishment Due
+1991 | soul | hit | Bryan Adams | (Everything I Do) I Do It for You
+1991 | soul | hit | Boyz II Men | End of the Road
+1991 | soul | hit | Color Me Badd | I Wanna Sex You Up
+1991 | rock | acclaim | Nirvana | Smells Like Teen Spirit
+1991 | rock | hit | R.E.M. | Losing My Religion
+1991 | rock | hit | Extreme | More Than Words
+1991 | rock | acclaim | Pearl Jam | Alive
+1991 | rock | acclaim | U2 | One
+1991 | punk-metal | hit | Metallica | Enter Sandman
+1991 | rock | acclaim | Red Hot Chili Peppers | Under the Bridge
+1991 | rock | acclaim | My Bloody Valentine | Only Shallow
+1991 | electronic | acclaim | Massive Attack | Unfinished Sympathy
+1991 | hiphop | acclaim | A Tribe Called Quest | Scenario
+1991 | hiphop | genre | Naughty by Nature | O.P.P.
+1991 | soul | genre | Jodeci | Forever My Lady
+1991 | country | genre | Garth Brooks | The Thunder Rolls
+1991 | country | genre | Brooks & Dunn | Brand New Man
+1991 | punk-metal | genre | Guns N' Roses | November Rain
+1992 | soul | hit | Whitney Houston | I Will Always Love You
+1992 | hiphop | hit | Sir Mix-a-Lot | Baby Got Back
+1992 | hiphop | hit | Kris Kross | Jump
+1992 | soul | hit | Boyz II Men | End of the Road
+1992 | soul | hit | En Vogue | My Lovin' (You're Never Gonna Get It)
+1992 | soul | hit | TLC | Baby-Baby-Baby
+1992 | country | hit | Billy Ray Cyrus | Achy Breaky Heart
+1992 | rock | hit | Eric Clapton | Tears in Heaven
+1992 | rock | acclaim | R.E.M. | Everybody Hurts
+1992 | rock | acclaim | Rage Against the Machine | Killing in the Name
+1992 | rock | acclaim | Pavement | Here
+1992 | hiphop | acclaim | Dr. Dre | Nuthin' but a "G" Thang
+1992 | hiphop | genre | House of Pain | Jump Around
+1992 | hiphop | acclaim | Pete Rock & CL Smooth | They Reminisce Over You (T.R.O.Y.)
+1992 | soul | acclaim | Mary J. Blige | Real Love
+1992 | country | genre | Brooks & Dunn | Boot Scootin' Boogie
+1992 | electronic | genre | The Shamen | Ebeneezer Goode
+1992 | punk-metal | genre | Pantera | Walk
+1993 | soul | hit | UB40 | (I Can't Help) Falling in Love with You
+1993 | soul | hit | SWV | Weak
+1993 | soul | hit | Janet Jackson | That's the Way Love Goes
+1993 | pop | hit | Ace of Base | All That She Wants
+1993 | rock | hit | Meat Loaf | I'd Do Anything for Love (But I Won't Do That)
+1993 | rock | hit | 4 Non Blondes | What's Up?
+1993 | rock | hit | Soul Asylum | Runaway Train
+1993 | hiphop | hit | Snoop Doggy Dogg | Gin and Juice
+1993 | hiphop | acclaim | Wu-Tang Clan | C.R.E.A.M.
+1993 | hiphop | acclaim | Digable Planets | Rebirth of Slick (Cool Like Dat)
+1993 | hiphop | genre | Ice Cube | It Was a Good Day
+1993 | rock | acclaim | Radiohead | Creep
+1993 | rock | acclaim | The Smashing Pumpkins | Today
+1993 | rock | acclaim | Liz Phair | Never Said
+1993 | electronic | hit | Haddaway | What Is Love
+1993 | country | genre | Alan Jackson | Chattahoochee
+1993 | country | genre | Reba McEntire | Does He Love You
+1993 | latin | acclaim | Los Fabulosos Cadillacs | Matador
+1993 | reggae | hit | Shaggy | Oh Carolina
+1994 | soul | hit | Boyz II Men | I'll Make Love to You
+1994 | pop | hit | Ace of Base | The Sign
+1994 | soul | hit | All-4-One | I Swear
+1994 | rock | hit | Lisa Loeb | Stay (I Missed You)
+1994 | rock | hit | Sheryl Crow | All I Wanna Do
+1994 | rock | hit | Counting Crows | Mr. Jones
+1994 | rock | acclaim | Jeff Buckley | Hallelujah
+1994 | rock | acclaim | Oasis | Live Forever
+1994 | rock | acclaim | Weezer | Buddy Holly
+1994 | rock | acclaim | Green Day | Basket Case
+1994 | rock | acclaim | Nine Inch Nails | Hurt
+1994 | rock | acclaim | Beck | Loser
+1994 | hiphop | acclaim | The Notorious B.I.G. | Juicy
+1994 | hiphop | acclaim | Nas | N.Y. State of Mind
+1994 | hiphop | genre | Warren G & Nate Dogg | Regulate
+1994 | electronic | acclaim | Portishead | Glory Box
+1994 | soul | genre | Brandy | I Wanna Be Down
+1994 | country | genre | Tim McGraw | Don't Take the Girl
+1994 | latin | hit | Selena | Amor Prohibido
+1994 | reggae | genre | Ini Kamoze | Here Comes the Hotstepper
+1995 | hiphop | hit | Coolio | Gangsta's Paradise
+1995 | soul | hit | TLC | Waterfalls
+1995 | soul | hit | Mariah Carey & Boyz II Men | One Sweet Day
+1995 | soul | hit | Seal | Kiss from a Rose
+1995 | rock | hit | Hootie & the Blowfish | Hold My Hand
+1995 | rock | hit | Alanis Morissette | You Oughta Know
+1995 | rock | acclaim | Oasis | Wonderwall
+1995 | rock | acclaim | Radiohead | Fake Plastic Trees
+1995 | rock | acclaim | Pulp | Common People
+1995 | rock | acclaim | The Smashing Pumpkins | 1979
+1995 | rock | hit | Edwyn Collins | A Girl Like You
+1995 | hiphop | acclaim | Mobb Deep | Shook Ones (Part II)
+1995 | soul | acclaim | D'Angelo | Brown Sugar
+1995 | country | genre | Shania Twain | Any Man of Mine
+1995 | country | genre | Alan Jackson | Gone Country
+1995 | electronic | genre | Everything but the Girl | Missing
+1995 | latin | genre | Selena | Bidi Bidi Bom Bom
+1995 | punk-metal | genre | Rancid | Ruby Soho
+1996 | latin | hit | Los del Río | Macarena (Bayside Boys Mix)
+1996 | soul | hit | Toni Braxton | Un-Break My Heart
+1996 | hiphop | hit | Bone Thugs-n-Harmony | Tha Crossroads
+1996 | hiphop | acclaim | Fugees | Killing Me Softly with His Song
+1996 | hiphop | acclaim | 2Pac | California Love
+1996 | hiphop | acclaim | Jay-Z | Dead Presidents II
+1996 | pop | hit | Spice Girls | Wannabe
+1996 | rock | hit | Alanis Morissette | Ironic
+1996 | rock | hit | The Wallflowers | One Headlight
+1996 | rock | hit | Tracy Chapman | Give Me One Reason
+1996 | rock | hit | Donna Lewis | I Love You Always Forever
+1996 | electronic | acclaim | The Chemical Brothers | Setting Sun
+1996 | electronic | acclaim | DJ Shadow | Midnight in a Perfect World
+1996 | soul | genre | Maxwell | Ascension (Don't Ever Wonder)
+1996 | country | genre | LeAnn Rimes | Blue
+1996 | rock | acclaim | Belle and Sebastian | The State I Am In
+1996 | rock | acclaim | Beck | Where It's At
+1996 | latin | acclaim | Café Tacvba | Las Flores
+1997 | rock | hit | Elton John | Candle in the Wind 1997
+1997 | hiphop | hit | Puff Daddy & Faith Evans | I'll Be Missing You
+1997 | pop | hit | Hanson | MMMBop
+1997 | rock | hit | Matchbox Twenty | 3AM
+1997 | rock | hit | Third Eye Blind | Semi-Charmed Life
+1997 | rock | acclaim | Radiohead | Paranoid Android
+1997 | rock | acclaim | The Verve | Bitter Sweet Symphony
+1997 | rock | acclaim | Elliott Smith | Between the Bars
+1997 | hiphop | acclaim | The Notorious B.I.G. | Hypnotize
+1997 | hiphop | hit | Missy Elliott | The Rain (Supa Dupa Fly)
+1997 | soul | acclaim | Erykah Badu | On & On
+1997 | electronic | acclaim | Daft Punk | Around the World
+1997 | electronic | genre | The Prodigy | Breathe
+1997 | country | hit | LeAnn Rimes | How Do I Live
+1997 | country | genre | Shania Twain | You're Still the One
+1997 | punk-metal | genre | Foo Fighters | Everlong
+1997 | latin | hit | Enrique Iglesias | Experiencia Religiosa
+1998 | pop | hit | Britney Spears | ...Baby One More Time
+1998 | soul | hit | Brandy & Monica | The Boy Is Mine
+1998 | pop | hit | Céline Dion | My Heart Will Go On
+1998 | rock | hit | Goo Goo Dolls | Iris
+1998 | rock | hit | Natalie Imbruglia | Torn
+1998 | hiphop | acclaim | Lauryn Hill | Doo Wop (That Thing)
+1998 | hiphop | acclaim | OutKast | Rosa Parks
+1998 | hiphop | genre | DMX | Ruff Ryders' Anthem
+1998 | hiphop | hit | Jay-Z | Hard Knock Life (Ghetto Anthem)
+1998 | electronic | acclaim | Massive Attack | Teardrop
+1998 | electronic | hit | Cher | Believe
+1998 | rock | acclaim | Neutral Milk Hotel | In the Aeroplane Over the Sea
+1998 | country | genre | Dixie Chicks | Wide Open Spaces
+1998 | country | genre | Faith Hill | This Kiss
+1998 | soul | genre | Aaliyah | Are You That Somebody?
+1998 | punk-metal | genre | System of a Down | Sugar
+1999 | latin | hit | Santana feat. Rob Thomas | Smooth
+1999 | latin | hit | Ricky Martin | Livin' la Vida Loca
+1999 | soul | hit | TLC | No Scrubs
+1999 | soul | hit | Destiny's Child | Bills, Bills, Bills
+1999 | pop | hit | Christina Aguilera | Genie in a Bottle
+1999 | pop | hit | Backstreet Boys | I Want It That Way
+1999 | rock | hit | Sugar Ray | Every Morning
+1999 | rock | hit | Smash Mouth | All Star
+1999 | hiphop | acclaim | Mos Def | Ms. Fat Booty
+1999 | hiphop | genre | Dr. Dre feat. Snoop Dogg | Still D.R.E.
+1999 | hiphop | genre | Eminem | My Name Is
+1999 | electronic | hit | Eiffel 65 | Blue (Da Ba Dee)
+1999 | electronic | acclaim | Moby | Porcelain
+1999 | rock | acclaim | The Flaming Lips | Race for the Prize
+1999 | rock | acclaim | Wilco | Via Chicago
+1999 | country | genre | Dixie Chicks | Goodbye Earl
+1999 | country | genre | Tim McGraw | Something Like That
+1999 | punk-metal | genre | Blink-182 | All the Small Things
+1999 | soul | acclaim | Lauryn Hill | Ex-Factor
+1991 | jazz | genre | Us3 | Cantaloop (Flip Fantasia)
+1993 | jazz | genre | Guru | Loungin'
+1999 | jazz | acclaim | Diana Krall | Peel Me a Grape
+1994 | blues | genre | Eric Clapton | Motherless Child
+1996 | blues | acclaim | R.L. Burnside | Rollin' and Tumblin'
+1990 | blues | genre | John Lee Hooker | The Healer
+1992 | folk | acclaim | Iris DeMent | Our Town
+1995 | folk | acclaim | Gillian Welch | Orphan Girl
+1997 | folk | acclaim | Lucinda Williams | Car Wheels on a Gravel Road
+1996 | folk | genre | Ani DiFranco | Untouchable Face
+1991 | folk | acclaim | Uncle Tupelo | Graveyard Shift
+1992 | reggae | genre | Shabba Ranks | Mr. Loverman
+1997 | reggae | genre | Beenie Man | Who Am I
+1994 | funk | genre | Jamiroquai | Space Cowboy
+1996 | funk | acclaim | Jamiroquai | Virtual Insanity
+1992 | funk | genre | Red Hot Chili Peppers | Give It Away
+1998 | funk | acclaim | Beck | Debra

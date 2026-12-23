@@ -1,0 +1,180 @@
+# year | genre | source | artist | title
+2010 | pop | hit | Kesha | Tik Tok
+2010 | pop | hit | Katy Perry feat. Snoop Dogg | California Gurls
+2010 | soul | hit | Bruno Mars | Just the Way You Are
+2010 | hiphop | hit | Eminem feat. Rihanna | Love the Way You Lie
+2010 | hiphop | hit | B.o.B feat. Bruno Mars | Nothin' on You
+2010 | soul | hit | Cee Lo Green | Fuck You
+2010 | pop | hit | Train | Hey, Soul Sister
+2010 | country | hit | Lady Antebellum | Need You Now
+2010 | hiphop | acclaim | Kanye West | Runaway
+2010 | hiphop | acclaim | Kanye West feat. Rick Ross, Jay-Z, Nicki Minaj | Monster
+2010 | rock | acclaim | Arcade Fire | The Suburbs
+2010 | rock | acclaim | LCD Soundsystem | Dance Yrself Clean
+2010 | electronic | acclaim | Robyn | Dancing on My Own
+2010 | soul | acclaim | Janelle Monáe | Tightrope
+2010 | country | genre | Miranda Lambert | The House That Built Me
+2010 | folk | acclaim | Mumford & Sons | Little Lion Man
+2010 | latin | genre | Enrique Iglesias | I Like It
+2011 | soul | hit | Adele | Rolling in the Deep
+2011 | soul | hit | Adele | Someone like You
+2011 | electronic | hit | LMFAO | Party Rock Anthem
+2011 | pop | hit | Katy Perry | Firework
+2011 | pop | hit | Maroon 5 feat. Christina Aguilera | Moves like Jagger
+2011 | rock | hit | Foster the People | Pumped Up Kicks
+2011 | electronic | hit | Rihanna feat. Calvin Harris | We Found Love
+2011 | hiphop | acclaim | Jay-Z & Kanye West | Niggas in Paris
+2011 | hiphop | genre | Drake feat. Rihanna | Take Care
+2011 | soul | acclaim | Frank Ocean | Novacane
+2011 | rock | acclaim | Bon Iver | Holocene
+2011 | rock | acclaim | M83 | Midnight City
+2011 | folk | acclaim | Fleet Foxes | Helplessness Blues
+2011 | country | genre | Jason Aldean | Dirt Road Anthem
+2011 | country | genre | Blake Shelton | Honey Bee
+2011 | latin | hit | Pitbull feat. Ne-Yo, Afrojack & Nayer | Give Me Everything
+2011 | punk-metal | genre | Foo Fighters | Walk
+2012 | pop | hit | Gotye feat. Kimbra | Somebody That I Used to Know
+2012 | pop | hit | Carly Rae Jepsen | Call Me Maybe
+2012 | rock | hit | fun. feat. Janelle Monáe | We Are Young
+2012 | hiphop | hit | Macklemore & Ryan Lewis | Thrift Shop
+2012 | latin | hit | PSY | Gangnam Style
+2012 | soul | acclaim | Frank Ocean | Thinkin Bout You
+2012 | hiphop | acclaim | Kendrick Lamar | Swimming Pools (Drank)
+2012 | hiphop | acclaim | Kendrick Lamar | Bitch, Don't Kill My Vibe
+2012 | rock | acclaim | Tame Impala | Feels Like We Only Go Backwards
+2012 | rock | acclaim | Alabama Shakes | Hold On
+2012 | folk | hit | The Lumineers | Ho Hey
+2012 | folk | hit | Of Monsters and Men | Little Talks
+2012 | country | genre | Luke Bryan | Drunk on You
+2012 | country | genre | Florida Georgia Line | Cruise
+2012 | electronic | genre | Swedish House Mafia | Don't You Worry Child
+2012 | pop | acclaim | Grimes | Oblivion
+2013 | soul | hit | Robin Thicke feat. T.I. & Pharrell | Blurred Lines
+2013 | electronic | hit | Daft Punk feat. Pharrell Williams | Get Lucky
+2013 | pop | hit | Lorde | Royals
+2013 | rock | hit | Imagine Dragons | Radioactive
+2013 | soul | hit | Bruno Mars | Locked Out of Heaven
+2013 | hiphop | genre | Drake | Started from the Bottom
+2013 | hiphop | acclaim | Kanye West | Bound 2
+2013 | hiphop | acclaim | Chance the Rapper | Cocoa Butter Kisses
+2013 | rock | acclaim | Arctic Monkeys | Do I Wanna Know?
+2013 | rock | acclaim | Vampire Weekend | Step
+2013 | electronic | acclaim | Disclosure | Latch
+2013 | folk | acclaim | Jason Isbell | Cover Me Up
+2013 | country | genre | Kacey Musgraves | Follow Your Arrow
+2013 | country | genre | Florida Georgia Line | Round Here
+2013 | soul | acclaim | Beyoncé | Drunk in Love
+2013 | latin | genre | Romeo Santos | Propuesta Indecente
+2014 | soul | hit | Pharrell Williams | Happy
+2014 | soul | hit | John Legend | All of Me
+2014 | pop | hit | Taylor Swift | Shake It Off
+2014 | pop | hit | Meghan Trainor | All About That Bass
+2014 | soul | hit | Mark Ronson feat. Bruno Mars | Uptown Funk
+2014 | rock | hit | Hozier | Take Me to Church
+2014 | soul | acclaim | Sam Smith | Stay with Me
+2014 | hiphop | genre | Rae Sremmurd | No Type
+2014 | rock | acclaim | The War on Drugs | Red Eyes
+2014 | rock | acclaim | Sharon Van Etten | Every Time the Sun Comes Up
+2014 | electronic | acclaim | FKA twigs | Two Weeks
+2014 | country | genre | Sam Hunt | Leave the Night On
+2014 | folk | acclaim | Sturgill Simpson | Turtles All the Way Down
+2014 | pop | acclaim | Taylor Swift | Blank Space
+2015 | hiphop | hit | Wiz Khalifa feat. Charlie Puth | See You Again
+2015 | soul | hit | The Weeknd | Can't Feel My Face
+2015 | soul | hit | The Weeknd | The Hills
+2015 | pop | hit | Adele | Hello
+2015 | pop | hit | Justin Bieber | Sorry
+2015 | soul | hit | Ed Sheeran | Thinking Out Loud
+2015 | hiphop | acclaim | Kendrick Lamar | Alright
+2015 | hiphop | acclaim | Kendrick Lamar | King Kunta
+2015 | hiphop | hit | Drake | Hotline Bling
+2015 | rock | acclaim | Tame Impala | Let It Happen
+2015 | rock | acclaim | Courtney Barnett | Pedestrian at Best
+2015 | rock | acclaim | Alabama Shakes | Don't Wanna Fight
+2015 | folk | acclaim | Sufjan Stevens | Should Have Known Better
+2015 | folk | hit | Lord Huron | The Night We Met
+2015 | country | hit | Chris Stapleton | Tennessee Whiskey
+2015 | country | genre | Thomas Rhett | Die a Happy Man
+2015 | electronic | genre | Major Lazer & DJ Snake feat. MØ | Lean On
+2015 | latin | genre | J Balvin | Ginza
+2016 | soul | hit | Drake feat. Wizkid & Kyla | One Dance
+2016 | pop | hit | Justin Timberlake | Can't Stop the Feeling!
+2016 | electronic | hit | The Chainsmokers feat. Halsey | Closer
+2016 | pop | hit | Twenty One Pilots | Stressed Out
+2016 | soul | acclaim | Beyoncé | Formation
+2016 | soul | acclaim | Frank Ocean | Nights
+2016 | soul | acclaim | Solange | Cranes in the Sky
+2016 | hiphop | acclaim | Chance the Rapper | No Problem
+2016 | hiphop | genre | Rae Sremmurd feat. Gucci Mane | Black Beatles
+2016 | rock | acclaim | Car Seat Headrest | Drunk Drivers/Killer Whales
+2016 | rock | acclaim | Radiohead | True Love Waits
+2016 | rock | acclaim | David Bowie | Lazarus
+2016 | electronic | acclaim | Kaytranada feat. Craig David | Got It Good
+2016 | country | genre | Florida Georgia Line | H.O.L.Y.
+2016 | country | genre | Sturgill Simpson | Breakers Roar
+2016 | latin | genre | Nicky Jam & Enrique Iglesias | El Perdón
+2017 | latin | hit | Luis Fonsi & Daddy Yankee feat. Justin Bieber | Despacito
+2017 | pop | hit | Ed Sheeran | Shape of You
+2017 | soul | hit | Bruno Mars | That's What I Like
+2017 | hiphop | hit | Kendrick Lamar | HUMBLE.
+2017 | hiphop | acclaim | Kendrick Lamar | DNA.
+2017 | hiphop | hit | Cardi B | Bodak Yellow (Money Moves)
+2017 | soul | acclaim | SZA | Love Galore
+2017 | electronic | acclaim | LCD Soundsystem | Tonite
+2017 | pop | acclaim | Lorde | Green Light
+2017 | rock | acclaim | Phoebe Bridgers | Motion Sickness
+2017 | rock | hit | Portugal. The Man | Feel It Still
+2017 | country | hit | Sam Hunt | Body Like a Back Road
+2017 | country | genre | Chris Stapleton | Broken Halos
+2017 | folk | acclaim | Jason Isbell and the 400 Unit | If We Were Vampires
+2017 | hiphop | genre | Migos feat. Lil Uzi Vert | Bad and Boujee
+2018 | hiphop | hit | Drake | God's Plan
+2018 | hiphop | hit | Post Malone feat. 21 Savage | Rockstar
+2018 | hiphop | acclaim | Childish Gambino | This Is America
+2018 | hiphop | genre | Travis Scott | Sicko Mode
+2018 | soul | hit | Bruno Mars feat. Cardi B | Finesse
+2018 | pop | hit | Ariana Grande | thank u, next
+2018 | pop | hit | Lady Gaga & Bradley Cooper | Shallow
+2018 | rock | acclaim | Mitski | Nobody
+2018 | rock | acclaim | Snail Mail | Pristine
+2018 | country | acclaim | Kacey Musgraves | Slow Burn
+2018 | country | genre | Luke Combs | She Got the Best of Me
+2018 | country | genre | Dan + Shay | Tequila
+2018 | electronic | acclaim | Robyn | Missing U
+2018 | latin | hit | Cardi B, Bad Bunny & J Balvin | I Like It
+2018 | soul | acclaim | Janelle Monáe | Make Me Feel
+2018 | folk | acclaim | Brandi Carlile | The Joke
+2019 | country | hit | Lil Nas X feat. Billy Ray Cyrus | Old Town Road
+2019 | pop | hit | Billie Eilish | bad guy
+2019 | pop | hit | Lewis Capaldi | Someone You Loved
+2019 | soul | hit | Lizzo | Truth Hurts
+2019 | soul | hit | Post Malone & Swae Lee | Sunflower (Spider-Man: Into the Spider-Verse)
+2019 | rock | acclaim | Big Thief | Not
+2019 | rock | acclaim | Weyes Blood | Andromeda
+2019 | pop | acclaim | Lana Del Rey | Norman Fucking Rockwell
+2019 | hiphop | acclaim | Tyler, the Creator | EARFQUAKE
+2019 | hiphop | genre | DaBaby | Suge
+2019 | electronic | acclaim | Charli XCX feat. Christine and the Queens | Gone
+2019 | country | genre | Luke Combs | Beautiful Crazy
+2019 | latin | genre | Bad Bunny & Tainy | Callaíta
+2019 | folk | acclaim | Big Thief | Cattails
+2019 | punk-metal | acclaim | Fontaines D.C. | Big
+2012 | jazz | acclaim | Robert Glasper Experiment | Afro Blue
+2015 | jazz | acclaim | Kamasi Washington | Change of the Guard
+2016 | jazz | genre | Esperanza Spalding | Good Lava
+2018 | jazz | acclaim | Gregory Porter | Mona Lisa
+2014 | blues | genre | Gary Clark Jr. | Bright Lights
+2011 | blues | hit | The Black Keys | Lonely Boy
+2016 | blues | acclaim | Gary Clark Jr. | Come Together
+2010 | reggae | genre | Damian Marley & Nas | Patience
+2015 | reggae | acclaim | Chronixx | Smile Jamaica
+2016 | reggae | hit | Rihanna feat. Drake | Work
+2014 | funk | acclaim | D'Angelo and the Vanguard | Really Love
+2017 | funk | genre | Vulfpeck | Dean Town
+2013 | funk | acclaim | Daft Punk | Lose Yourself to Dance
+2012 | punk-metal | genre | Ghost | Year Zero
+2013 | punk-metal | acclaim | Deafheaven | Dream House
+2016 | punk-metal | genre | Metallica | Hardwired
+2010 | folk | genre | Mumford & Sons | The Cave
+2014 | folk | genre | Hozier | From Eden
+2016 | folk | acclaim | Margo Price | Hands of Time

@@ -1,0 +1,175 @@
+# year | genre | source | artist | title
+# source: hit = Billboard year-end hits, genre = genre-chart (R&B, country) hits, acclaim = critics' lists / Grammys
+1950 | pop | hit | Patti Page | Tennessee Waltz
+1950 | pop | hit | Nat King Cole | Mona Lisa
+1950 | country | genre | Red Foley | Chattanoogie Shoe Shine Boy
+1950 | jazz | hit | Anton Karas | The Third Man Theme
+1950 | blues | genre | Muddy Waters | Rollin' Stone
+1950 | country | genre | Hank Williams | Long Gone Lonesome Blues
+1951 | pop | hit | Les Paul & Mary Ford | How High the Moon
+1951 | pop | hit | Tony Bennett | Because of You
+1951 | soul | genre | The Dominoes | Sixty Minute Man
+1951 | rock | acclaim | Jackie Brenston and His Delta Cats | Rocket 88
+1951 | country | genre | Hank Williams | Cold, Cold Heart
+1951 | pop | hit | Rosemary Clooney | Come On-a My House
+1951 | jazz | hit | Nat King Cole | Unforgettable
+1952 | pop | hit | Vera Lynn | Auf Wiederseh'n Sweetheart
+1952 | pop | hit | Jo Stafford | You Belong to Me
+1952 | country | genre | Hank Williams | Jambalaya (On the Bayou)
+1952 | country | genre | Kitty Wells | It Wasn't God Who Made Honky Tonk Angels
+1952 | blues | genre | Little Walter | Juke
+1952 | soul | genre | Lloyd Price | Lawdy Miss Clawdy
+1952 | pop | hit | Johnnie Ray | Cry
+1953 | pop | hit | Patti Page | (How Much Is) That Doggie in the Window
+1953 | pop | hit | Perry Como | Don't Let the Stars Get in Your Eyes
+1953 | blues | genre | Big Mama Thornton | Hound Dog
+1953 | country | genre | Hank Williams | Your Cheatin' Heart
+1953 | jazz | acclaim | Frank Sinatra | I've Got the World on a String
+1953 | soul | genre | The Clovers | Good Lovin'
+1953 | pop | hit | Eartha Kitt | C'est si bon
+1954 | rock | hit | Bill Haley & His Comets | Rock Around the Clock
+1954 | rock | acclaim | Elvis Presley | That's All Right
+1954 | pop | hit | The Chordettes | Mr. Sandman
+1954 | soul | genre | The Chords | Sh-Boom
+1954 | soul | genre | Big Joe Turner | Shake, Rattle and Roll
+1954 | blues | genre | Muddy Waters | Hoochie Coochie Man
+1954 | pop | hit | Rosemary Clooney | Hey There
+1954 | jazz | hit | Frank Sinatra | Young at Heart
+1954 | soul | acclaim | Ray Charles | I Got a Woman
+1954 | jazz | acclaim | Sarah Vaughan | Lullaby of Birdland
+1954 | country | genre | Webb Pierce | Slowly
+1955 | rock | hit | Chuck Berry | Maybellene
+1955 | rock | acclaim | Little Richard | Tutti Frutti
+1955 | rock | acclaim | Bo Diddley | Bo Diddley
+1955 | rock | hit | Fats Domino | Ain't That a Shame
+1955 | soul | hit | The Platters | Only You (And You Alone)
+1955 | pop | hit | Tennessee Ernie Ford | Sixteen Tons
+1955 | latin | hit | Perez Prado | Cherry Pink and Apple Blossom White
+1955 | soul | genre | The Penguins | Earth Angel
+1955 | blues | genre | Howlin' Wolf | Smokestack Lightning
+1955 | jazz | acclaim | Frank Sinatra | In the Wee Small Hours of the Morning
+1955 | soul | genre | Etta James | The Wallflower (Dance with Me, Henry)
+1955 | country | genre | Johnny Cash | Folsom Prison Blues
+1955 | pop | hit | Pat Boone | Ain't That a Shame
+1956 | rock | hit | Elvis Presley | Heartbreak Hotel
+1956 | rock | hit | Elvis Presley | Hound Dog
+1956 | rock | hit | Carl Perkins | Blue Suede Shoes
+1956 | country | hit | Johnny Cash | I Walk the Line
+1956 | soul | hit | The Platters | The Great Pretender
+1956 | pop | hit | Doris Day | Que Sera, Sera (Whatever Will Be, Will Be)
+1956 | rock | acclaim | Little Richard | Long Tall Sally
+1956 | soul | genre | Frankie Lymon & The Teenagers | Why Do Fools Fall in Love
+1956 | soul | acclaim | James Brown | Please, Please, Please
+1956 | rock | hit | Fats Domino | Blueberry Hill
+1956 | blues | acclaim | Screamin' Jay Hawkins | I Put a Spell on You
+1956 | rock | acclaim | Gene Vincent | Be-Bop-A-Lula
+1956 | jazz | acclaim | Ella Fitzgerald | Every Time We Say Goodbye
+1956 | soul | genre | Little Willie John | Fever
+1956 | pop | hit | Dean Martin | Memories Are Made of This
+1956 | country | genre | Marty Robbins | Singing the Blues
+1957 | rock | hit | Jerry Lee Lewis | Whole Lotta Shakin' Goin' On
+1957 | rock | hit | Jerry Lee Lewis | Great Balls of Fire
+1957 | rock | hit | The Everly Brothers | Bye Bye Love
+1957 | rock | hit | The Everly Brothers | Wake Up Little Susie
+1957 | rock | hit | Buddy Holly & The Crickets | That'll Be the Day
+1957 | rock | acclaim | Buddy Holly | Peggy Sue
+1957 | soul | hit | Sam Cooke | You Send Me
+1957 | rock | hit | Elvis Presley | Jailhouse Rock
+1957 | rock | hit | Elvis Presley | All Shook Up
+1957 | rock | acclaim | Chuck Berry | Rock and Roll Music
+1957 | soul | genre | The Del-Vikings | Come Go with Me
+1957 | soul | acclaim | Jackie Wilson | Reet Petite
+1957 | pop | hit | Debbie Reynolds | Tammy
+1957 | pop | hit | Paul Anka | Diana
+1957 | rock | hit | Ricky Nelson | Be-Bop Baby
+1957 | country | genre | Patsy Cline | Walkin' After Midnight
+1957 | jazz | acclaim | Ella Fitzgerald & Louis Armstrong | Cheek to Cheek
+1957 | rock | acclaim | Little Richard | Lucille
+1957 | pop | hit | Harry Belafonte | Banana Boat Song (Day-O)
+1958 | rock | acclaim | Chuck Berry | Johnny B. Goode
+1958 | rock | hit | Danny & The Juniors | At the Hop
+1958 | rock | hit | The Champs | Tequila
+1958 | rock | hit | Eddie Cochran | Summertime Blues
+1958 | rock | acclaim | Link Wray | Rumble
+1958 | pop | hit | Domenico Modugno | Nel blu dipinto di blu (Volare)
+1958 | pop | hit | Sheb Wooley | The Purple People Eater
+1958 | rock | hit | The Everly Brothers | All I Have to Do Is Dream
+1958 | soul | hit | The Coasters | Yakety Yak
+1958 | soul | hit | The Silhouettes | Get a Job
+1958 | country | hit | The Kingston Trio | Tom Dooley
+1958 | soul | hit | The Platters | Smoke Gets in Your Eyes
+1958 | rock | hit | Ritchie Valens | Donna
+1958 | latin | acclaim | Ritchie Valens | La Bamba
+1958 | soul | genre | Little Anthony and the Imperials | Tears on My Pillow
+1958 | pop | hit | Peggy Lee | Fever
+1958 | rock | hit | Elvis Presley | Hard Headed Woman
+1958 | rock | hit | Jerry Lee Lewis | Breathless
+1958 | country | genre | Don Gibson | Oh Lonesome Me
+1958 | pop | hit | Bobby Darin | Splish Splash
+1958 | rock | hit | Duane Eddy | Rebel-'Rouser
+1958 | soul | genre | The Elegants | Little Star
+1958 | pop | hit | The Teddy Bears | To Know Him Is to Love Him
+1958 | jazz | acclaim | Miles Davis | So What
+1959 | jazz | acclaim | Dave Brubeck Quartet | Take Five
+1959 | jazz | acclaim | Charles Mingus | Better Git It in Your Soul
+1959 | jazz | acclaim | John Coltrane | Giant Steps
+1959 | country | hit | Johnny Horton | The Battle of New Orleans
+1959 | pop | hit | Bobby Darin | Mack the Knife
+1959 | pop | hit | Frankie Avalon | Venus
+1959 | rock | hit | Lloyd Price | Stagger Lee
+1959 | rock | hit | Santo & Johnny | Sleep Walk
+1959 | soul | hit | The Drifters | There Goes My Baby
+1959 | soul | acclaim | Ray Charles | What'd I Say
+1959 | soul | hit | The Flamingos | I Only Have Eyes for You
+1959 | soul | hit | Dinah Washington | What a Diff'rence a Day Makes
+1959 | soul | genre | The Isley Brothers | Shout
+1959 | soul | genre | Barrett Strong | Money (That's What I Want)
+1959 | country | hit | Marty Robbins | El Paso
+1959 | pop | hit | Paul Anka | Lonely Boy
+1959 | pop | hit | The Fleetwoods | Come Softly to Me
+1959 | rock | hit | Dion and the Belmonts | A Teenager in Love
+1959 | soul | hit | Wilbert Harrison | Kansas City
+1959 | soul | hit | The Coasters | Charlie Brown
+1959 | pop | hit | Neil Sedaka | Oh! Carol
+1959 | rock | hit | Buddy Holly | It Doesn't Matter Anymore
+1959 | soul | hit | Jackie Wilson | Lonely Teardrops
+1959 | country | genre | Jim Reeves | He'll Have to Go
+1959 | pop | hit | Connie Francis | Lipstick on Your Collar
+1959 | folk | acclaim | The Kingston Trio | M.T.A.
+1959 | pop | hit | Phil Phillips | Sea of Love
+1959 | soul | genre | Brook Benton | It's Just a Matter of Time
+1959 | jazz | acclaim | Ornette Coleman | Lonely Woman
+1959 | latin | genre | Tito Puente | Oye Como Va
+1958 | blues | genre | Jimmy Reed | Baby What You Want Me to Do
+1957 | blues | genre | Bo Diddley | Mona
+1956 | blues | acclaim | Howlin' Wolf | Evil
+1955 | blues | genre | Little Walter | My Babe
+1957 | jazz | acclaim | Sonny Rollins | St. Thomas
+1956 | jazz | acclaim | Thelonious Monk | 'Round Midnight
+1954 | jazz | acclaim | Chet Baker | My Funny Valentine
+1956 | latin | hit | Harry Belafonte | Jamaica Farewell
+1952 | folk | hit | The Weavers | Wimoweh
+1950 | folk | hit | The Weavers | Goodnight, Irene
+1953 | country | genre | Hank Thompson | The Wild Side of Life
+1954 | country | genre | Hank Snow | I Don't Hurt Anymore
+1956 | country | genre | Ray Price | Crazy Arms
+1957 | country | genre | Ferlin Husky | Gone
+1958 | country | hit | The Everly Brothers | Bird Dog
+1959 | country | genre | George Jones | White Lightning
+1956 | soul | genre | Clyde McPhatter | Treasure of Love
+1957 | soul | genre | Mickey & Sylvia | Love Is Strange
+1958 | soul | genre | Chuck Willis | What Am I Living For
+1959 | soul | genre | LaVern Baker | I Cried a Tear
+1955 | soul | genre | Ray Charles | A Fool for You
+1958 | rock | acclaim | Bo Diddley | Say Man
+1957 | rock | acclaim | Buddy Holly & The Crickets | Not Fade Away
+1959 | rock | acclaim | Eddie Cochran | C'mon Everybody
+1956 | rock | acclaim | Elvis Presley | Don't Be Cruel
+1956 | soul | acclaim | Ray Charles | Hallelujah I Love Her So
+1955 | pop | hit | The Four Aces | Love Is a Many-Splendored Thing
+1954 | pop | hit | Kitty Kallen | Little Things Mean a Lot
+1953 | pop | hit | Percy Faith | The Song from Moulin Rouge
+1951 | pop | hit | Mario Lanza | Be My Love
+1957 | pop | hit | Pat Boone | Love Letters in the Sand
+1959 | pop | hit | Elvis Presley | A Big Hunk o' Love
+1958 | pop | hit | Perry Como | Catch a Falling Star
