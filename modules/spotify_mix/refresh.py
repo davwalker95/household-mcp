@@ -14,8 +14,7 @@ from .client import QuotaExceeded, SpotifyClient, SpotifyError
 
 log = logging.getLogger("spotify.refresh")
 
-REFRESH_EVERY_DAYS = 14
-DUE_AFTER_DAYS = 13          # weekly trigger + this = every other week, with a day of slack
+REFRESH_EVERY_DAYS = 14     # the trigger runs daily; the server refreshes once 14 days have passed
 MATCH_RECHECK_DAYS = 30      # re-look-up a cached match after this long (availability changes)
 MIN_SONGS = 190              # refuse to publish a mix shorter than this
 TOTAL = picker.PER_DECADE * len(picker.DECADES)
@@ -29,14 +28,19 @@ def last_refresh() -> date | None:
     return date.fromisoformat(v) if v else None
 
 
-def is_due(today: date) -> bool:
-    last = last_refresh()
-    return last is None or (today - last).days >= DUE_AFTER_DAYS
+def first_refresh() -> date | None:
+    """SPOTIFY_MIX_FIRST_REFRESH (YYYY-MM-DD): no scheduled refresh before this date."""
+    return date.fromisoformat(config.SPOTIFY_MIX_FIRST_REFRESH) if config.SPOTIFY_MIX_FIRST_REFRESH else None
 
 
 def next_due(today: date) -> date:
-    last = last_refresh()
-    return today if last is None else max(today, last + timedelta(days=REFRESH_EVERY_DAYS))
+    last, first = last_refresh(), first_refresh()
+    due = last + timedelta(days=REFRESH_EVERY_DAYS) if last else (first or today)
+    return max(today, due)
+
+
+def is_due(today: date) -> bool:
+    return next_due(today) <= today
 
 
 def load_history() -> dict[str, date]:

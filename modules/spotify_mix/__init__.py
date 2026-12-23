@@ -47,7 +47,13 @@ class Job:
         return self.task is not None and not self.task.done()
 
     def state(self) -> dict:
-        return {"running": self.running, "started": self.started, "result": self.result}
+        """Only what the trigger needs. The repo is public, so its Actions logs are too: no playlist id,
+        song names or Spotify error text ever leave through this route (see the full result in chat)."""
+        r = self.result or {}
+        return {"running": self.running, "started": self.started,
+                "refreshed": r.get("refreshed") if self.result else None,
+                "songs": r.get("songs"), "reason": r.get("reason"),
+                "failed": bool(r.get("error")) if self.result else None}
 
 
 def register(mcp) -> None:
@@ -128,9 +134,7 @@ def register(mcp) -> None:
             return JSONResponse({"started": False, "reason": "already running", **job.state()}, status_code=202)
         force = request.query_params.get("force") == "1"
         if not force and not refresh.is_due(today()):
-            return JSONResponse({"started": False, "reason": "not due",
-                                 "last_refresh": str(refresh.last_refresh()),
-                                 "next_due": str(refresh.next_due(today()))})
+            return JSONResponse({"started": False, "reason": "not due"})
         start_background(force)
         return JSONResponse({"started": True, **job.state()}, status_code=202)
 
@@ -161,6 +165,8 @@ def register(mcp) -> None:
             "playlist_name": config.SPOTIFY_PLAYLIST_NAME,
             "playlist_url": f"https://open.spotify.com/playlist/{pid}" if pid else None,
             "last_refresh": str(refresh.last_refresh()), "next_due": str(refresh.next_due(today())),
+            "sign_in_expires_in_days": auth.reauth_due_in_days(),
+            "last_run_failed": bool(runs) and not runs[0]["ok"],
             "volume": db.get_setting(refresh.VOLUME_SETTING),
             "pool_songs_by_decade": {f"{d}s": len(v) for d, v in pool.items()},
             "no_repeat_days": picker.NO_REPEAT_DAYS,

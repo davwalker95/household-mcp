@@ -251,8 +251,11 @@ A private 200-song playlist of popular music from every decade and genre, refres
    plus `SPOTIFY_REDIRECT_URI` to the URI above. Optionally `SPOTIFY_PLAYLIST_ID` to reuse an existing playlist.
 3. Ask Claude to run `spotify_auth_status` and open the link. Spotify sign-ins last 180 days, then sign in again.
 
-**Every-2-weeks trigger (optional).** `.github/workflows/spotify-refresh.yml` runs every Sunday and calls
-`POST /jobs/spotify-refresh`; the server only refreshes when 13+ days have passed. Set the Fly secret
+**Every-2-weeks trigger (optional).** `.github/workflows/spotify-refresh.yml` runs daily at 2 AM Mountain and
+calls `POST /jobs/spotify-refresh`; the server only refreshes once 14 days have passed, so the playlist changes
+every other week on the same weekday. `SPOTIFY_MIX_FIRST_REFRESH=YYYY-MM-DD` holds off the first scheduled
+refresh until that date. This repo is public, so the route answers the workflow with only a status (no playlist
+id or song names) and the workflow logs only a pass/fail line. Set the Fly secret
 `SPOTIFY_JOB_SECRET` (32+ random characters) and the GitHub secrets `SPOTIFY_JOB_URL`
 (`https://<your-app>.fly.dev/jobs/spotify-refresh`) and `SPOTIFY_JOB_SECRET` (same value). Without them the
 route returns 404 and the workflow does nothing. It can also be started by hand from the Actions tab.

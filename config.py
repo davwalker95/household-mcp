@@ -58,5 +58,7 @@ SPOTIFY_REDIRECT_URI = os.environ.get("SPOTIFY_REDIRECT_URI", "http://127.0.0.1:
 SPOTIFY_MARKET = os.environ.get("SPOTIFY_MARKET", "US")
 SPOTIFY_PLAYLIST_ID = os.environ.get("SPOTIFY_PLAYLIST_ID", "").strip()
 SPOTIFY_PLAYLIST_NAME = os.environ.get("SPOTIFY_PLAYLIST_NAME", "everything,everywhere")
+# Optional YYYY-MM-DD: the scheduled trigger won't refresh before this date (a manual force still can).
+SPOTIFY_MIX_FIRST_REFRESH = os.environ.get("SPOTIFY_MIX_FIRST_REFRESH", "").strip()
 # Shared secret for the scheduled trigger (POST /jobs/spotify-refresh). Unset = the endpoint is off.
 SPOTIFY_JOB_SECRET = os.environ.get("SPOTIFY_JOB_SECRET", "").strip()

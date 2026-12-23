@@ -25,6 +25,7 @@ def tmp_data(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "SPOTIFY_CLIENT_SECRET", "csecret")
     monkeypatch.setattr(config, "SPOTIFY_PLAYLIST_ID", "")
     monkeypatch.setattr(config, "TOKEN_ENCRYPTION_KEY", "")
+    monkeypatch.setattr(config, "SPOTIFY_MIX_FIRST_REFRESH", "")
 
 
 def fake_pool(per_decade=60, artists=20):
@@ -308,5 +309,26 @@ async def test_job_endpoint_auth(monkeypatch, tmp_path):
         db.set_setting(refresh.LAST_REFRESH_SETTING, date.today().isoformat())
         r = await c.post("/jobs/spotify-refresh", headers={"Authorization": "Bearer " + "s" * 40})
         assert r.status_code == 200 and r.json()["reason"] == "not due"
+        assert set(r.json()) == {"started", "reason"}  # nothing about the playlist leaves this route
         r = await c.get("/jobs/spotify-refresh", headers={"Authorization": "Bearer " + "s" * 40})
+        assert set(r.json()) == {"running", "started", "refreshed", "songs", "reason", "failed"}
         assert r.json()["running"] is False
+
+
+def test_first_refresh_date_and_every_14_days(monkeypatch):
+    monkeypatch.setattr(config, "SPOTIFY_MIX_FIRST_REFRESH", "2027-01-06")
+    assert not refresh.is_due(date(2027, 1, 5))
+    assert refresh.next_due(date(2026, 12, 23)) == date(2027, 1, 6)
+    assert refresh.is_due(date(2027, 1, 6))
+    db.set_setting(refresh.LAST_REFRESH_SETTING, "2027-01-06")
+    assert not refresh.is_due(date(2027, 1, 19))
+    assert refresh.is_due(date(2027, 1, 20))
+    assert refresh.next_due(date(2027, 1, 10)) == date(2027, 1, 20)
+
+
+async def test_job_state_never_carries_details():
+    from modules.spotify_mix import Job
+    j = Job()
+    j.result = {"refreshed": False, "error": "Spotify: not found (/playlists/SECRETID)",
+                "playlist_id": "SECRETID", "preview": ["a song"]}
+    assert "SECRETID" not in json.dumps(j.state()) and j.state()["failed"] is True
