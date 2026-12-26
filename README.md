@@ -260,6 +260,34 @@ id or song names) and the workflow logs only a pass/fail line. Set the Fly secre
 (`https://<your-app>.fly.dev/jobs/spotify-refresh`) and `SPOTIFY_JOB_SECRET` (same value). Without them the
 route returns 404 and the workflow does nothing. It can also be started by hand from the Actions tab.
 
+## Skylight Calendar
+Ask Claude what's on the family's [Skylight](https://myskylight.com) wall calendar, or have it add or delete events,
+chores and list items.
+
+- **Reading:** `skylight_events` (including events synced from Google), `skylight_chores`, `skylight_lists`,
+  `skylight_list_items` (the default grocery list unless you name another), `skylight_family` and `skylight_status`.
+- **Changing:** `skylight_add_list_items`, `skylight_check_list_items`, `skylight_add_event`, `skylight_add_chore`
+  and `skylight_mark_chore` only return a preview, with warnings for likely duplicates and past dates.
+  `skylight_confirm` then applies exactly that preview, once, after you say yes. Previews expire after 30 minutes.
+- **Deleting:** `skylight_delete_list_items`, `skylight_delete_event` and `skylight_delete_chore` work the same way.
+  Deletes are permanent. For anything that repeats, Claude has to say whether it's one date, that date and later, or
+  the whole series. Events synced from another calendar are refused.
+- **What it can't do:** edit anything, delete whole lists, people or photos, or invite people by email. `WRITES` in `client.py` lists every change
+  the server is able to send.
+- **Things you might ask:** "What's on the calendar this weekend?", "Put the dentist on Tuesday at 3", "Give Sam trash
+  duty every Thursday", "Add milk to the Skylight grocery list"
+- **Setup:** run `uv run python scripts/skylight_check.py` in a terminal. It asks for your Skylight email and
+  password once, keeps only the encrypted session, tries every read and prints counts only. Or set
+  `SKYLIGHT_EMAIL` and `SKYLIGHT_PASSWORD` in `.env` first. If Skylight emails you a 6-digit code, type it when asked.
+  The server never triggers those emails; if its session ends, it tells you to run the script again.
+- **Sign-in:** the password goes only to Skylight's own login, and is needed again only if the saved session stops
+  working. The session token is stored encrypted in `DATA_DIR`. Skylight replaces it on every refresh, so never copy
+  the token file between your PC and the server; let each one sign in by itself.
+- **Unofficial:** Skylight has no public API, so this uses the one behind its web app. It can break without notice
+  and may not be allowed by Skylight's terms. If calls fail with "no longer accepts this API version", update
+  `API_VERSION` in `modules/skylight/client.py`.
+- **Credits:** adapted from two MIT-licensed projects, listed in `modules/skylight/THIRD_PARTY_NOTICES.md`.
+
 ## Adding a module
 Create `modules/<name>/__init__.py` with `register(mcp)`, prefix tool names, add it to `MODULES` in `server.py`.
 
@@ -335,8 +363,8 @@ cookies and Garmin login, and a Fly.io app if you want it on your phone. Nothing
 else's server, cart or data. Follow [Local setup](#local-setup), then [Deploy](#deploy-flyio).
 
 # Disclaimer
-Not affiliated with or endorsed by King Soopers, The Kroger Co., ESPN or Garmin. King Soopers uses the public Kroger
-Developer API under your own developer account and its terms. The ESPN and Garmin modules use unofficial, undocumented
+Not affiliated with or endorsed by King Soopers, The Kroger Co., ESPN, Garmin or Skylight. King Soopers uses the public Kroger
+Developer API under your own developer account and its terms. The ESPN, Garmin and Skylight modules use unofficial, undocumented
 APIs that can change or break at any time; use them for your own personal data only and at your own risk. Cart adds are
 not orders: always review your cart and check out yourself.
 
