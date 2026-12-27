@@ -25,6 +25,13 @@ th{background:#fafaf8;font-weight:600}
 details{margin-top:8px}summary{cursor:pointer;color:#33506e}
 td.rvc{width:28px;text-align:center}input.rv{width:17px;height:17px;cursor:pointer}
 tr.done td:not(.rvc){opacity:.4}tr.done td{background:#f3f7f1}body.hide-done tr.done{display:none}
+details.sec>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;margin:30px 0 8px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"\\25B8";font-size:15px;color:#33506e;transition:transform .15s}
+details.sec[open]>summary::before{transform:rotate(90deg)}
+details.sec>summary h2{margin:0}details.sec>summary:hover h2{color:#33506e}
+.bar button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid #cfcfca;border-radius:6px;background:#fff;
+cursor:pointer}.bar button:hover{background:#eef1f5}
 caption{caption-side:top;text-align:right;color:#4a6b3d;font-size:12.5px;padding:0 4px 4px}
 .bar{position:sticky;top:0;z-index:2;background:#f6f6f4;border-bottom:1px solid #e2e2de;padding:8px 0;margin:0 0 6px;
 display:flex;gap:18px;align-items:center;font-size:14px}.bar label{cursor:pointer}
@@ -44,6 +51,11 @@ cb.closest('tr').classList.toggle('done',cb.checked);upd();});});
 document.getElementById('hide').addEventListener('change',e=>{document.body.classList.toggle('hide-done',e.target.checked);
 localStorage.setItem(P+'hide',e.target.checked?'1':'');});
 if(localStorage.getItem(P+'hide')==='1'){document.getElementById('hide').checked=true;document.body.classList.add('hide-done');}
+document.querySelectorAll('details.sec').forEach(d=>{const k=P+'open:'+d.id,v=localStorage.getItem(k);
+if(v!==null)d.open=v==='1';d.addEventListener('toggle',()=>localStorage.setItem(k,d.open?'1':'0'));});
+const all=o=>document.querySelectorAll('details.sec').forEach(d=>{d.open=o;});
+document.getElementById('openall').addEventListener('click',()=>all(true));
+document.getElementById('closeall').addEventListener('click',()=>all(false));
 upd();
 """
 
@@ -111,16 +123,19 @@ def render(summary, flags, accounts, people, sent, me: str, now: dt.datetime, li
 <p class="sub">{_e(me)} &middot; read-only scan of {summary['folders']} folders, {now:%b %d, %Y %I:%M %p}.
 Headers only (sender, subject, date, authentication), nothing in the mailbox was changed.</p>
 <div class="bar"><span id="tot"></span><label><input type="checkbox" id="hide"> Hide reviewed rows</label>
+<button type="button" id="openall">Expand all</button><button type="button" id="closeall">Collapse all</button>
 <span class="muted">Ticks are saved in this browser on this PC only.</span></div>
 <div class="cards">{cards}</div>
 
-<h2>1. Possible fraud or account takeover</h2>
+<details class="sec" id="sec1" open><summary><h2>1. Possible fraud or account takeover</h2></summary>
 <p class="muted">A flag means "look at this", not "you were hacked". <b>Verified</b> alerts came from the real
 company, so the event happened; ask yourself whether it was you. Alerts that fail authentication are phishing:
 don't click their links. {summary['unauthenticated']} messages had no authentication result (often very old mail).</p>
 {flags_html}
 
-<h2>2. Check by hand (the scan can't see these)</h2>
+</details>
+
+<details class="sec" id="sec2" open><summary><h2>2. Check by hand (the scan can't see these)</h2></summary>
 <ul>
 <li>In Xfinity email settings: <b>forwarding</b>, <b>filters/rules</b>, auto-reply, and the
 <b>signature</b>. A forwarding address or filter you didn't make means someone was in the account.</li>
@@ -131,25 +146,34 @@ marked high.</li>
 email), change the password and turn on 2-step verification.</li>
 </ul>
 
-<h2>3. Accounts to move to Gmail ({len(accounts)})</h2>
+</details>
+
+<details class="sec" id="sec3"><summary><h2>3. Accounts to move to Gmail ({len(accounts)})</h2></summary>
 <p class="muted">Companies that sent real mail here. Change your email address on each one, starting with
 <b>high</b>: if this address still receives their password resets after Comcast is closed, you could be locked out.
 Only senders with real account mail (receipts, statements, password emails; not marketing), or that you've
 emailed yourself. Forgeries and spam are left out.</p>
 {_table(["", "Company", "Type", "Why", "Msgs", "Last", "Recent subjects"], acc_rows, acc_keys) if acc_rows else "<p>None.</p>"}
 
-<h2>4. Mailing lists you might want ({len(lists)})</h2>
+</details>
+
+<details class="sec" id="sec4"><summary><h2>4. Mailing lists you might want ({len(lists)})</h2></summary>
 <p class="muted">Bulk senders with 3+ authenticated messages in the last two years and no sign of an account.
 Re-subscribe with Gmail to the ones you read; let the rest go.</p>
 {_table(["Sender", "Domain", "Msgs (2 yrs)", "Last"], list_rows, list_keys) if list_rows else "<p>None.</p>"}
 
-<h2>5. People to tell ({len(people)})</h2>
+</details>
+
+<details class="sec" id="sec5"><summary><h2>5. People to tell ({len(people)})</h2></summary>
 <p class="muted">People you've emailed from this account, plus personal addresses that wrote to you more than once.</p>
 {_table(["Name", "Address", "You sent", "They sent", "Last"], ppl_rows, ppl_keys) if ppl_rows else "<p>None.</p>"}
 
-<h2>6. Recent mail sent from this account</h2>
+</details>
+
+<details class="sec" id="sec6"><summary><h2>6. Recent mail sent from this account</h2></summary>
 <p class="muted">Skim for anything you didn't write.</p>
 {_table(["Date (UTC)", "To", "Subject"], sent_rows, sent_keys) if sent_rows else "<p>The Sent folder is empty.</p>"}
+</details>
 </main><script>{_JS}</script></body></html>"""
 
 

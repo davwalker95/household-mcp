@@ -201,6 +201,7 @@ def test_report_escapes_and_csv_is_excel_safe(tmp_path):
     assert "<script>x" not in page and "&lt;script&gt;" in page
     assert page.count('class="rv"') == len(flags) + len(accounts) + len(people) + len(lists)
     assert "localStorage" in page and "Hide reviewed rows" in page
+    assert page.count('<details class="sec"') == 6 and "Collapse all" in page
     report.save(tmp_path, page, flags, accounts, people)
     assert "'=HYPERLINK" in (tmp_path / "flags.csv").read_text(encoding="utf-8-sig")
 
