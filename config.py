@@ -24,6 +24,11 @@ FORMULA_WATCH_ZIP = os.environ.get("FORMULA_WATCH_ZIP") or "80202"
 SHEET_WEBHOOK_URL = os.environ.get("SHEET_WEBHOOK_URL", "").strip()
 SHEET_SECRET = os.environ.get("SHEET_SECRET", "").strip()
 
+# Comcast mailbox audit (scripts/comcast_mail_audit.py, PC only; never set these as Fly secrets)
+COMCAST_EMAIL = os.environ.get("COMCAST_EMAIL", "").strip()
+COMCAST_PASSWORD = os.environ.get("COMCAST_PASSWORD", "")
+COMCAST_IMAP_HOST = os.environ.get("COMCAST_IMAP_HOST", "").strip() or "imap.comcast.net"
+
 ESPN_S2 = os.environ.get("ESPN_S2", "")
 ESPN_SWID = os.environ.get("SWID", "")
 
