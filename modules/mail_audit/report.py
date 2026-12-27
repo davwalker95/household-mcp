@@ -23,6 +23,28 @@ th{background:#fafaf8;font-weight:600}
 .high{background:#fde3e1;color:#9b1c13}.medium{background:#fdf0d5;color:#7a5200}.low{background:#e9eef5;color:#33506e}
 .muted{color:#777}ul{margin:6px 0 0 18px;padding:0}li{margin:3px 0}
 details{margin-top:8px}summary{cursor:pointer;color:#33506e}
+td.rvc{width:28px;text-align:center}input.rv{width:17px;height:17px;cursor:pointer}
+tr.done td:not(.rvc){opacity:.4}tr.done td{background:#f3f7f1}body.hide-done tr.done{display:none}
+caption{caption-side:top;text-align:right;color:#4a6b3d;font-size:12.5px;padding:0 4px 4px}
+.bar{position:sticky;top:0;z-index:2;background:#f6f6f4;border-bottom:1px solid #e2e2de;padding:8px 0;margin:0 0 6px;
+display:flex;gap:18px;align-items:center;font-size:14px}.bar label{cursor:pointer}
+"""
+
+# Reviewed boxes: saved in this browser's localStorage (on this PC only), keyed by a stable id for each row.
+_JS = """
+const P='comcast-audit:';
+function upd(){document.querySelectorAll('table.rvt').forEach(t=>{const a=t.querySelectorAll('input.rv');
+const n=[...a].filter(c=>c.checked).length;t.querySelector('caption').textContent=n+' of '+a.length+' reviewed';});
+const a=document.querySelectorAll('input.rv'),n=[...a].filter(c=>c.checked).length;
+document.getElementById('tot').textContent=n+' of '+a.length+' rows reviewed';}
+document.querySelectorAll('input.rv').forEach(cb=>{const k=P+cb.dataset.k;cb.checked=localStorage.getItem(k)==='1';
+cb.closest('tr').classList.toggle('done',cb.checked);cb.addEventListener('change',()=>{
+if(cb.checked)localStorage.setItem(k,'1');else localStorage.removeItem(k);
+cb.closest('tr').classList.toggle('done',cb.checked);upd();});});
+document.getElementById('hide').addEventListener('change',e=>{document.body.classList.toggle('hide-done',e.target.checked);
+localStorage.setItem(P+'hide',e.target.checked?'1':'');});
+if(localStorage.getItem(P+'hide')==='1'){document.getElementById('hide').checked=true;document.body.classList.add('hide-done');}
+upd();
 """
 
 
@@ -34,10 +56,21 @@ def _sev(s) -> str:
     return f'<span class="sev {s}">{s}</span>'
 
 
-def _table(head, rows) -> str:
-    th = "".join(f"<th>{h}</th>" for h in head)
-    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
-    return f"<table><tr>{th}</tr>{body}</table>"
+def _table(head, rows, keys=None) -> str:
+    """keys: one stable id per row; adds a Reviewed checkbox column."""
+    if keys is None:
+        th = "".join(f"<th>{h}</th>" for h in head)
+        body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+        return f"<table><tr>{th}</tr>{body}</table>"
+    th = '<th title="Reviewed">&#10003;</th>' + "".join(f"<th>{h}</th>" for h in head)
+    body = "".join(f'<tr><td class="rvc"><input type="checkbox" class="rv" data-k="{_e(k)}" '
+                   f'aria-label="Reviewed"></td>' + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
+                   for k, r in zip(keys, rows))
+    return f'<table class="rvt"><caption></caption><tr>{th}</tr>{body}</table>'
+
+
+def flag_id(f) -> str:
+    return "flag:" + "|".join(str(x) for x in f["key"])
 
 
 def render(summary, flags, accounts, people, sent, me: str, now: dt.datetime, lists=()) -> str:
@@ -54,16 +87,20 @@ def render(summary, flags, accounts, people, sent, me: str, now: dt.datetime, li
     head = ["", "Kind", "Date", "Folder", "From", "Subject", "Why it's flagged"]
     top = [f for f in flags if f["severity"] != LOW]
     low = [f for f in flags if f["severity"] == LOW]
-    flags_html = _table(head, flag_rows(top)) if top else "<p>No high or medium flags.</p>"
+    flags_html = _table(head, flag_rows(top), [flag_id(f) for f in top]) if top else "<p>No high or medium flags.</p>"
     if low:
         flags_html += (f"<details><summary>{len(low)} low flags (minor)</summary>"
-                       f"{_table(head, flag_rows(low))}</details>")
+                       f"{_table(head, flag_rows(low), [flag_id(f) for f in low])}</details>")
 
     acc_rows = [[_sev(a["priority"]), _e(a["name"]) + f'<br><span class="muted">{_e(a["domain"])}</span>',
                  _e(a["category"]), _e(a["why"]), a["messages"], _e(a["last_seen"]),
                  "<br>".join(_e(s) for s in a["examples"])] for a in accounts]
     list_rows = [[_e(m["name"]), _e(m["domain"]), m["recent"], _e(m["last_seen"])] for m in lists]
     ppl_rows = [[_e(p["name"]), _e(p["address"]), p["sent_to"], p["received"], _e(p["last"])] for p in people]
+    acc_keys = ["acc:" + a["domain"] for a in accounts]
+    list_keys = ["list:" + m["domain"] for m in lists]
+    ppl_keys = ["ppl:" + p["address"] for p in people]
+    sent_keys = [f"sent:{r.get('uid')}" for r in sent]
     sent_rows = [[_e(r["date"][:16].replace("T", " ")), _e(", ".join(r["to"][:4]) + (" ..." if len(r["to"]) > 4
                   else "")), _e(r["subject"])] for r in sent]
 
@@ -73,6 +110,8 @@ def render(summary, flags, accounts, people, sent, me: str, now: dt.datetime, li
 <h1>Comcast mailbox audit</h1>
 <p class="sub">{_e(me)} &middot; read-only scan of {summary['folders']} folders, {now:%b %d, %Y %I:%M %p}.
 Headers only (sender, subject, date, authentication), nothing in the mailbox was changed.</p>
+<div class="bar"><span id="tot"></span><label><input type="checkbox" id="hide"> Hide reviewed rows</label>
+<span class="muted">Ticks are saved in this browser on this PC only.</span></div>
 <div class="cards">{cards}</div>
 
 <h2>1. Possible fraud or account takeover</h2>
@@ -97,21 +136,21 @@ email), change the password and turn on 2-step verification.</li>
 <b>high</b>: if this address still receives their password resets after Comcast is closed, you could be locked out.
 Only senders with real account mail (receipts, statements, password emails; not marketing), or that you've
 emailed yourself. Forgeries and spam are left out.</p>
-{_table(["", "Company", "Type", "Why", "Msgs", "Last", "Recent subjects"], acc_rows) if acc_rows else "<p>None.</p>"}
+{_table(["", "Company", "Type", "Why", "Msgs", "Last", "Recent subjects"], acc_rows, acc_keys) if acc_rows else "<p>None.</p>"}
 
 <h2>4. Mailing lists you might want ({len(lists)})</h2>
 <p class="muted">Bulk senders with 3+ authenticated messages in the last two years and no sign of an account.
 Re-subscribe with Gmail to the ones you read; let the rest go.</p>
-{_table(["Sender", "Domain", "Msgs (2 yrs)", "Last"], list_rows) if list_rows else "<p>None.</p>"}
+{_table(["Sender", "Domain", "Msgs (2 yrs)", "Last"], list_rows, list_keys) if list_rows else "<p>None.</p>"}
 
 <h2>5. People to tell ({len(people)})</h2>
 <p class="muted">People you've emailed from this account, plus personal addresses that wrote to you more than once.</p>
-{_table(["Name", "Address", "You sent", "They sent", "Last"], ppl_rows) if ppl_rows else "<p>None.</p>"}
+{_table(["Name", "Address", "You sent", "They sent", "Last"], ppl_rows, ppl_keys) if ppl_rows else "<p>None.</p>"}
 
 <h2>6. Recent mail sent from this account</h2>
 <p class="muted">Skim for anything you didn't write.</p>
-{_table(["Date (UTC)", "To", "Subject"], sent_rows) if sent_rows else "<p>The Sent folder is empty.</p>"}
-</main></body></html>"""
+{_table(["Date (UTC)", "To", "Subject"], sent_rows, sent_keys) if sent_rows else "<p>The Sent folder is empty.</p>"}
+</main><script>{_JS}</script></body></html>"""
 
 
 def _cell(v) -> str:
@@ -151,20 +190,24 @@ _STATUS = '"To do,Done,Not mine - acted on,Skip"'
 
 
 def _sheet(wb, title, cols, rows, sev_col=None, status=True):
-    """cols: [(header, key or callable, width)]. Adds Status + Notes columns for tracking progress."""
+    """cols: [(header, key or callable, width)]. Adds Reviewed (TRUE/FALSE, column A), Status and Notes columns."""
+    from openpyxl.formatting.rule import FormulaRule
     from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.utils import get_column_letter
     from openpyxl.worksheet.datavalidation import DataValidation
 
     ws = wb.create_sheet(title)
-    heads = ([("Status", None, 16)] if status else []) + cols + ([("Notes", None, 40)] if status else [])
+    heads = (([("Reviewed", None, 11), ("Status", None, 16)] if status else []) + cols
+             + ([("Notes", None, 40)] if status else []))
     ws.append([h for h, _, _ in heads])
     for i, (_, _, w) in enumerate(heads, 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     for r in rows:
         vals = []
         for h, key, _ in heads:
-            if h == "Status":
+            if h == "Reviewed":
+                vals.append(False)
+            elif h == "Status":
                 vals.append("To do")
             elif key is None:
                 vals.append("")
@@ -186,9 +229,17 @@ def _sheet(wb, title, cols, rows, sev_col=None, status=True):
     ws.freeze_panes = "A2"
     ws.auto_filter.ref = ws.dimensions
     if status and ws.max_row > 1:
+        last = ws.max_row
         dv = DataValidation(type="list", formula1=_STATUS, allow_blank=True)
         ws.add_data_validation(dv)
-        dv.add(f"A2:A{ws.max_row}")
+        dv.add(f"B2:B{last}")
+        rv = DataValidation(type="list", formula1='"TRUE,FALSE"', allow_blank=True)
+        ws.add_data_validation(rv)
+        rv.add(f"A2:A{last}")
+        ws.conditional_formatting.add(
+            f"A2:{get_column_letter(len(heads))}{last}",
+            FormulaRule(formula=["$A2=TRUE"], font=Font(color="9A9A9A"),
+                        fill=PatternFill("solid", fgColor="EEF4EA"), stopIfTrue=True))
     return ws
 
 
@@ -211,6 +262,9 @@ def save_workbook(out_dir: Path, summary, flags, accounts, people, me: str, now:
          "read).", False), ("", False),
         ("Check by hand: Xfinity forwarding, filters, auto-reply and recovery email/phone; then change the Comcast "
          "password.", False),
+        ("Reviewed boxes: select column A on a tab, then Insert > Checkbox (Excel 365; in Google Sheets, "
+         "Insert > Checkbox). The TRUE/FALSE values turn into click boxes, and checked rows grey out. In older "
+         "Excel, pick TRUE from the cell's dropdown.", False),
         ("This sheet holds your mail's senders and subjects. Keep it private.", False),
     ]
     for text, bold in lines:

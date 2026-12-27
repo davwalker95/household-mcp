@@ -47,7 +47,7 @@ ACCOUNT_RX = re.compile(
     r"claim|payment|reservation|booking|profile", re.I)
 
 _BRANDS = {  # display-name words -> the brand's own registrable domain names (label before .com/.net/...)
-    "paypal": ["paypal"], "amazon": ["amazon"], "apple|icloud": ["apple", "icloud"],
+    "paypal": ["paypal", "joinhoney"], "amazon": ["amazon"], "apple|icloud": ["apple", "icloud"],
     "xfinity|comcast": ["xfinity", "comcast"], "microsoft|outlook": ["microsoft", "outlook", "office", "live"],
     "netflix": ["netflix"], "chase": ["chase", "jpmorgan", "jpmorganchase"], "wells ?fargo": ["wellsfargo", "wf"],
     "bank ?of ?america": ["bankofamerica", "bofa"], "venmo": ["venmo"], "coinbase": ["coinbase"],
@@ -241,6 +241,7 @@ def _group_by_sender(flags: list[dict]) -> list[dict]:
             top["subject"] = f"(latest of {len(fs)}) {top['subject']}"
             top["reason"] = f"{len(fs)} emails from {org} since {first}. " + top["reason"]
         top["count"] = len(fs)
+        top["key"] = (_kind, _sev, org)  # stable across rescans, unlike the latest message's uid
         keep.append(top)
     return keep
 

@@ -199,6 +199,8 @@ def test_report_escapes_and_csv_is_excel_safe(tmp_path):
     page = report.render(analyze.summarize(recs, flags, accounts, people, lists), flags, accounts, people, [], ME,
                          NOW, lists)
     assert "<script>x" not in page and "&lt;script&gt;" in page
+    assert page.count('class="rv"') == len(flags) + len(accounts) + len(people) + len(lists)
+    assert "localStorage" in page and "Hide reviewed rows" in page
     report.save(tmp_path, page, flags, accounts, people)
     assert "'=HYPERLINK" in (tmp_path / "flags.csv").read_text(encoding="utf-8-sig")
 
@@ -215,11 +217,13 @@ def test_workbook_tabs_status_and_no_formulas(tmp_path):
     wb = load_workbook(path)
     assert wb.sheetnames == ["Read me", "Flags", "Accounts to update", "People", "Mailing lists"]
     fl = wb["Flags"]
-    assert [c.value for c in fl[1]][:2] == ["Status", "Severity"] and fl["A2"].value == "To do"
+    assert [c.value for c in fl[1]][:3] == ["Reviewed", "Status", "Severity"]
+    assert fl["A2"].value is False and fl["B2"].value == "To do"
+    assert fl.conditional_formatting  # checked rows grey out
     subj = [c for c in fl[2] if isinstance(c.value, str) and "HYPERLINK" in c.value][0]
     assert subj.data_type == "s"
-    assert wb["Accounts to update"]["D2"].value == "chase.com"
-    assert wb["People"]["C2"].value == "mom@aol.com"
+    assert wb["Accounts to update"]["E2"].value == "chase.com"
+    assert wb["People"]["D2"].value == "mom@aol.com"
     assert fl.data_validations.dataValidation[0].sqref is not None
 
 
@@ -230,3 +234,10 @@ def test_money_receipts_group_into_one_row_per_company():
     money = [f for f in flags if f["kind"] == "Money"]
     assert len(money) == 1 and money[0]["count"] == 4 and money[0]["subject"].startswith("(latest of 4)")
     assert [f["severity"] for f in flags if f["kind"] == "Account security"] == ["high"]
+
+
+def test_grouped_flag_ids_survive_new_mail():
+    recs = [rec("auto-confirm@amazon.com", f"Your Amazon.com order #{i} has shipped") for i in range(2)]
+    first = report.flag_id(analyze.find_flags(recs, ME, NOW)[0])
+    recs.append(rec("auto-confirm@amazon.com", "Your Amazon.com order #9 has shipped"))
+    assert report.flag_id(analyze.find_flags(recs, ME, NOW)[0]) == first
