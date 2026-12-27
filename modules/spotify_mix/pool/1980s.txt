@@ -1,0 +1,209 @@
+# year | genre | source | artist | title
+1980 | rock | hit | Blondie | Call Me
+1980 | rock | hit | Queen | Another One Bites the Dust
+1980 | rock | hit | Pink Floyd | Comfortably Numb
+1980 | rock | hit | Pat Benatar | Hit Me with Your Best Shot
+1980 | rock | hit | The Pretenders | Brass in Pocket
+1980 | soul | hit | Diana Ross | Upside Down
+1980 | soul | hit | Michael Jackson | Rock with You
+1980 | funk | hit | Lipps Inc. | Funkytown
+1980 | country | hit | Kenny Rogers | Lady
+1980 | country | genre | George Jones | He Stopped Loving Her Today
+1980 | country | genre | Willie Nelson | On the Road Again
+1980 | rock | acclaim | Joy Division | Love Will Tear Us Apart
+1980 | rock | acclaim | Talking Heads | Once in a Lifetime
+1980 | punk-metal | acclaim | Dead Kennedys | Holiday in Cambodia
+1980 | punk-metal | genre | AC/DC | Back in Black
+1980 | hiphop | acclaim | Kurtis Blow | The Breaks
+1980 | reggae | acclaim | Bob Marley & The Wailers | Redemption Song
+1980 | reggae | genre | Bob Marley & The Wailers | Could You Be Loved
+1980 | soul | genre | Stevie Wonder | Master Blaster (Jammin')
+1980 | rock | hit | Billy Joel | It's Still Rock and Roll to Me
+1981 | soul | hit | Kim Carnes | Bette Davis Eyes
+1981 | pop | hit | Olivia Newton-John | Physical
+1981 | rock | hit | Hall & Oates | Kiss on My List
+1981 | soul | hit | Lionel Richie & Diana Ross | Endless Love
+1981 | country | hit | Dolly Parton | 9 to 5
+1981 | rock | hit | Journey | Don't Stop Believin'
+1981 | rock | hit | REO Speedwagon | Keep On Loving You
+1981 | rock | hit | Rick Springfield | Jessie's Girl
+1981 | rock | hit | Foreigner | Urgent
+1981 | rock | hit | Stevie Nicks & Tom Petty | Stop Draggin' My Heart Around
+1981 | hiphop | acclaim | Grandmaster Flash | The Adventures of Grandmaster Flash on the Wheels of Steel
+1981 | soul | genre | Rick James | Super Freak
+1981 | electronic | acclaim | Soft Cell | Tainted Love
+1981 | electronic | hit | The Human League | Don't You Want Me
+1981 | rock | acclaim | The Police | Every Little Thing She Does Is Magic
+1981 | punk-metal | genre | Mötley Crüe | Live Wire
+1981 | latin | genre | Rubén Blades | Plástico
+1982 | rock | hit | Joan Jett & the Blackhearts | I Love Rock 'n' Roll
+1982 | rock | hit | Survivor | Eye of the Tiger
+1982 | soul | hit | Marvin Gaye | Sexual Healing
+1982 | rock | hit | John Mellencamp | Jack & Diane
+1982 | rock | hit | Toto | Rosanna
+1982 | rock | hit | Toto | Africa
+1982 | pop | hit | Men at Work | Down Under
+1982 | soul | hit | Michael Jackson | Billie Jean
+1982 | soul | acclaim | Michael Jackson | Beat It
+1982 | hiphop | acclaim | Grandmaster Flash and the Furious Five | The Message
+1982 | hiphop | genre | Afrika Bambaataa & the Soulsonic Force | Planet Rock
+1982 | rock | acclaim | Bruce Springsteen | Atlantic City
+1982 | punk-metal | acclaim | Iron Maiden | Run to the Hills
+1982 | electronic | hit | A Flock of Seagulls | I Ran (So Far Away)
+1982 | rock | acclaim | Dexys Midnight Runners | Come On Eileen
+1982 | country | genre | Willie Nelson | Always on My Mind
+1982 | soul | genre | Prince | 1999
+1982 | rock | acclaim | The Clash | Should I Stay or Should I Go
+1983 | rock | hit | The Police | Every Breath You Take
+1983 | electronic | hit | Eurythmics | Sweet Dreams (Are Made of This)
+1983 | pop | hit | Irene Cara | Flashdance... What a Feeling
+1983 | pop | hit | Bonnie Tyler | Total Eclipse of the Heart
+1983 | pop | hit | Culture Club | Karma Chameleon
+1983 | rock | hit | David Bowie | Let's Dance
+1983 | soul | hit | Lionel Richie | All Night Long (All Night)
+1983 | electronic | hit | Men Without Hats | The Safety Dance
+1983 | pop | hit | Cyndi Lauper | Girls Just Want to Have Fun
+1983 | rock | acclaim | R.E.M. | Radio Free Europe
+1983 | rock | acclaim | The Smiths | This Charming Man
+1983 | electronic | acclaim | New Order | Blue Monday
+1983 | punk-metal | genre | Metallica | Seek & Destroy
+1983 | punk-metal | genre | Def Leppard | Photograph
+1983 | hiphop | genre | Run-DMC | It's Like That
+1983 | jazz | acclaim | Herbie Hancock | Rockit
+1983 | country | hit | Kenny Rogers & Dolly Parton | Islands in the Stream
+1983 | rock | acclaim | U2 | Sunday Bloody Sunday
+1984 | soul | hit | Prince | When Doves Cry
+1984 | soul | acclaim | Prince | Purple Rain
+1984 | pop | hit | Wham! | Wake Me Up Before You Go-Go
+1984 | pop | hit | Madonna | Like a Virgin
+1984 | rock | hit | Van Halen | Jump
+1984 | soul | hit | Tina Turner | What's Love Got to Do with It
+1984 | rock | hit | Kenny Loggins | Footloose
+1984 | rock | hit | Ray Parker Jr. | Ghostbusters
+1984 | soul | hit | Stevie Wonder | I Just Called to Say I Love You
+1984 | rock | hit | Bruce Springsteen | Dancing in the Dark
+1984 | rock | acclaim | Bruce Springsteen | Born in the U.S.A.
+1984 | rock | hit | Huey Lewis and the News | The Heart of Rock & Roll
+1984 | electronic | hit | Frankie Goes to Hollywood | Relax
+1984 | rock | acclaim | The Replacements | I Will Dare
+1984 | rock | acclaim | The Smiths | How Soon Is Now?
+1984 | punk-metal | genre | Twisted Sister | We're Not Gonna Take It
+1984 | hiphop | genre | Run-DMC | Rock Box
+1984 | soul | genre | Chaka Khan | I Feel for You
+1984 | country | genre | The Judds | Why Not Me
+1984 | reggae | genre | UB40 | Red Red Wine
+1985 | pop | hit | Wham! | Careless Whisper
+1985 | rock | hit | Tears for Fears | Everybody Wants to Rule the World
+1985 | rock | hit | Tears for Fears | Shout
+1985 | pop | hit | USA for Africa | We Are the World
+1985 | rock | hit | Dire Straits | Money for Nothing
+1985 | electronic | hit | a-ha | Take On Me
+1985 | rock | hit | Simple Minds | Don't You (Forget About Me)
+1985 | pop | hit | Madonna | Crazy for You
+1985 | rock | hit | Bryan Adams | Summer of '69
+1985 | soul | hit | Whitney Houston | Saving All My Love for You
+1985 | rock | acclaim | Kate Bush | Running Up That Hill (A Deal with God)
+1985 | rock | acclaim | The Cure | In Between Days
+1985 | rock | acclaim | Hüsker Dü | Makes No Sense at All
+1985 | hiphop | genre | LL Cool J | I Can't Live Without My Radio
+1985 | punk-metal | genre | Mötley Crüe | Home Sweet Home
+1985 | country | genre | George Strait | The Chair
+1985 | soul | genre | Freddie Jackson | Rock Me Tonight (For Old Times Sake)
+1985 | latin | genre | Miami Sound Machine | Conga
+1986 | rock | hit | Bon Jovi | Livin' on a Prayer
+1986 | rock | hit | Peter Gabriel | Sledgehammer
+1986 | rock | acclaim | Peter Gabriel | In Your Eyes
+1986 | pop | hit | Madonna | Papa Don't Preach
+1986 | soul | hit | Janet Jackson | Nasty
+1986 | soul | hit | Whitney Houston | Greatest Love of All
+1986 | rock | hit | Berlin | Take My Breath Away
+1986 | rock | hit | Europe | The Final Countdown
+1986 | pop | hit | Bananarama | Venus
+1986 | hiphop | hit | Run-DMC | Walk This Way
+1986 | hiphop | acclaim | Beastie Boys | (You Gotta) Fight for Your Right (To Party!)
+1986 | punk-metal | acclaim | Metallica | Master of Puppets
+1986 | punk-metal | genre | Slayer | Raining Blood
+1986 | rock | acclaim | The Smiths | There Is a Light That Never Goes Out
+1986 | rock | acclaim | Paul Simon | Graceland
+1986 | country | genre | Dwight Yoakam | Guitars, Cadillacs
+1986 | country | genre | Randy Travis | On the Other Hand
+1986 | soul | genre | Anita Baker | Sweet Love
+1986 | electronic | genre | Pet Shop Boys | West End Girls
+1987 | rock | hit | U2 | With or Without You
+1987 | rock | hit | U2 | I Still Haven't Found What I'm Looking For
+1987 | pop | hit | Whitney Houston | I Wanna Dance with Somebody (Who Loves Me)
+1987 | pop | hit | Rick Astley | Never Gonna Give You Up
+1987 | rock | hit | Bon Jovi | Livin' on a Prayer
+1987 | soul | hit | Michael Jackson | Bad
+1987 | punk-metal | hit | Guns N' Roses | Sweet Child o' Mine
+1987 | punk-metal | acclaim | Guns N' Roses | Welcome to the Jungle
+1987 | rock | hit | Heart | Alone
+1987 | pop | hit | Los Lobos | La Bamba
+1987 | soul | genre | Prince | Sign o' the Times
+1987 | hiphop | acclaim | Eric B. & Rakim | Paid in Full
+1987 | hiphop | acclaim | Public Enemy | Rebel Without a Pause
+1987 | rock | acclaim | R.E.M. | It's the End of the World as We Know It (And I Feel Fine)
+1987 | rock | acclaim | Pixies | Where Is My Mind?
+1987 | electronic | genre | Pet Shop Boys | It's a Sin
+1987 | country | genre | Randy Travis | Forever and Ever, Amen
+1987 | latin | hit | Gloria Estefan & Miami Sound Machine | Rhythm Is Gonna Get You
+1988 | rock | hit | George Michael | Faith
+1988 | soul | hit | Bobby McFerrin | Don't Worry, Be Happy
+1988 | rock | hit | Def Leppard | Pour Some Sugar on Me
+1988 | rock | hit | INXS | Need You Tonight
+1988 | folk | acclaim | Tracy Chapman | Fast Car
+1988 | hiphop | acclaim | Public Enemy | Don't Believe the Hype
+1988 | hiphop | genre | N.W.A | Straight Outta Compton
+1988 | hiphop | hit | DJ Jazzy Jeff & the Fresh Prince | Parents Just Don't Understand
+1988 | hiphop | genre | Slick Rick | Children's Story
+1988 | hiphop | genre | Rob Base and DJ E-Z Rock | It Takes Two
+1988 | rock | acclaim | Sonic Youth | Teen Age Riot
+1988 | rock | acclaim | The Traveling Wilburys | Handle with Care
+1988 | rock | acclaim | Jane's Addiction | Jane Says
+1988 | punk-metal | genre | Metallica | One
+1988 | soul | genre | Keith Sweat | I Want Her
+1988 | country | genre | k.d. lang | Crying
+1988 | electronic | acclaim | Inner City | Good Life
+1988 | reggae | hit | Ziggy Marley and the Melody Makers | Tomorrow People
+1989 | pop | hit | Madonna | Like a Prayer
+1989 | soul | hit | Janet Jackson | Miss You Much
+1989 | soul | hit | Paula Abdul | Straight Up
+1989 | rock | hit | Tom Petty | Free Fallin'
+1989 | rock | hit | Tom Petty | I Won't Back Down
+1989 | rock | hit | Roxette | The Look
+1989 | rock | hit | Billy Joel | We Didn't Start the Fire
+1989 | soul | hit | Fine Young Cannibals | She Drives Me Crazy
+1989 | hiphop | hit | Tone Lōc | Wild Thing
+1989 | hiphop | acclaim | De La Soul | Me Myself and I
+1989 | hiphop | acclaim | Public Enemy | Fight the Power
+1989 | hiphop | genre | Young MC | Bust a Move
+1989 | rock | acclaim | The Stone Roses | I Wanna Be Adored
+1989 | rock | acclaim | The Cure | Lovesong
+1989 | rock | acclaim | Pixies | Debaser
+1989 | electronic | genre | Technotronic | Pump Up the Jam
+1989 | soul | genre | Soul II Soul | Back to Life (However Do You Want Me)
+1989 | country | genre | Garth Brooks | If Tomorrow Never Comes
+1989 | country | genre | Clint Black | Killin' Time
+1989 | latin | hit | Kaoma | Lambada
+1980 | jazz | genre | Grover Washington Jr. | Just the Two of Us
+1985 | jazz | genre | Miles Davis | Time After Time
+1987 | jazz | genre | Kenny G | Songbird
+1989 | blues | genre | Stevie Ray Vaughan and Double Trouble | Crossfire
+1983 | blues | acclaim | Stevie Ray Vaughan and Double Trouble | Pride and Joy
+1989 | blues | genre | Bonnie Raitt | Thing Called Love
+1986 | blues | genre | Robert Cray | Smoking Gun
+1984 | folk | acclaim | The Pogues | Dirty Old Town
+1987 | folk | acclaim | Suzanne Vega | Luka
+1986 | folk | genre | The Indigo Girls | Closer to Fine
+1988 | folk | acclaim | The Pogues & Kirsty MacColl | Fairytale of New York
+1982 | folk | acclaim | Bruce Springsteen | Nebraska
+1983 | soul | genre | Luther Vandross | Never Too Much
+1981 | soul | acclaim | Luther Vandross | Never Too Much
+1983 | funk | genre | The Gap Band | Outstanding
+1980 | funk | hit | Kool & the Gang | Celebration
+1982 | funk | genre | Zapp | Dance Floor
+1986 | funk | acclaim | Prince and the Revolution | Kiss
+1984 | punk-metal | acclaim | Black Flag | Rise Above
+1981 | punk-metal | acclaim | Black Flag | Rise Above
+1986 | latin | genre | Juan Luis Guerra | Ojalá que llueva café
+1983 | latin | genre | Soda Stereo | Sobredosis de TV

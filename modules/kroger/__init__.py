@@ -112,7 +112,8 @@ def register(mcp) -> None:
     async def kroger_stage_list(lines: list[dict]) -> dict:
         """Step 1 of adding groceries. Builds a DRAFT basket; nothing touches the King Soopers cart yet.
         lines: [{"item": "chicken thighs", "quantity": 2, "unit": "lb" (optional, for by-weight items),
-        "upc": "..." (optional, a candidate you already picked)}]. Lines with a saved preference are resolved
+        "upc": "..." (optional, a candidate you already picked), "skylight_item": "..." (optional, from
+        grocery_start)}]. Lines with a saved preference are resolved
         automatically; others come back as needs_pick with candidates. Returns every line with units,
         estimated weight and cost (by-weight items such as produce and deli are priced per lb and weighed
         by the store), warnings, the estimated basket total, a basket_id and a fingerprint. You MUST show the
@@ -272,6 +273,10 @@ def register(mcp) -> None:
             "note": CART_NOTE + " At checkout, compare the cart total to cart_ledger_expected_total (it is an "
                     "estimate before tax and coupons). After checking out, run kroger_reconcile_receipt.",
         }
+        from modules import skylight  # here because skylight imports this package
+        if skylight.connected():
+            result["next_step"] = ("Tell the user it's in the cart and ask if they want anything else. If not, call "
+                                   "grocery_good_to_go and ask \"Are you good to go?\"")
         staging.set_status(basket_id, "committed", result=result)
         return result
 

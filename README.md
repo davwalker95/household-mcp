@@ -119,6 +119,25 @@ it, the closer the estimates get.
 | `kroger_auth_status` | Whether your King Soopers login is valid; returns a login link if not |
 | `kroger_get_rules` | The safety limits currently in force (read-only) |
 
+## Groceries on the Skylight
+If the [Skylight module](#skylight-calendar) is signed in, a grocery chat starts and ends there:
+
+1. **Start:** `grocery_start` reads the Skylight grocery list, the next 7 days of the meal plan and the to-do lists, so
+   Claude can offer what's needed. It asks before including anything from a to-do list, and doesn't offer ingredients
+   again for meals it already shopped for.
+2. **Pick recipes:** Claude asks what day you'll make each one and remembers it (`grocery_plan_meal`,
+   `grocery_unplan_meal`). Then **fill the cart** as usual: stage, review, approve.
+3. **"Are you good to go?"** On yes, the cart's items show on the Skylight grocery list, unchecked, under **Ordered from
+   King Soopers** (`grocery_good_to_go`). Items already on the list move there instead of being listed twice. Picked
+   recipes are saved, unless they're there already, and go on the meal plan. Recipes whose source doesn't allow copying
+   are saved by name only.
+4. **Next time**, Claude asks whether everything arrived, checks those items off and puts anything missing back on the
+   list (`grocery_received`). If you left before step 3, it asks about that cart first; `grocery_dismiss_cart` drops one
+   you abandoned.
+
+"Good to go" means the items are in your cart, not that you checked out: the Kroger API can't tell. If Skylight is down,
+the cart works as normal.
+
 ## How it works
 King Soopers is a Kroger banner, so everything goes through the free [Kroger Developer API](https://developer.kroger.com).
 Product and store lookups use an app-only token. Cart adds use your own King Soopers login (OAuth, approved once in
@@ -226,6 +245,70 @@ Checks whether Kendamil Goat infant formula is in stock near home, because it ke
 - **Your location stays private:** set `FORMULA_WATCH_CENTER_NAME`, `_LAT`, `_LON` and `_ZIP` in `.env` (and as Fly
   secrets for the deployed server). The defaults are downtown Denver.
 
+## Spotify: "everything,everywhere"
+
+A private 200-song playlist of popular music from every decade and genre, refreshed every 2 weeks.
+
+- **What goes in:** 25 songs from each decade, 1950s through 2020s, picked at random from a song pool in
+  `modules/spotify_mix/pool/` (about 1,500 songs). Each decade's share is roughly half Billboard year-end
+  hits, a quarter genre-chart hits (country, R&B/hip-hop, rock, Latin, dance) and a quarter critics' picks
+  (Rolling Stone, Pitchfork, Grammy winners). Each slot goes to the least-used genre, there are at most 2 songs
+  per artist per decade, and there is no taste profile, so favourite artists get no extra weight.
+- **No repeats for ~6 months.** Songs used in the last 182 days are skipped. If a decade's pool runs short,
+  the least recently used songs fill the gap. The pool is a list compiled from chart and critics' knowledge;
+  add lines (`year | genre | source | artist | title`) to grow it.
+- **Safe swap.** Every song is matched on Spotify (playable in `SPOTIFY_MARKET`) before the playlist is
+  touched; if fewer than 190 match, nothing changes. Songs Spotify can't play are skipped and reported.
+- **Tools:** `spotify_auth_status` (sign-in link), `spotify_mix_status`, `spotify_mix_refresh` (preview by
+  default; `dry_run=false` to replace the songs, `force=true` to refresh early).
+
+**Setup**
+1. Create an app at https://developer.spotify.com/dashboard (Personal tier; the owner needs Premium).
+   Add the redirect URI exactly: `https://<your-app>.fly.dev/spotify/callback` (and/or
+   `http://127.0.0.1:8765/spotify/callback` for local use; never `localhost`).
+2. Set `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` (Fly secrets in production, `.env` locally),
+   plus `SPOTIFY_REDIRECT_URI` to the URI above. Optionally `SPOTIFY_PLAYLIST_ID` to reuse an existing playlist.
+3. Ask Claude to run `spotify_auth_status` and open the link. Spotify sign-ins last 180 days, then sign in again.
+
+**Every-2-weeks trigger (optional).** `.github/workflows/spotify-refresh.yml` runs daily at 2 AM Mountain and
+calls `POST /jobs/spotify-refresh`; the server only refreshes once 14 days have passed, so the playlist changes
+every other week on the same weekday. `SPOTIFY_MIX_FIRST_REFRESH=YYYY-MM-DD` holds off the first scheduled
+refresh until that date. This repo is public, so the route answers the workflow with only a status (no playlist
+id or song names) and the workflow logs only a pass/fail line. Set the Fly secret
+`SPOTIFY_JOB_SECRET` (32+ random characters) and the GitHub secrets `SPOTIFY_JOB_URL`
+(`https://<your-app>.fly.dev/jobs/spotify-refresh`) and `SPOTIFY_JOB_SECRET` (same value). Without them the
+route returns 404 and the workflow does nothing. It can also be started by hand from the Actions tab.
+
+## Skylight Calendar
+Ask Claude what's on the family's [Skylight](https://myskylight.com) wall calendar, or have it add or delete events,
+chores and list items.
+
+- **Reading:** `skylight_events` (including events synced from Google), `skylight_chores`, `skylight_lists`,
+  `skylight_list_items` (the default grocery list unless you name another), `skylight_recipes`, `skylight_meals`
+  (both need Skylight Plus), `skylight_family` and `skylight_status`.
+- **Changing:** `skylight_add_list_items`, `skylight_check_list_items`, `skylight_add_event`, `skylight_add_chore`
+  and `skylight_mark_chore` only return a preview, with warnings for likely duplicates and past dates.
+  `skylight_confirm` then applies exactly that preview, once, after you say yes. Previews expire after 30 minutes.
+- **Deleting:** `skylight_delete_list_items`, `skylight_delete_event`, `skylight_delete_chore`, `skylight_delete_meal`
+  and `skylight_delete_recipe` work the same way.
+  Deletes are permanent. For anything that repeats, Claude has to say whether it's one date, that date and later, or
+  the whole series. Events synced from another calendar are refused.
+- **What it can't do:** edit anything, delete whole lists, people or photos, or invite people by email. `WRITES` in `client.py` lists every change
+  the server is able to send.
+- **Things you might ask:** "What's on the calendar this weekend?", "Put the dentist on Tuesday at 3", "Give Sam trash
+  duty every Thursday", "Add milk to the Skylight grocery list"
+- **Setup:** run `uv run python scripts/skylight_check.py` in a terminal. It asks for your Skylight email and
+  password once, keeps only the encrypted session, tries every read and prints counts only. Or set
+  `SKYLIGHT_EMAIL` and `SKYLIGHT_PASSWORD` in `.env` first. If Skylight emails you a 6-digit code, type it when asked.
+  The server never triggers those emails; if its session ends, it tells you to run the script again.
+- **Sign-in:** the password goes only to Skylight's own login, and is needed again only if the saved session stops
+  working. The session token is stored encrypted in `DATA_DIR`. Skylight replaces it on every refresh, so never copy
+  the token file between your PC and the server; let each one sign in by itself.
+- **Unofficial:** Skylight has no public API, so this uses the one behind its web app. It can break without notice
+  and may not be allowed by Skylight's terms. If calls fail with "no longer accepts this API version", update
+  `API_VERSION` in `modules/skylight/client.py`.
+- **Credits:** adapted from two MIT-licensed projects, listed in `modules/skylight/THIRD_PARTY_NOTICES.md`.
+
 ## Comcast mailbox audit (local script, read-only)
 A one-off check before moving off an old Comcast/Xfinity address. It is a script on your PC, not a server tool, so
 the mailbox password never leaves your machine.
@@ -322,8 +405,8 @@ cookies and Garmin login, and a Fly.io app if you want it on your phone. Nothing
 else's server, cart or data. Follow [Local setup](#local-setup), then [Deploy](#deploy-flyio).
 
 # Disclaimer
-Not affiliated with or endorsed by King Soopers, The Kroger Co., ESPN or Garmin. King Soopers uses the public Kroger
-Developer API under your own developer account and its terms. The ESPN and Garmin modules use unofficial, undocumented
+Not affiliated with or endorsed by King Soopers, The Kroger Co., ESPN, Garmin or Skylight. King Soopers uses the public Kroger
+Developer API under your own developer account and its terms. The ESPN, Garmin and Skylight modules use unofficial, undocumented
 APIs that can change or break at any time; use them for your own personal data only and at your own risk. Cart adds are
 not orders: always review your cart and check out yourself.
 

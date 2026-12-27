@@ -1,0 +1,196 @@
+# year | genre | source | artist | title
+2000 | rock | hit | Faith Hill | Breathe
+2000 | soul | hit | Destiny's Child | Say My Name
+2000 | soul | hit | Joe | I Wanna Know
+2000 | rock | hit | Matchbox Twenty | Bent
+2000 | rock | hit | Creed | With Arms Wide Open
+2000 | rock | hit | 3 Doors Down | Kryptonite
+2000 | rock | hit | Vertical Horizon | Everything You Want
+2000 | pop | hit | NSYNC | Bye Bye Bye
+2000 | pop | hit | Sisqó | Thong Song
+2000 | hiphop | acclaim | OutKast | B.O.B.
+2000 | hiphop | acclaim | Eminem | Stan
+2000 | hiphop | genre | Nelly | Country Grammar (Hot Shit)
+2000 | rock | acclaim | Radiohead | Everything in Its Right Place
+2000 | electronic | acclaim | Daft Punk | One More Time
+2000 | country | genre | Lee Ann Womack | I Hope You Dance
+2000 | country | genre | Toby Keith | How Do You Like Me Now?!
+2000 | folk | acclaim | Ryan Adams | Come Pick Me Up
+2000 | soul | acclaim | D'Angelo | Untitled (How Does It Feel)
+2000 | latin | genre | Shakira | Ojos Así
+2001 | soul | hit | Alicia Keys | Fallin'
+2001 | hiphop | hit | Ja Rule | Always on Time
+2001 | soul | hit | Usher | U Remind Me
+2001 | pop | hit | Lifehouse | Hanging by a Moment
+2001 | soul | hit | Destiny's Child | Bootylicious
+2001 | hiphop | hit | Missy Elliott | Get Ur Freak On
+2001 | hiphop | acclaim | Jay-Z | Izzo (H.O.V.A.)
+2001 | hiphop | acclaim | OutKast | Ms. Jackson
+2001 | rock | acclaim | The Strokes | Last Nite
+2001 | rock | acclaim | The White Stripes | Fell in Love with a Girl
+2001 | rock | hit | Train | Drops of Jupiter (Tell Me)
+2001 | punk-metal | hit | Linkin Park | In the End
+2001 | electronic | acclaim | Daft Punk | Digital Love
+2001 | electronic | hit | Kylie Minogue | Can't Get You Out of My Head
+2001 | country | genre | Alan Jackson | Where Were You (When the World Stopped Turning)
+2001 | country | genre | Brooks & Dunn | Ain't Nothing 'Bout You
+2001 | latin | hit | Shakira | Whenever, Wherever
+2001 | folk | acclaim | Gillian Welch | Everything Is Free
+2002 | hiphop | hit | Nelly | Hot in Herre
+2002 | hiphop | hit | Nelly feat. Kelly Rowland | Dilemma
+2002 | hiphop | hit | Eminem | Without Me
+2002 | hiphop | acclaim | Eminem | Lose Yourself
+2002 | rock | hit | Nickelback | How You Remind Me
+2002 | pop | hit | Vanessa Carlton | A Thousand Miles
+2002 | pop | hit | Avril Lavigne | Complicated
+2002 | soul | hit | Ashanti | Foolish
+2002 | rock | acclaim | Coldplay | Clocks
+2002 | rock | acclaim | Interpol | Obstacle 1
+2002 | rock | acclaim | Wilco | Jesus, Etc.
+2002 | country | hit | Johnny Cash | Hurt
+2002 | country | genre | Toby Keith | Courtesy of the Red, White and Blue
+2002 | country | genre | Alan Jackson | Drive (For Daddy Gene)
+2002 | soul | acclaim | Norah Jones | Don't Know Why
+2002 | electronic | acclaim | The Streets | Has It Come to This?
+2002 | punk-metal | genre | Queens of the Stone Age | No One Knows
+2003 | hiphop | hit | 50 Cent | In da Club
+2003 | soul | acclaim | Beyoncé | Crazy in Love
+2003 | hiphop | hit | OutKast | Hey Ya!
+2003 | hiphop | acclaim | Jay-Z | 99 Problems
+2003 | hiphop | genre | Lil Jon & the East Side Boyz | Get Low
+2003 | soul | hit | Sean Paul | Get Busy
+2003 | rock | hit | Matchbox Twenty | Unwell
+2003 | rock | acclaim | The White Stripes | Seven Nation Army
+2003 | rock | acclaim | Yeah Yeah Yeahs | Maps
+2003 | rock | acclaim | The Postal Service | Such Great Heights
+2003 | rock | hit | Evanescence | Bring Me to Life
+2003 | country | genre | Toby Keith & Willie Nelson | Beer for My Horses
+2003 | country | genre | Alan Jackson & Jimmy Buffett | It's Five O'Clock Somewhere
+2003 | electronic | acclaim | Junior Senior | Move Your Feet
+2003 | folk | acclaim | Sufjan Stevens | For the Widows in Paradise, for the Fatherless in Ypsilanti
+2003 | latin | genre | Juanes | Es por Ti
+2003 | reggae | hit | Sean Paul | Like Glue
+2004 | soul | hit | Usher feat. Lil Jon & Ludacris | Yeah!
+2004 | soul | hit | Usher | Burn
+2004 | soul | hit | Alicia Keys | If I Ain't Got You
+2004 | hiphop | hit | Snoop Dogg feat. Pharrell | Drop It Like It's Hot
+2004 | hiphop | acclaim | Kanye West | Jesus Walks
+2004 | hiphop | acclaim | MF DOOM | Accordion
+2004 | rock | hit | Maroon 5 | This Love
+2004 | rock | acclaim | The Killers | Mr. Brightside
+2004 | rock | acclaim | Franz Ferdinand | Take Me Out
+2004 | rock | acclaim | Arcade Fire | Rebellion (Lies)
+2004 | rock | acclaim | Modest Mouse | Float On
+2004 | punk-metal | hit | Green Day | Boulevard of Broken Dreams
+2004 | pop | hit | Kelly Clarkson | Since U Been Gone
+2004 | pop | hit | Ciara feat. Petey Pablo | Goodies
+2004 | country | genre | Tim McGraw | Live Like You Were Dying
+2004 | country | genre | Gretchen Wilson | Redneck Woman
+2004 | latin | hit | Daddy Yankee | Gasolina
+2004 | electronic | acclaim | LCD Soundsystem | Losing My Edge
+2004 | folk | acclaim | Iron & Wine | Naked as We Came
+2005 | soul | hit | Mariah Carey | We Belong Together
+2005 | hiphop | hit | 50 Cent | Candy Shop
+2005 | hiphop | acclaim | Kanye West feat. Jamie Foxx | Gold Digger
+2005 | rock | hit | James Blunt | You're Beautiful
+2005 | soul | hit | Gwen Stefani | Hollaback Girl
+2005 | rock | hit | Coldplay | Speed of Sound
+2005 | rock | acclaim | Arctic Monkeys | I Bet You Look Good on the Dancefloor
+2005 | rock | acclaim | The Hold Steady | Your Little Hoodrat Friend
+2005 | rock | acclaim | Sufjan Stevens | Chicago
+2005 | electronic | acclaim | LCD Soundsystem | Daft Punk Is Playing at My House
+2005 | electronic | acclaim | Gorillaz | Feel Good Inc.
+2005 | country | genre | Carrie Underwood | Jesus, Take the Wheel
+2005 | country | genre | Brad Paisley | Alcohol
+2005 | folk | acclaim | Bright Eyes | Lua
+2005 | latin | genre | Shakira feat. Alejandro Sanz | La Tortura
+2005 | reggae | hit | Damian Marley | Welcome to Jamrock
+2006 | soul | hit | Gnarls Barkley | Crazy
+2006 | rock | hit | Daniel Powter | Bad Day
+2006 | pop | hit | Nelly Furtado | Promiscuous
+2006 | pop | hit | Justin Timberlake | SexyBack
+2006 | soul | hit | Beyoncé | Irreplaceable
+2006 | soul | hit | Mary J. Blige | Be Without You
+2006 | rock | hit | Red Hot Chili Peppers | Dani California
+2006 | rock | acclaim | TV on the Radio | Wolf Like Me
+2006 | rock | acclaim | The Knife | Heartbeats
+2006 | soul | acclaim | Amy Winehouse | Rehab
+2006 | soul | acclaim | Amy Winehouse | Back to Black
+2006 | hiphop | genre | T.I. | What You Know
+2006 | hiphop | acclaim | Lupe Fiasco | Kick, Push
+2006 | country | genre | Carrie Underwood | Before He Cheats
+2006 | country | genre | Dixie Chicks | Not Ready to Make Nice
+2006 | electronic | acclaim | Justice | D.A.N.C.E.
+2006 | latin | genre | Wisin & Yandel | Pam Pam
+2006 | folk | acclaim | Joanna Newsom | Emily
+2007 | soul | hit | Rihanna feat. Jay-Z | Umbrella
+2007 | soul | hit | Beyoncé | Irreplaceable
+2007 | hiphop | hit | Soulja Boy Tell 'Em | Crank That (Soulja Boy)
+2007 | hiphop | acclaim | Kanye West | Stronger
+2007 | hiphop | acclaim | UGK feat. OutKast | International Players Anthem (I Choose You)
+2007 | pop | hit | Fergie | Big Girls Don't Cry
+2007 | rock | hit | Plain White T's | Hey There Delilah
+2007 | rock | acclaim | Radiohead | Reckoner
+2007 | rock | acclaim | Arcade Fire | Keep the Car Running
+2007 | electronic | acclaim | LCD Soundsystem | All My Friends
+2007 | electronic | acclaim | M.I.A. | Paper Planes
+2007 | rock | acclaim | Bon Iver | Skinny Love
+2007 | country | genre | Taylor Swift | Teardrops on My Guitar
+2007 | country | genre | Brad Paisley | Online
+2007 | folk | acclaim | Feist | 1234
+2007 | punk-metal | genre | Foo Fighters | The Pretender
+2007 | latin | genre | Juan Luis Guerra | La Llave de Mi Corazón
+2008 | hiphop | hit | Flo Rida feat. T-Pain | Low
+2008 | soul | hit | Leona Lewis | Bleeding Love
+2008 | hiphop | hit | Lil Wayne feat. Static Major | Lollipop
+2008 | hiphop | acclaim | Lil Wayne | A Milli
+2008 | pop | hit | Katy Perry | I Kissed a Girl
+2008 | pop | hit | Jason Mraz | I'm Yours
+2008 | soul | hit | Beyoncé | Single Ladies (Put a Ring on It)
+2008 | rock | hit | Coldplay | Viva la Vida
+2008 | rock | acclaim | Vampire Weekend | A-Punk
+2008 | rock | acclaim | MGMT | Time to Pretend
+2008 | rock | acclaim | MGMT | Kids
+2008 | folk | acclaim | Fleet Foxes | White Winter Hymnal
+2008 | country | genre | Taylor Swift | Love Story
+2008 | country | genre | Sugarland | Stay
+2008 | electronic | acclaim | Hercules and Love Affair | Blind
+2008 | soul | acclaim | Raphael Saadiq | 100 Yard Dash
+2008 | latin | genre | Aventura | Por un Segundo
+2009 | electronic | hit | The Black Eyed Peas | Boom Boom Pow
+2009 | electronic | hit | The Black Eyed Peas | I Gotta Feeling
+2009 | pop | hit | Lady Gaga | Poker Face
+2009 | pop | hit | Lady Gaga | Bad Romance
+2009 | pop | hit | Kelly Clarkson | My Life Would Suck Without You
+2009 | rock | hit | Kings of Leon | Use Somebody
+2009 | hiphop | hit | Jay-Z & Alicia Keys | Empire State of Mind
+2009 | hiphop | genre | Drake | Best I Ever Had
+2009 | country | genre | Taylor Swift | You Belong with Me
+2009 | country | genre | Lady Antebellum | Need You Now
+2009 | rock | acclaim | Animal Collective | My Girls
+2009 | rock | acclaim | Phoenix | 1901
+2009 | rock | acclaim | Grizzly Bear | Two Weeks
+2009 | rock | acclaim | Yeah Yeah Yeahs | Zero
+2009 | electronic | acclaim | The xx | Crystalised
+2009 | folk | acclaim | The Avett Brothers | I and Love and You
+2009 | punk-metal | genre | Muse | Uprising
+2009 | latin | genre | Wisin & Yandel | Abusadora
+2001 | jazz | acclaim | Norah Jones | Come Away with Me
+2004 | jazz | genre | Michael Bublé | Feeling Good
+2007 | jazz | acclaim | Herbie Hancock | River
+2009 | jazz | acclaim | Esperanza Spalding | I Know You Know
+2003 | blues | acclaim | The Black Keys | Thickfreakness
+2006 | blues | genre | The Black Keys | Your Touch
+2002 | blues | genre | Susan Tedeschi | Alone
+2008 | reggae | genre | Mavado | So Special
+2001 | reggae | hit | Shaggy feat. Rikrok | It Wasn't Me
+2006 | reggae | genre | Matisyahu | King Without a Crown
+2003 | funk | acclaim | Sharon Jones & the Dap-Kings | Got a Thing on My Mind
+2005 | funk | genre | Jamiroquai | Feels Just Like It Should
+2001 | punk-metal | genre | System of a Down | Chop Suey!
+2003 | punk-metal | genre | Linkin Park | Numb
+2005 | punk-metal | acclaim | My Chemical Romance | Helena
+2006 | punk-metal | hit | My Chemical Romance | Welcome to the Black Parade
+2002 | folk | genre | Jack Johnson | Flake
+2006 | folk | acclaim | Neko Case | Hold On, Hold On
+2008 | folk | genre | Ray LaMontagne | You Are the Best Thing
