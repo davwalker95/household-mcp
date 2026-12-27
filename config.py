@@ -62,3 +62,10 @@ SPOTIFY_PLAYLIST_NAME = os.environ.get("SPOTIFY_PLAYLIST_NAME", "everything,ever
 SPOTIFY_MIX_FIRST_REFRESH = os.environ.get("SPOTIFY_MIX_FIRST_REFRESH", "").strip()
 # Shared secret for the scheduled trigger (POST /jobs/spotify-refresh). Unset = the endpoint is off.
 SPOTIFY_JOB_SECRET = os.environ.get("SPOTIFY_JOB_SECRET", "").strip()
+
+# Skylight Calendar (unofficial API). The password is only used to sign in; after that an encrypted,
+# auto-refreshing token in DATA_DIR is used. SKYLIGHT_FRAME_ID is only needed if the account has several Skylights.
+SKYLIGHT_EMAIL = os.environ.get("SKYLIGHT_EMAIL", "").strip()
+SKYLIGHT_PASSWORD = os.environ.get("SKYLIGHT_PASSWORD", "")
+SKYLIGHT_FRAME_ID = os.environ.get("SKYLIGHT_FRAME_ID", "").strip()
+SKYLIGHT_TZ = os.environ.get("SKYLIGHT_TZ") or "America/Denver"
