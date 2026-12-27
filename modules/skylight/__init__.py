@@ -137,6 +137,40 @@ async def list_items(list_name: str | None, include_checked: bool) -> dict:
     return {"list": found.get("name"), "list_id": found["id"], "count": len(items), "items": items}
 
 
+async def _meal_categories() -> dict[str, str]:
+    """Breakfast, Lunch, Dinner, Snack by id."""
+    return shape.names_by_id((await client.frame_get("meals/categories"))["data"])
+
+
+async def _recipes(categories: dict[str, str]) -> list[dict]:
+    body = await client.frame_get("meals/recipes", {"include": "meal_category"})
+    return [shape.recipe(i, categories) for i in body["data"]]
+
+
+async def recipes(name: str | None) -> dict:
+    rows = await _recipes(await _meal_categories())
+    if not name:
+        return {"count": len(rows), "recipes": [{k: r[k] for k in ("id", "title", "meal") if k in r} for r in rows]}
+    want = name.strip().lower()
+    hits = [r for r in rows if r["id"] == want] or [r for r in rows if want in (r.get("title") or "").lower()]
+    if not hits:
+        raise ValueError(f"No saved recipe matches {name!r}")
+    return {"count": len(hits), "recipes": hits[:5]}
+
+
+async def _meals(first: dt.date, last: dt.date, categories: dict[str, str]) -> list[dict]:
+    body = await client.frame_get("meals/sittings", {
+        "date_min": first.isoformat(), "date_max": (last + dt.timedelta(days=1)).isoformat(),  # exclusive
+        "include": "meal_category,meal_recipe"})
+    return shape.meals(body, categories, first.isoformat(), last.isoformat())
+
+
+async def meals(start_date: str | None, end_date: str | None) -> dict:
+    s, e = _range(start_date, end_date, 7)
+    rows = await _meals(s, e, await _meal_categories())
+    return {"from": s.isoformat(), "to": e.isoformat(), "count": len(rows), "meals": rows}
+
+
 # ---------- changes: preview, then confirm ----------
 def _preview(requests: list[Request], warnings: list[str] | None = None, details: dict | None = None,
              on_done=None) -> dict:
@@ -156,7 +190,13 @@ async def confirm(change_id: str) -> dict:
     done = []
     for r in requests:
         try:
-            await client.write(r.method, r.path, r.body, r.params)
+            body = r.body
+            if r.uses:
+                field, earlier = r.uses
+                if not earlier.created:
+                    raise SkylightError("Skylight didn't say which recipe it just saved. Preview this again to finish.")
+                body = {**(body or {}), field: earlier.created}
+            r.created = await client.write(r.method, r.path, body, r.params)
         except SkylightError as e:
             return {"ok": False, "done": done, "failed": r.label, "problem": str(e),
                     "not_tried": [x.label for x in requests[len(done) + 1:]]}
@@ -298,6 +338,28 @@ async def delete_chore(chore: str, date: str | None, scope: str | None) -> dict:
     return _preview([changes.delete_chore(row, scope)], [NO_UNDO])
 
 
+async def delete_meal(meal: str, date: str, scope: str | None) -> dict:
+    day = _date(date, today())
+    want = meal.strip().lower()
+    rows = await _meals(day, day, await _meal_categories())
+    hits = [r for r in rows if r["id"] == want] or [r for r in rows if r["title"].lower() == want]
+    if len(hits) != 1:
+        raise ValueError(f"{meal!r} {'matches several meals' if hits else 'matches no planned meal'} on {day}; use an "
+                         "id and date from skylight_meals")
+    return _preview([changes.delete_meal(hits[0], scope)], [NO_UNDO])
+
+
+async def delete_recipe(recipe: str) -> dict:
+    want = recipe.strip().lower()
+    rows = await _recipes(await _meal_categories())
+    hits = [r for r in rows if r["id"] == want] or [r for r in rows if (r.get("title") or "").lower() == want]
+    if len(hits) != 1:
+        raise ValueError(f"{recipe!r} {'matches several recipes' if hits else 'matches no recipe'}; use an id from "
+                         "skylight_recipes")
+    return _preview([Request("DELETE", f"meals/recipes/{hits[0]['id']}", None, f"DELETE recipe: {hits[0]['title']}")],
+                    [NO_UNDO, "Meals already planned with it may lose their recipe"])
+
+
 def register(mcp) -> None:
     @mcp.tool()
     async def skylight_status() -> str:
@@ -347,6 +409,46 @@ def register(mcp) -> None:
             include_checked: Also return items already checked off
         """
         return await _run(list_items(list_name, include_checked))
+
+    @mcp.tool()
+    async def skylight_recipes(name: str | None = None) -> str:
+        """Recipes saved on the Skylight. Without a name, lists them all; with one, gives the ingredients and steps.
+
+        Args:
+            name: Part of a recipe's title, or its id
+        """
+        return await _run(recipes(name))
+
+    @mcp.tool()
+    async def skylight_meals(start_date: str | None = None, end_date: str | None = None) -> str:
+        """The meal plan on the Skylight, with ingredients where the recipe has them. To add to it, use
+        grocery_plan_meal.
+
+        Args:
+            start_date: YYYY-MM-DD (defaults to today)
+            end_date: YYYY-MM-DD, inclusive (defaults to 7 days in total; max 92)
+        """
+        return await _run(meals(start_date, end_date))
+
+    @mcp.tool()
+    async def skylight_delete_meal(meal: str, date: str, scope: str | None = None) -> str:
+        """Preview taking one meal off the meal plan. The recipe itself stays. Deletes nothing until skylight_confirm.
+
+        Args:
+            meal: Exact title, or id from skylight_meals
+            date: YYYY-MM-DD
+            scope: Repeating meals only, and ask the user: one, future or all
+        """
+        return await _run(delete_meal(meal, date, scope))
+
+    @mcp.tool()
+    async def skylight_delete_recipe(recipe: str) -> str:
+        """Preview permanently deleting one saved recipe. Deletes nothing until skylight_confirm.
+
+        Args:
+            recipe: Exact title, or id from skylight_recipes
+        """
+        return await _run(delete_recipe(recipe))
 
     @mcp.tool()
     async def skylight_add_list_items(items: list[str], list_name: str | None = None,

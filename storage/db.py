@@ -71,6 +71,15 @@ CREATE TABLE IF NOT EXISTS skylight_orders (  -- filled carts and whether they w
     status       TEXT NOT NULL CHECK (status IN ('listed', 'dismissed', 'received')),
     todo         TEXT NOT NULL DEFAULT '[]'  -- JSON: bought to-do items to check off once they arrive
 );
+CREATE TABLE IF NOT EXISTS planned_meals (  -- recipes the user picked, kept until they're on Skylight
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    ts           TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+    title        TEXT NOT NULL,
+    meal         TEXT NOT NULL,
+    days         TEXT NOT NULL,  -- JSON list of YYYY-MM-DD
+    description  TEXT,           -- ingredients and steps; NULL means only the name may be saved
+    status       TEXT NOT NULL DEFAULT 'waiting' CHECK (status IN ('waiting', 'listed'))
+);
 CREATE TABLE IF NOT EXISTS unit_weights (
     upc          TEXT PRIMARY KEY,
     lb_per_unit  REAL NOT NULL,
