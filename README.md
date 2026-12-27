@@ -309,6 +309,27 @@ chores and list items.
   `API_VERSION` in `modules/skylight/client.py`.
 - **Credits:** adapted from two MIT-licensed projects, listed in `modules/skylight/THIRD_PARTY_NOTICES.md`.
 
+## Comcast mailbox audit (local script, read-only)
+A one-off check before moving off an old Comcast/Xfinity address. It is a script on your PC, not a server tool, so
+the mailbox password never leaves your machine.
+
+- **Setup:** in Xfinity email settings turn on *Third Party Access Security* (it lets mail apps use IMAP), then set
+  `COMCAST_EMAIL` and `COMCAST_PASSWORD` in `.env`. Never set them as Fly secrets.
+- **Run:** `uv run python scripts/comcast_mail_audit.py`. It reads only the headers (sender, subject, date and the
+  receiving server's SPF/DKIM/DMARC verdict) of every message in every folder. Folders are opened read-only and
+  nothing is marked read, moved or deleted. Headers are cached in `data/mail_audit/cache`, so later runs only
+  download new mail; `--offline` rebuilds the report from the cache and `--refresh` downloads everything again.
+- **Output** in `data/mail_audit/`: `report.html`, `comcast_audit.xlsx` (drag into Google Drive and open with
+  Google Sheets; each tab has Status and Notes columns to track the move), plus CSV copies of each list.
+  - *Possible fraud or takeover* (last two years): authenticated password/email/2-step/payee change alerts (high),
+    other sign-in alerts and real receipts or payments (one row per company), forged mail about logins or money,
+    and odd mail in Sent (mass sends, bursts, money requests). Marketing and unauthenticated mail are ignored.
+  - *Accounts to move:* companies that sent real account mail here (receipts, statements, password emails, not
+    marketing) or that you've emailed, ranked high for banks, government, insurance, health, utilities, or any
+    that send password/sign-in mail (this address can reset that login). Busy bulk senders go to *Mailing lists*.
+  - *People to tell:* people you've emailed from this address, plus personal addresses that wrote more than once.
+- It can't see Xfinity's forwarding rules, filters or sign-in history; the report lists those to check by hand.
+
 ## Adding a module
 Create `modules/<name>/__init__.py` with `register(mcp)`, prefix tool names, add it to `MODULES` in `server.py`.
 
