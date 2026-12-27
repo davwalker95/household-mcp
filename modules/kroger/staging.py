@@ -225,6 +225,8 @@ async def resolve(client: KrogerClient, loc: str, spec: dict, idx: int, rules: d
         qty = None
     line = {"idx": idx, "item": item, "requested_qty": qty, "requested_unit": spec.get("unit"),
             "product": None, "locked": False, "acked": [], "flags": [], "source": None, "candidates": []}
+    if re.fullmatch(r"\d+/\d+", str(spec.get("skylight_item") or "")):
+        line["skylight_item"] = spec["skylight_item"]  # where it came from; used by grocery_sync, never by the cart
     if not item:
         line["flags"] = [_flag("bad_item", "unavailable", "Missing item text.")]
         line["product"] = None

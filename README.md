@@ -119,6 +119,21 @@ it, the closer the estimates get.
 | `kroger_auth_status` | Whether your King Soopers login is valid; returns a login link if not |
 | `kroger_get_rules` | The safety limits currently in force (read-only) |
 
+## Groceries on the Skylight
+If the [Skylight module](#skylight-calendar) is signed in, a grocery chat starts and ends there:
+
+1. **Start:** `grocery_start` reads the Skylight grocery list and to-do lists, so Claude can offer what's needed. It
+   asks before including anything from a to-do list.
+2. **Fill the cart** as usual: stage, review, approve.
+3. **"Are you good to go?"** On yes, the cart's items show on the Skylight grocery list, unchecked, under **Ordered from
+   King Soopers** (`grocery_good_to_go`). Items already on the list move there instead of being listed twice.
+4. **Next time**, Claude asks whether everything arrived, checks those items off and puts anything missing back on the
+   list (`grocery_received`). If you left before step 3, it asks about that cart first; `grocery_dismiss_cart` drops one
+   you abandoned.
+
+"Good to go" means the items are in your cart, not that you checked out: the Kroger API can't tell. If Skylight is down,
+the cart works as normal.
+
 ## How it works
 King Soopers is a Kroger banner, so everything goes through the free [Kroger Developer API](https://developer.kroger.com).
 Product and store lookups use an app-only token. Cart adds use your own King Soopers login (OAuth, approved once in

@@ -47,6 +47,11 @@ def _range(start: str | None, end: str | None, default_days: int) -> tuple[dt.da
     return s, e
 
 
+def connected() -> bool:
+    """Whether Skylight has been set up here (doesn't check that the session still works)."""
+    return client.auth.password_configured or client.auth.load() is not None
+
+
 async def _run(coro) -> str:
     """Await a tool body; turn failures into readable messages."""
     try:
@@ -133,20 +138,21 @@ async def list_items(list_name: str | None, include_checked: bool) -> dict:
 
 
 # ---------- changes: preview, then confirm ----------
-def _preview(requests: list[Request], warnings: list[str] | None = None, details: dict | None = None) -> dict:
+def _preview(requests: list[Request], warnings: list[str] | None = None, details: dict | None = None,
+             on_done=None) -> dict:
     out = {"status": "PREVIEW ONLY: nothing has changed yet", "will_do": [r.label for r in requests]}
     if details:
         out["details"] = shape.compact(details)
     if warnings:
         out["warnings"] = warnings
-    out["change_id"] = pending.add(requests)
+    out["change_id"] = pending.add(requests, on_done)
     out["next_step"] = ("Show the user every line and warning. Only after they say yes, call skylight_confirm with "
                         "this change_id. If they want something different, preview again.")
     return out
 
 
 async def confirm(change_id: str) -> dict:
-    requests = pending.take(change_id)
+    requests, on_done = pending.take(change_id)
     done = []
     for r in requests:
         try:
@@ -155,6 +161,8 @@ async def confirm(change_id: str) -> dict:
             return {"ok": False, "done": done, "failed": r.label, "problem": str(e),
                     "not_tried": [x.label for x in requests[len(done) + 1:]]}
         done.append(r.label)
+    if on_done:
+        on_done()
     return {"ok": True, "done": done}
 
 

@@ -8,6 +8,7 @@ import datetime as dt
 import re
 import secrets
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from zoneinfo import ZoneInfo
 
@@ -29,24 +30,25 @@ class Request:
 
 class Pending:
     def __init__(self):
-        self._items: dict[str, tuple[float, list[Request]]] = {}
+        self._items: dict[str, tuple[float, list[Request], Callable[[], None] | None]] = {}
 
-    def add(self, requests: list[Request]) -> str:
+    def add(self, requests: list[Request], on_done: Callable[[], None] | None = None) -> str:
+        """on_done runs once every request has gone through."""
         now = time.time()
         self._items = {k: v for k, v in self._items.items() if v[0] > now}
         while len(self._items) >= MAX_PENDING:
             self._items.pop(next(iter(self._items)))
         change_id = secrets.token_hex(4)
-        self._items[change_id] = (now + CHANGE_TTL, requests)
+        self._items[change_id] = (now + CHANGE_TTL, requests, on_done)
         return change_id
 
-    def take(self, change_id: str) -> list[Request]:
+    def take(self, change_id: str) -> tuple[list[Request], Callable[[], None] | None]:
         """Single use: removed before anything is sent, so the same change can't be applied twice."""
-        expiry, requests = self._items.pop(change_id.strip(), (0, []))
+        expiry, requests, on_done = self._items.pop(change_id.strip(), (0, [], None))
         if expiry < time.time():
             raise ValueError("That change was already applied, has expired (30 minutes) or doesn't exist. "
                              "Check the calendar, then preview it again if it's still needed.")
-        return requests
+        return requests, on_done
 
 
 # ---------- field checks ----------

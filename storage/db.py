@@ -65,6 +65,12 @@ CREATE TABLE IF NOT EXISTS spotify_runs (
     ok           INTEGER NOT NULL,
     summary      TEXT NOT NULL           -- JSON
 );
+CREATE TABLE IF NOT EXISTS skylight_orders (  -- filled carts and whether they were shown on Skylight
+    basket_id    TEXT PRIMARY KEY,
+    ts           TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+    status       TEXT NOT NULL CHECK (status IN ('listed', 'dismissed', 'received')),
+    todo         TEXT NOT NULL DEFAULT '[]'  -- JSON: bought to-do items to check off once they arrive
+);
 CREATE TABLE IF NOT EXISTS unit_weights (
     upc          TEXT PRIMARY KEY,
     lb_per_unit  REAL NOT NULL,
