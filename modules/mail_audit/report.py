@@ -32,6 +32,9 @@ details.sec[open]>summary::before{transform:rotate(90deg)}
 details.sec>summary h2{margin:0}details.sec>summary:hover h2{color:#33506e}
 .bar button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid #cfcfca;border-radius:6px;background:#fff;
 cursor:pointer}.bar button:hover{background:#eef1f5}
+a.ub{display:inline-block;padding:2px 9px;border:1px solid #c9b3b0;border-radius:6px;color:#8a2a1f;
+text-decoration:none;font-size:12.5px}a.ub:hover{background:#fbeeec}label.ux{font-size:12px;color:#555;cursor:pointer}
+tr:has(input.ux:checked) a.ub{opacity:.45}
 caption{caption-side:top;text-align:right;color:#4a6b3d;font-size:12.5px;padding:0 4px 4px}
 .bar{position:sticky;top:0;z-index:2;background:#f6f6f4;border-bottom:1px solid #e2e2de;padding:8px 0;margin:0 0 6px;
 display:flex;gap:18px;align-items:center;font-size:14px}.bar label{cursor:pointer}
@@ -51,9 +54,13 @@ cb.closest('tr').classList.toggle('done',cb.checked);upd();});});
 document.getElementById('hide').addEventListener('change',e=>{document.body.classList.toggle('hide-done',e.target.checked);
 localStorage.setItem(P+'hide',e.target.checked?'1':'');});
 if(localStorage.getItem(P+'hide')==='1'){document.getElementById('hide').checked=true;document.body.classList.add('hide-done');}
+document.querySelectorAll('input.ux').forEach(cb=>{const k=P+cb.dataset.k;cb.checked=localStorage.getItem(k)==='1';
+cb.addEventListener('change',()=>{if(cb.checked)localStorage.setItem(k,'1');else localStorage.removeItem(k);});});
 document.querySelectorAll('details.sec').forEach(d=>{const k=P+'open:'+d.id,v=localStorage.getItem(k);
 if(v!==null)d.open=v==='1';d.addEventListener('toggle',()=>localStorage.setItem(k,d.open?'1':'0'));});
-const all=o=>document.querySelectorAll('details.sec').forEach(d=>{d.open=o;});
+const all=o=>document.querySelectorAll('input.ux').forEach(cb=>{const k=P+cb.dataset.k;cb.checked=localStorage.getItem(k)==='1';
+cb.addEventListener('change',()=>{if(cb.checked)localStorage.setItem(k,'1');else localStorage.removeItem(k);});});
+document.querySelectorAll('details.sec').forEach(d=>{d.open=o;});
 document.getElementById('openall').addEventListener('click',()=>all(true));
 document.getElementById('closeall').addEventListener('click',()=>all(false));
 upd();
@@ -79,6 +86,33 @@ def _table(head, rows, keys=None) -> str:
                    f'aria-label="Reviewed"></td>' + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
                    for k, r in zip(keys, rows))
     return f'<table class="rvt"><caption></caption><tr>{th}</tr>{body}</table>'
+
+
+def _safe_url(u: str) -> str:
+    """Only http(s)/mailto links from email headers make it into an href."""
+    u = (u or "").strip()
+    return u if re.match(r"(?i)^(https?://|mailto:)[^\s\"'<>]+$", u) else ""
+
+
+def _site(domain: str) -> str:
+    d = _e(domain)
+    if not re.match(r"^[a-z0-9.-]+\.[a-z]{2,}$", domain or "", re.I):
+        return d
+    return f'<a href="https://{d}" target="_blank" rel="noopener noreferrer">{d}</a>'
+
+
+def _unsub(m: dict) -> str:
+    url, mailto = _safe_url(m.get("url", "")), _safe_url(m.get("mailto", ""))
+    if url:
+        tag = ' <span class="muted">one-click</span>' if m.get("one_click") else ""
+        link = (f'<a class="ub" href="{_e(url)}" target="_blank" rel="noopener noreferrer" '
+                f'referrerpolicy="no-referrer">Unsubscribe</a>{tag}')
+    elif mailto:
+        link = f'<a class="ub" href="{_e(mailto)}">Email</a>'
+    else:
+        return '<span class="muted">No link: use the footer of their email</span>'
+    return (link + f'<br><label class="ux"><input type="checkbox" class="ux" data-k="unsub:{_e(m["domain"])}"> '
+            f'Done</label>')
 
 
 def flag_id(f) -> str:
@@ -107,7 +141,7 @@ def render(summary, flags, accounts, people, sent, me: str, now: dt.datetime, li
     acc_rows = [[_sev(a["priority"]), _e(a["name"]) + f'<br><span class="muted">{_e(a["domain"])}</span>',
                  _e(a["category"]), _e(a["why"]), a["messages"], _e(a["last_seen"]),
                  "<br>".join(_e(s) for s in a["examples"])] for a in accounts]
-    list_rows = [[_e(m["name"]), _e(m["domain"]), m["recent"], _e(m["last_seen"])] for m in lists]
+    list_rows = [[_e(m["name"]), _site(m["domain"]), m["recent"], _e(m["last_seen"]), _unsub(m)] for m in lists]
     ppl_rows = [[_e(p["name"]), _e(p["address"]), p["sent_to"], p["received"], _e(p["last"])] for p in people]
     acc_keys = ["acc:" + a["domain"] for a in accounts]
     list_keys = ["list:" + m["domain"] for m in lists]
@@ -159,8 +193,11 @@ emailed yourself. Forgeries and spam are left out.</p>
 
 <details class="sec" id="sec4"><summary><h2>4. Mailing lists you might want ({len(lists)})</h2></summary>
 <p class="muted">Bulk senders with 3+ authenticated messages in the last two years and no sign of an account.
-Re-subscribe with Gmail to the ones you read; let the rest go.</p>
-{_table(["Sender", "Domain", "Msgs (2 yrs)", "Last"], list_rows, list_keys) if list_rows else "<p>None.</p>"}
+Re-subscribe with Gmail to the ones you read. <b>Unsubscribe</b> opens the sender's own unsubscribe page in a new
+tab (taken from their email's unsubscribe header); confirm there, then tick <b>Done</b>. <b>Email</b> means the
+sender only accepts an unsubscribe email: it opens your mail app. Use the ✓ box once you've decided on a list.</p>
+{_table(["Sender", "Website", "Msgs (2 yrs)", "Last", "Unsubscribe"], list_rows, list_keys) if list_rows
+ else "<p>None.</p>"}
 
 </details>
 
@@ -306,8 +343,16 @@ def save_workbook(out_dir: Path, summary, flags, accounts, people, me: str, now:
            accounts, sev_col="priority")
     _sheet(wb, "People", [("Name", "name", 24), ("Address", "address", 32), ("You sent", "sent_to", 10),
                           ("They sent", "received", 10), ("Last", "last", 12)], people)
-    _sheet(wb, "Mailing lists", [("Sender", "name", 30), ("Domain", "domain", 26), ("Msgs (2 yrs)", "recent", 12),
-                                 ("Last seen", "last_seen", 12)], list(lists))
+    ws = _sheet(wb, "Mailing lists", [("Sender", "name", 30), ("Domain", "domain", 26),
+                                      ("Msgs (2 yrs)", "recent", 12), ("Last seen", "last_seen", 12),
+                                      ("Unsubscribe link", lambda m: _safe_url(m.get("url") or m.get("mailto") or ""),
+                                       60)], list(lists))
+    link_col = ws.max_column - 1  # the column before Notes
+    for row in ws.iter_rows(min_row=2, min_col=link_col, max_col=link_col):
+        for c in row:
+            if c.value:
+                c.hyperlink = c.value
+                c.style = "Hyperlink"
     path = out_dir / "comcast_audit.xlsx"
     out_dir.mkdir(parents=True, exist_ok=True)
     wb.save(path)

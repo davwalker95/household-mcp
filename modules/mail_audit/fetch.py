@@ -8,6 +8,7 @@ import datetime as dt
 import imaplib
 import json
 import re
+from collections import defaultdict
 from email import policy
 from email.parser import BytesHeaderParser
 from email.utils import getaddresses, parsedate_to_datetime
@@ -249,3 +250,52 @@ def connect(host: str, user: str, password: str, port: int = 993):
     imap = imaplib.IMAP4_SSL(host, port, timeout=60)
     imap.login(user, password)
     return imap
+
+
+# ---- unsubscribe links for mailing lists ---------------------------------------------------------------------
+
+def parse_list_unsubscribe(value: str, post: str = "") -> dict:
+    """List-Unsubscribe (+ List-Unsubscribe-Post) -> {url, mailto, one_click}. Only https/http and mailto targets
+    are kept, so nothing else (javascript:, data:, file:) ever reaches the report."""
+    items = re.findall(r"<\s*([^<>\s]+)\s*>", value or "")
+    https = next((u for u in items if u.lower().startswith("https://")), "")
+    http = next((u for u in items if u.lower().startswith("http://")), "")
+    mailto = next((u for u in items if u.lower().startswith("mailto:")), "")
+    return {"url": https or http, "mailto": mailto,
+            "one_click": bool(https) and bool(re.search(r"List-Unsubscribe=One-Click", post or "", re.I))}
+
+
+def fetch_unsubscribe(imap, wanted: dict[str, tuple[str, int]], path: Path, log=print) -> dict:
+    """wanted: {list domain: (folder name, uid of its newest list message)}. Fetches just the two unsubscribe
+    headers of those messages (read-only, BODY.PEEK) and caches {domain: {uid, url, mailto, one_click}}."""
+    links = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    todo = {d: fu for d, fu in wanted.items() if links.get(d, {}).get("uid") != fu[1]}
+    if not todo:
+        return links
+    typ, data = imap.list()
+    raw_by_name = {f["name"]: f["raw"] for f in parse_list(data)} if typ == "OK" else {}
+    by_folder = defaultdict(dict)
+    for dom, (folder, uid) in todo.items():
+        by_folder[folder][uid] = dom
+    log(f"  fetching unsubscribe links for {len(todo)} mailing lists")
+    for folder, uid_dom in by_folder.items():
+        raw = raw_by_name.get(folder)
+        if not raw or imap.select(_quote(raw), readonly=True)[0] != "OK":
+            continue
+        uids = sorted(uid_dom)
+        for start in range(0, len(uids), CHUNK):
+            chunk = ",".join(str(u) for u in uids[start:start + CHUNK])
+            typ, resp = imap.uid("FETCH", chunk,
+                                 "(UID BODY.PEEK[HEADER.FIELDS (LIST-UNSUBSCRIBE LIST-UNSUBSCRIBE-POST)])")
+            if typ != "OK":
+                continue
+            for uid, _size, _idate, hdr in _parse_fetch(resp):
+                if uid not in uid_dom:
+                    continue
+                msg = BytesHeaderParser(policy=policy.default).parsebytes(hdr)
+                info = parse_list_unsubscribe(str(_safe_get(msg, "list-unsubscribe") or ""),
+                                              str(_safe_get(msg, "list-unsubscribe-post") or ""))
+                links[uid_dom[uid]] = {"uid": uid, **info}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(links, indent=1), encoding="utf-8")
+    return links

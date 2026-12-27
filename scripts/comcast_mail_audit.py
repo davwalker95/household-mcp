@@ -15,6 +15,7 @@ COMCAST_EMAIL and COMCAST_PASSWORD in .env.
 import argparse
 import datetime as dt
 import imaplib
+import json
 import sys
 from pathlib import Path
 
@@ -27,7 +28,9 @@ from modules.mail_audit import analyze, fetch, report  # noqa: E402
 def run(offline: bool, refresh: bool) -> int:
     out_dir = config.DATA_DIR / "mail_audit"
     cache_dir = out_dir / "cache"
+    links_path = out_dir / "unsubscribe.json"
     me = config.COMCAST_EMAIL.lower()
+    now = dt.datetime.now(dt.timezone.utc)
     if offline:
         records = fetch.load_cache(cache_dir)
         if not records:
@@ -46,15 +49,19 @@ def run(offline: bool, refresh: bool) -> int:
             return 1
         try:
             records = fetch.download(imap, cache_dir, refresh=refresh)
+            _, _, lists = analyze.build_accounts(records, me, now)
+            fetch.fetch_unsubscribe(imap, analyze.newest_list_messages(records, lists), links_path)
         finally:
             try:
                 imap.logout()
             except Exception:
                 pass
 
-    now = dt.datetime.now(dt.timezone.utc)
     flags = analyze.find_flags(records, me, now)
     accounts, people, lists = analyze.build_accounts(records, me, now)
+    links = json.loads(links_path.read_text(encoding="utf-8")) if links_path.exists() else {}
+    for m in lists:
+        m.update({k: links.get(m["domain"], {}).get(k, "") for k in ("url", "mailto", "one_click")})
     summary = analyze.summarize(records, flags, accounts, people, lists)
     sent = sorted((r for r in records if r["role"] == "sent"), key=lambda r: r.get("date", ""), reverse=True)[:50]
     page = report.render(summary, flags, accounts, people, sent, me, dt.datetime.now(), lists)

@@ -242,3 +242,38 @@ def test_grouped_flag_ids_survive_new_mail():
     first = report.flag_id(analyze.find_flags(recs, ME, NOW)[0])
     recs.append(rec("auto-confirm@amazon.com", "Your Amazon.com order #9 has shipped"))
     assert report.flag_id(analyze.find_flags(recs, ME, NOW)[0]) == first
+
+
+# ---- unsubscribe links -------------------------------------------------------------------------------------
+
+def test_parse_list_unsubscribe_keeps_only_safe_targets():
+    got = fetch.parse_list_unsubscribe("<mailto:u@list.example.com?subject=unsub>, <https://example.com/u?t=1>",
+                                       "List-Unsubscribe=One-Click")
+    assert got == {"url": "https://example.com/u?t=1", "mailto": "mailto:u@list.example.com?subject=unsub",
+                   "one_click": True}
+    assert fetch.parse_list_unsubscribe("<javascript:alert(1)>, <data:text/html,x>") == \
+        {"url": "", "mailto": "", "one_click": False}
+    assert report._safe_url('https://x.com/"><script>') == ""
+
+
+def test_unsubscribe_links_fetched_for_newest_list_message(tmp_path):
+    unsub = "List-Unsubscribe: <https://news.example.org/u/{n}>\r\nList-Unsubscribe-Post: List-Unsubscribe=One-Click\r\n"
+    old = hdr("news@daily.example.org", "Issue 1", date="Mon, 07 Dec 2026 10:00:00 -0700", extra=unsub.format(n=1))
+    new = hdr("news@daily.example.org", "Issue 2", date="Tue, 08 Dec 2026 10:00:00 -0700", extra=unsub.format(n=2))
+    third = hdr("news@daily.example.org", "Issue 0", date="Sun, 06 Dec 2026 10:00:00 -0700", extra=unsub.format(n=0))
+    imap = FakeImap({"INBOX": {1: old, 2: new, 3: third}})
+    recs = fetch.download(imap, tmp_path / "cache", log=lambda *_: None)
+    _, _, lists = analyze.build_accounts(recs, ME, NOW)
+    wanted = analyze.newest_list_messages(recs, lists)
+    assert wanted == {"example.org": ("INBOX", 2)}
+    imap.fetches.clear()
+    links = fetch.fetch_unsubscribe(imap, wanted, tmp_path / "unsub.json", log=lambda *_: None)
+    assert links["example.org"] == {"uid": 2, "url": "https://news.example.org/u/2", "mailto": "", "one_click": True}
+    imap.fetches.clear()
+    fetch.fetch_unsubscribe(imap, wanted, tmp_path / "unsub.json", log=lambda *_: None)
+    assert imap.fetches == []  # cached
+
+    lists[0].update(links["example.org"])
+    page = report.render(analyze.summarize(recs, [], [], [], lists), [], [], [], [], ME, NOW, lists)
+    assert 'href="https://news.example.org/u/2"' in page and 'rel="noopener noreferrer"' in page
+    assert 'data-k="unsub:example.org"' in page and 'href="https://example.org"' in page

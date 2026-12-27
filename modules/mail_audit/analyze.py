@@ -355,3 +355,16 @@ def summarize(records, flags, accounts, people, lists=()) -> dict:
             "flags": Counter(f["severity"] for f in flags), "accounts": len(accounts),
             "accounts_high": sum(1 for a in accounts if a["priority"] == HIGH), "people": len(people), "lists": len(lists),
             "unauthenticated": sum(1 for r in records if verified(r) == "unknown")}
+
+
+def newest_list_messages(records: list[dict], lists: list[dict]) -> dict[str, tuple[str, int]]:
+    """{list domain: (folder, uid)} of each mailing list's newest authenticated message with an unsubscribe header."""
+    want = {m["domain"] for m in lists}
+    best = {}
+    for r in records:
+        if not r.get("list_unsubscribe") or r["role"] in ("sent", "drafts", "junk") or verified(r) != "yes":
+            continue
+        org = org_domain(r["from_domain"])
+        if org in want and (org not in best or r.get("date", "") > best[org].get("date", "")):
+            best[org] = r
+    return {d: (r["folder"], r["uid"]) for d, r in best.items()}
