@@ -122,11 +122,15 @@ it, the closer the estimates get.
 ## Groceries on the Skylight
 If the [Skylight module](#skylight-calendar) is signed in, a grocery chat starts and ends there:
 
-1. **Start:** `grocery_start` reads the Skylight grocery list and to-do lists, so Claude can offer what's needed. It
-   asks before including anything from a to-do list.
-2. **Fill the cart** as usual: stage, review, approve.
+1. **Start:** `grocery_start` reads the Skylight grocery list, the next 7 days of the meal plan and the to-do lists, so
+   Claude can offer what's needed. It asks before including anything from a to-do list, and doesn't offer ingredients
+   again for meals it already shopped for.
+2. **Pick recipes:** Claude asks what day you'll make each one and remembers it (`grocery_plan_meal`,
+   `grocery_unplan_meal`). Then **fill the cart** as usual: stage, review, approve.
 3. **"Are you good to go?"** On yes, the cart's items show on the Skylight grocery list, unchecked, under **Ordered from
-   King Soopers** (`grocery_good_to_go`). Items already on the list move there instead of being listed twice.
+   King Soopers** (`grocery_good_to_go`). Items already on the list move there instead of being listed twice. Picked
+   recipes are saved, unless they're there already, and go on the meal plan. Recipes whose source doesn't allow copying
+   are saved by name only.
 4. **Next time**, Claude asks whether everything arrived, checks those items off and puts anything missing back on the
    list (`grocery_received`). If you left before step 3, it asks about that cart first; `grocery_dismiss_cart` drops one
    you abandoned.
@@ -280,11 +284,13 @@ Ask Claude what's on the family's [Skylight](https://myskylight.com) wall calend
 chores and list items.
 
 - **Reading:** `skylight_events` (including events synced from Google), `skylight_chores`, `skylight_lists`,
-  `skylight_list_items` (the default grocery list unless you name another), `skylight_family` and `skylight_status`.
+  `skylight_list_items` (the default grocery list unless you name another), `skylight_recipes`, `skylight_meals`
+  (both need Skylight Plus), `skylight_family` and `skylight_status`.
 - **Changing:** `skylight_add_list_items`, `skylight_check_list_items`, `skylight_add_event`, `skylight_add_chore`
   and `skylight_mark_chore` only return a preview, with warnings for likely duplicates and past dates.
   `skylight_confirm` then applies exactly that preview, once, after you say yes. Previews expire after 30 minutes.
-- **Deleting:** `skylight_delete_list_items`, `skylight_delete_event` and `skylight_delete_chore` work the same way.
+- **Deleting:** `skylight_delete_list_items`, `skylight_delete_event`, `skylight_delete_chore`, `skylight_delete_meal`
+  and `skylight_delete_recipe` work the same way.
   Deletes are permanent. For anything that repeats, Claude has to say whether it's one date, that date and later, or
   the whole series. Events synced from another calendar are refused.
 - **What it can't do:** edit anything, delete whole lists, people or photos, or invite people by email. `WRITES` in `client.py` lists every change

@@ -1,5 +1,6 @@
 """Turn Skylight's JSON:API responses into small rows. Pure functions, no network."""
 import datetime as dt
+import re
 from zoneinfo import ZoneInfo
 
 MAX_TEXT = 300
@@ -70,6 +71,51 @@ def chore(item: dict, names: dict[str, str], today: str) -> dict:
         "repeats": bool(a.get("recurring")), "points": a.get("reward_points"),
         "notes": (a.get("description") or "")[:MAX_TEXT],
     })
+
+
+def recipe_parts(description: str | None) -> tuple[list[str], list[str]]:
+    """(ingredients, steps) from a recipe's text. Both are empty when it isn't laid out the way the app does it."""
+    found: dict[str, list[str]] = {"ingredients": [], "instructions": []}
+    part = None
+    for line in (description or "").splitlines():
+        heading = re.fullmatch(r"\W*(ingredients|instructions)\W*", line, re.I)
+        if heading:
+            part = heading.group(1).lower()
+        elif part == "ingredients":
+            if bullet := re.match(r"\s*[-*•]\s+(.+)", line):
+                found[part].append(bullet.group(1).strip())
+        elif part and line.strip():
+            found[part].append(re.sub(r"^\s*(\d+[.)]|[-*•])\s+", "", line).strip())
+    return found["ingredients"], found["instructions"]
+
+
+def recipe(item: dict, categories: dict[str, str]) -> dict:
+    a = item["attributes"]
+    ingredients, steps = recipe_parts(a.get("description"))
+    return compact({"id": str(item["id"]), "title": a.get("summary"),
+                    "meal": next((categories.get(i) for i in _rel_ids(item, "meal_category")), None),
+                    "ingredients": ingredients, "steps": steps,
+                    "text": "" if ingredients or steps else (a.get("description") or "")[:2000]})
+
+
+def meals(body: dict, categories: dict[str, str], first: str, last: str) -> list[dict]:
+    """One row per date. A planned meal can cover several dates, and takes missing details from its recipe."""
+    known = {str(i["id"]): i["attributes"] for i in body.get("included") or [] if i.get("type") == "meal_recipe"}
+    rows = []
+    for item in body["data"]:
+        a = item["attributes"]
+        recipe_id = next(iter(_rel_ids(item, "meal_recipe")), None)
+        from_recipe = known.get(recipe_id, {})
+        ingredients = recipe_parts(a.get("description"))[0] or recipe_parts(from_recipe.get("description"))[0]
+        for day in a.get("instances") or []:
+            if first <= day <= last:
+                rows.append(compact({
+                    "id": str(item["id"]), "date": day,
+                    "meal": next((categories.get(i) for i in _rel_ids(item, "meal_category")), None),
+                    "title": a.get("summary") or from_recipe.get("summary") or "(no title)", "recipe_id": recipe_id,
+                    "ingredients": ingredients, "note": (a.get("note") or "")[:MAX_TEXT],
+                    "repeats": bool(a.get("recurring"))}))
+    return sorted(rows, key=lambda r: r["date"])
 
 
 def list_row(item: dict) -> dict:

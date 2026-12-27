@@ -26,6 +26,8 @@ class Request:
     body: dict | None
     label: str  # shown to the user
     params: dict | None = None
+    uses: tuple[str, "Request"] | None = None  # (body field, earlier request): filled with the id that one created
+    created: str | None = None
 
 
 class Pending:
@@ -199,6 +201,46 @@ def completion(row: dict, done: bool, person: dict | None) -> Request:
                    f"Mark {'done' if done else 'not done'}: {row['chore']} ({who}, {row.get('date') or 'no date'})")
 
 
+# ---------- recipes and meals ----------
+def _lines(values: list[str] | None, field: str, limit: int) -> list[str]:
+    values = values or []
+    if len(values) > 100:
+        raise ValueError(f"Too many {field} (max 100)")
+    return [" ".join(text(v, field, limit, required=True).split()) for v in values]
+
+
+def recipe_text(ingredients: list[str] | None, steps: list[str] | None) -> str | None:
+    """The layout Skylight's own app uses, so it shows properly there. shape.recipe_parts() reads it back."""
+    ingredients, steps = _lines(ingredients, "ingredients", 200), _lines(steps, "steps", 1000)
+    parts = []
+    if ingredients:
+        parts.append("Ingredients:\n" + "".join(f"- {i}\n" for i in ingredients))
+    if steps:
+        parts.append("Instructions:\n" + "".join(f"{n}. {s}\n" for n, s in enumerate(steps, 1)))
+    return "\n".join(parts) or None
+
+
+def save_recipe(title: str, description: str | None, category_id: str) -> Request:
+    note = "" if description else " (name only)"
+    return Request("POST", "meals/recipes", {"meal_category_id": category_id, "summary": title,
+                                             "description": description},
+                   f"Save recipe: {title}{note}", {"include": "meal_category"})
+
+
+def plan_meal(title: str, day: dt.date, meal: str, category_id: str, recipe: "str | Request") -> Request:
+    """recipe: the id of a saved recipe, or the save_recipe() request that comes before this one."""
+    # add_to_grocery_list stays off: only what's actually bought goes on the list, through grocery_sync.
+    body = {"meal_category_id": category_id, "add_to_grocery_list": False, "date": day.isoformat()}
+    req = Request("POST", "meals/sittings", body, f"Plan {meal.lower()} on {day:%a %b %d}: {title}",
+                  {"date_min": day.isoformat(), "date_max": (day + dt.timedelta(days=1)).isoformat(),
+                   "include": "meal_category,meal_recipe"})
+    if isinstance(recipe, Request):
+        req.uses = ("meal_recipe_id", recipe)
+    else:
+        body["meal_recipe_id"] = recipe
+    return req
+
+
 # ---------- deletes ----------
 SCOPES = {"one": "only this date", "future": "this date and every later one", "all": "the WHOLE series, past and future"}
 
@@ -230,6 +272,14 @@ def delete_event(row: dict, scope: str | None) -> Request:
     return Request("DELETE", f"calendar_events/{event_id}", None,
                    f"DELETE event: {name}, {row.get('start')}" + (f" ({SCOPES[scope]})" if scope else ""),
                    {"apply_to": scope} if scope in ("one", "future") else None)
+
+
+def delete_meal(row: dict, scope: str | None) -> Request:
+    """row is one of shape.meals()."""
+    scope = _scope(row, row["title"], scope)
+    return Request("DELETE", f"meals/sittings/{row['id']}/instances/{row['date']}", None,
+                   f"DELETE from the meal plan: {row['title']} ({row.get('meal') or 'meal'}, {row['date']})"
+                   + (f" ({SCOPES[scope]})" if scope else ""), {"apply_to": scope} if scope else None)
 
 
 def delete_chore(row: dict, scope: str | None) -> Request:

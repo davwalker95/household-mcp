@@ -455,4 +455,5 @@ async def test_tools_are_registered():
     assert names == {"skylight_status", "skylight_family", "skylight_events", "skylight_chores", "skylight_lists",
                      "skylight_list_items", "skylight_add_list_items", "skylight_check_list_items",
                      "skylight_add_event", "skylight_add_chore", "skylight_mark_chore", "skylight_confirm",
-                     "skylight_delete_list_items", "skylight_delete_event", "skylight_delete_chore"}
+                     "skylight_delete_list_items", "skylight_delete_event", "skylight_delete_chore",
+                     "skylight_recipes", "skylight_meals", "skylight_delete_meal", "skylight_delete_recipe"}

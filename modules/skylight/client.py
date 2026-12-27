@@ -10,11 +10,13 @@ API_VERSION = "2026-05-01"  # Skylight rejects old versions ("This version of Sk
 
 
 # Everything this server may change: add events, chores and list items; mark chores and list items done or not done;
-# delete one event, chore or list item at a time. Whole lists, people, photos and devices are out of reach.
+# save a recipe; put a meal on the plan; delete one event, chore, list item, recipe or meal at a time. Whole lists, people, photos and devices are out of reach.
 WRITES = [("POST", r"calendar_events"), ("POST", r"chores/create_multiple"), ("PUT", r"chores/\d+/completions"),
           ("POST", r"lists/\d+/list_items"), ("PUT", r"lists/\d+/list_items/\d+"),
           ("DELETE", r"calendar_events/\d+(-\d+)?"), ("DELETE", r"chores/\d+(-\d{4}-\d\d-\d\d)?"),
-          ("DELETE", r"lists/\d+/list_items/\d+")]
+          ("DELETE", r"lists/\d+/list_items/\d+"),
+          ("POST", r"meals/recipes"), ("POST", r"meals/sittings"), ("DELETE", r"meals/recipes/\d+"),
+          ("DELETE", r"meals/sittings/\d+/instances/\d{4}-\d\d-\d\d")]
 
 
 def _reason(r: httpx.Response) -> str:
@@ -35,11 +37,16 @@ class SkylightClient:
     async def get(self, path: str, params: dict | None = None):
         return self._json(await self._request("GET", path, params=params))
 
-    async def write(self, method: str, path: str, body: dict | None = None, params: dict | None = None) -> None:
-        """Send one allowed change under the calendar. Never retried, so nothing can be added twice."""
+    async def write(self, method: str, path: str, body: dict | None = None, params: dict | None = None) -> str | None:
+        """Send one allowed change under the calendar. Never retried, so nothing can be added twice.
+        Returns the id of what was created or changed, when Skylight gives one."""
         if not any(method == m and re.fullmatch(p, path) for m, p in WRITES):
             raise SkylightError("That change isn't allowed by this server.")
-        await self._request(method, f"/api/frames/{await self.frame_id()}/{path}", json=body, params=params)
+        r = await self._request(method, f"/api/frames/{await self.frame_id()}/{path}", json=body, params=params)
+        try:
+            return str(r.json()["data"]["id"])
+        except (ValueError, KeyError, TypeError):  # deletes answer with nothing, some adds with a list
+            return None
 
     async def _request(self, method: str, path: str, **kw) -> httpx.Response:
         maybe = "" if method == "GET" else " The change may or may not have gone through: check before trying again."
