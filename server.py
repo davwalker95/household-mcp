@@ -9,16 +9,17 @@ from starlette.responses import PlainTextResponse
 
 import config
 from auth_provider import SCOPE, OwnerOAuthProvider
-from modules import espn_ff, formula_watch, garmin, grocery_sync, kroger, skylight, spotify_mix
+from modules import espn_ff, formula_watch, garmin, grocery_sync, kroger, recipes, skylight, spotify_mix
 
 logging.basicConfig(level=logging.INFO, stream=sys.stderr, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 
-MODULES = [kroger, espn_ff, garmin, formula_watch, spotify_mix, skylight, grocery_sync]
+MODULES = [kroger, espn_ff, garmin, formula_watch, spotify_mix, skylight, grocery_sync, recipes]
 INSTRUCTIONS = (
     "Household helper. kroger_* tools search King Soopers products and add them to the user's cart. "
     "Cart adds are not orders; the user checks out in the King Soopers app. "
     "START EVERY grocery, recipe or meal-planning chat with grocery_start, unprompted, and follow its next_steps: it reads "
     "the family's Skylight. For each recipe the user picks, ask what day they plan to make it, then grocery_plan_meal. "
+    "For dinner ideas use recipes_get_weekly and choose the best 5 yourself. "
     "After kroger_commit_basket, call grocery_good_to_go and ask \"Are you good to go?\"; that yes approves "
     "skylight_confirm. If Skylight has a problem, say so and carry on. "
     "ADDING TO THE CART IS ALWAYS TWO STEPS: kroger_stage_list builds a draft (nothing is added), you show the "

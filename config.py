@@ -69,3 +69,7 @@ SKYLIGHT_EMAIL = os.environ.get("SKYLIGHT_EMAIL", "").strip()
 SKYLIGHT_PASSWORD = os.environ.get("SKYLIGHT_PASSWORD", "")
 SKYLIGHT_FRAME_ID = os.environ.get("SKYLIGHT_FRAME_ID", "").strip()
 SKYLIGHT_TZ = os.environ.get("SKYLIGHT_TZ") or "America/Denver"
+
+# Recipes: Spoonacular API key (free plan), and the time zone that decides when a new week starts
+SPOONACULAR_API_KEY = os.environ.get("SPOONACULAR_API_KEY", "").strip()
+HOUSEHOLD_TZ = os.environ.get("HOUSEHOLD_TZ") or GARMIN_TZ

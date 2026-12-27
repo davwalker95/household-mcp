@@ -8,8 +8,9 @@ import pytest
 import respx
 
 import config
-from modules import grocery_sync, kroger, skylight
+from modules import grocery_sync, kroger, recipes, skylight
 from modules.grocery_sync import HEADING
+from modules.recipes import sources, store
 from modules.skylight.auth import BASE_URL
 from modules.skylight.client import SkylightClient
 from storage import db
@@ -128,7 +129,7 @@ def home(tmp_path, monkeypatch):
 def tools(home):
     from mcp.server.mcpserver import MCPServer
     m = MCPServer("t")
-    for module in (kroger, skylight, grocery_sync):
+    for module in (kroger, skylight, grocery_sync, recipes):
         module.register(m)
 
     async def call(name, /, **args):
@@ -346,3 +347,63 @@ async def test_reading_and_deleting_recipes_and_meals(tools, home):
     p = await tools("skylight_delete_recipe", recipe="Taco Night")
     await tools("skylight_confirm", change_id=p["change_id"])
     assert [r["summary"] for r in home.recipes.values()] == ["Notes only"]
+
+
+# ---------- picks from the weekly suggestions ----------
+async def test_mealdb_suggestion_is_saved_in_full_and_rests(tools, home):
+    long_step = "Stir well. " * 150
+    with respx.mock(base_url=sources.MEALDB_BASE) as api:
+        api.get("/lookup.php").respond(json={"meals": [{
+            "idMeal": "52", "strMeal": "Pork Stew", "strIngredient1": "Pork", "strMeasure1": "1 lb",
+            "strInstructions": "Brown it.\r\n" + long_step}]})
+        out = await tools("grocery_plan_meal", title="stew", days=[day(1)], recipe_id="themealdb:52")
+    assert out["remembered"] == "Pork Stew" and "saved_as" not in out
+    assert store.resting() == set()  # not a pick until it's on Skylight
+    p = await tools("grocery_good_to_go")
+    await tools("skylight_confirm", change_id=p["change_id"])
+    text = next(iter(home.recipes.values()))["description"]
+    assert text.startswith("Ingredients:\n- 1 lb Pork\n\nInstructions:\n1. Brown it.\n2. Stir well.")
+    assert text.count("Stir well.") == 150 and store.resting() == {"themealdb:52"}
+    assert [c["choice"] for c in store.choices()] == ["picked"]
+
+
+async def test_spoonacular_suggestion_is_name_only_even_if_details_are_passed(tools, home):
+    store.save_list("2026-W01", "k", [{"id": "spoonacular:7", "title": "Lemon Chicken"}])
+    out = await tools("grocery_plan_meal", title="x", days=[day(1)], recipe_id="spoonacular:7",
+                      ingredients=["SECRET-INGREDIENT"], steps=["SECRET-STEP"])
+    assert out["remembered"] == "Lemon Chicken" and "name only" in out["saved_as"]
+    waiting = (await tools("grocery_start"))["recipes_not_on_skylight"]
+    assert waiting[0]["recipe_id"] == "spoonacular:7"
+    p = await tools("grocery_good_to_go")
+    await tools("skylight_confirm", change_id=p["change_id"])
+    assert next(iter(home.recipes.values())) == {"summary": "Lemon Chicken", "description": None}
+    with db.connect() as c:
+        assert "SECRET" not in "\n".join(c.iterdump())
+
+
+async def test_bad_or_unavailable_suggestions(tools, home):
+    for bad in ("other:3", "themealdb:1,2"):
+        assert "Unknown recipe_id" in await tools("grocery_plan_meal", title="x", days=[day(1)], recipe_id=bad)
+    with respx.mock(base_url=sources.MEALDB_BASE) as api:
+        api.get("/lookup.php").respond(500)
+        assert "try again" in await tools("grocery_plan_meal", title="x", days=[day(1)], recipe_id="themealdb:9")
+    assert (await tools("grocery_start"))["recipes_not_on_skylight"] == []
+
+
+async def test_staples_are_offered_at_the_start(tools, home):
+    await tools("recipes_update_staples", save=[{"item": "eggs"}])
+    out = await tools("grocery_start")
+    assert out["weekly_staples"] == ["eggs"] and any("weekly_staples" in x for x in out["next_steps"])
+
+
+def test_planned_meals_from_the_first_release_gain_the_new_column(tmp_path):
+    import sqlite3
+    old = sqlite3.connect(tmp_path / "old.db")
+    old.execute("CREATE TABLE planned_meals (id INTEGER PRIMARY KEY, ts TEXT, title TEXT, meal TEXT, days TEXT, "
+                "description TEXT, status TEXT)")
+    old.execute("INSERT INTO planned_meals(title, status) VALUES ('Chili', 'waiting')")
+    old.commit()
+    old.close()
+    with db.connect(tmp_path / "old.db") as c:
+        assert dict(c.execute("SELECT title, recipe_id FROM planned_meals").fetchone()) == {
+            "title": "Chili", "recipe_id": None}
