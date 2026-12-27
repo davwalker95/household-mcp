@@ -14,10 +14,12 @@ if it's down, groceries work as before.
 """
 import datetime as dt
 import json
+import textwrap
 
-from modules import skylight
+from modules import recipes, skylight
 from modules.kroger import ledger, staging
 from modules.kroger.preferences import normalise
+from modules.recipes import groceries, sources, store
 from modules.skylight import changes, shape
 from modules.skylight.auth import SkylightError
 from modules.skylight.changes import Request
@@ -78,12 +80,32 @@ def _forget_waiting(title: str) -> int:
     return len(ids)
 
 
-def _mark_listed(ids: list[int]) -> None:
-    with db.connect() as c:
-        c.executemany("UPDATE planned_meals SET status='listed' WHERE id=?", [(i,) for i in ids])
+def _mark_listed(picked: list[dict]) -> None:
+    """Also records each pick, so the weekly suggestions don't bring it back too soon."""
+    for p in picked:
+        with db.connect() as c:
+            changed = c.execute("UPDATE planned_meals SET status='listed' WHERE id=? AND status='waiting'",
+                                (p["id"],)).rowcount
+        if changed:
+            store.record_choice(p["recipe_id"], p["title"], "picked", None)
 
 
-def plan_meal(title: str, days: list[str], meal: str, ingredients: list[str] | None, steps: list[str] | None) -> dict:
+async def _suggested(recipe_id: str, title: str) -> tuple[str, list[str] | None, list[str] | None]:
+    """(title, ingredients, steps) for a recipe from recipes_get_weekly, holding to what its source lets us keep."""
+    if recipe_id.startswith("spoonacular:"):  # its terms allow storing only the name, whatever we were given
+        return store.known_title(recipe_id) or title, None, None
+    try:
+        found = await recipes.lookup(recipe_id)
+    except sources.SourceError as e:
+        raise ValueError(f"Couldn't get that recipe ({e}); try again") from None
+    if not found:
+        raise ValueError(f"Unknown recipe_id {recipe_id!r}; use one from recipes_get_weekly, or leave it out")
+    return (found["title"], [f"{i['quantity']} {i['name']}".strip()[:200] for i in found["ingredients"]],
+            [part for step in found["steps"] for part in textwrap.wrap(step, 1000)])
+
+
+def plan_meal(title: str, days: list[str], meal: str, ingredients: list[str] | None, steps: list[str] | None,
+              recipe_id: str | None = None) -> dict:
     title = " ".join(changes.text(title, "title", 200, required=True).split())
     dates = sorted({skylight._date(d.strip() or "?", skylight.today()) for d in days})
     if not dates:
@@ -98,10 +120,11 @@ def plan_meal(title: str, days: list[str], meal: str, ingredients: list[str] | N
     description = changes.recipe_text(ingredients, steps)
     replaced = _forget_waiting(title)
     with db.connect() as c:
-        c.execute("INSERT INTO planned_meals(title, meal, days, description) VALUES (?,?,?,?)",
-                  (title, meal, json.dumps([d.isoformat() for d in dates]), description))
+        c.execute("INSERT INTO planned_meals(title, meal, days, description, recipe_id) VALUES (?,?,?,?,?)",
+                  (title, meal, json.dumps([d.isoformat() for d in dates]), description, recipe_id))
     return {"remembered": title, "meal": meal, "days": [f"{d:%a %b %d}" for d in dates],
             **({"replaced_earlier_plan": True} if replaced else {}),
+            **({} if description else {"saved_as": "name only, unless a recipe with this name is already on Skylight"}),
             "next_step": "Not on Skylight yet; grocery_good_to_go adds it. Find out which ingredients they already have, "
                          "and stage only what's missing."}
 
@@ -179,8 +202,10 @@ async def start() -> dict:
             out.update(await _meal_plan())
         except (SkylightError, ValueError) as e:  # meals need Skylight Plus; the list doesn't
             out["meal_plan_problem"] = str(e)
-    out["recipes_not_on_skylight"] = [{"title": p["title"], "meal": p["meal"], "days": p["days"]}
+    out["recipes_not_on_skylight"] = [{"title": p["title"], "meal": p["meal"], "days": p["days"],
+                                       **({"recipe_id": p["recipe_id"]} if p["recipe_id"] else {})}
                                       for p in _picked("waiting")]
+    out["weekly_staples"] = [i["item"] for i in groceries.staples()]
     out["carts_not_on_skylight"] = [{"basket_id": b, "date": day, "items": [ln["item"] for ln in lines]}
                                     for b, day, lines in _unlisted()]
     out["already_in_cart"] = [i["item_text"] for i in ledger.current()["items"]]
@@ -200,8 +225,11 @@ async def start() -> dict:
     if out.get("planned_meals"):
         steps.append("For planned_meals, ask which ingredients they still need, except already_shopped_for ones: those "
                      "were bought in an earlier run.")
-    steps.append("Ask if they want any recipes this week. For EACH one they pick, ask what day they plan to make it, then "
-                 "call grocery_plan_meal.")
+    if out["weekly_staples"]:
+        steps.append("Ask which weekly_staples they want this time.")
+    steps.append("Ask if they want any recipes this week: from saved_recipes, their own, or new ideas from "
+                 "recipes_get_weekly (read recipes_grocery_context first for what's probably at home). For EACH one they "
+                 "pick, ask what day they plan to make it, then call grocery_plan_meal.")
     out["next_steps"] = steps
     return out
 
@@ -243,7 +271,7 @@ async def good_to_go() -> dict:
 
     def done() -> None:
         _record([b for b, _, _ in carts], "listed", todo)
-        _mark_listed([p["id"] for p in picked])
+        _mark_listed(picked)
     if not moves and not adds and not meal_changes:
         done()
         return {"status": "Already on Skylight; nothing to add", **({"warnings": warnings} if warnings else {})}
@@ -307,7 +335,7 @@ def register(mcp) -> None:
 
     @mcp.tool()
     async def grocery_plan_meal(title: str, days: list[str], meal: str = "Dinner", ingredients: list[str] | None = None,
-                                steps: list[str] | None = None) -> str:
+                                steps: list[str] | None = None, recipe_id: str | None = None) -> str:
         """Call for EACH recipe the user picks, after asking what day they plan to make it. Remembers it here;
         grocery_good_to_go puts it on Skylight. Calling again with the same title replaces the earlier days.
 
@@ -318,8 +346,13 @@ def register(mcp) -> None:
             ingredients: With amounts, one per entry. LEAVE OUT ingredients and steps for recipes from Spoonacular or
                 any other source that doesn't allow copying: only the name is saved
             steps: One per entry, in your own words, without numbering
+            recipe_id: For a recipe from recipes_get_weekly, its id. The server then fills in whatever its source
+                allows, so leave out ingredients and steps
         """
         async def run() -> dict:
+            if recipe_id:
+                name, parts, method = await _suggested(recipe_id.strip(), title)
+                return plan_meal(name, days, meal, parts, method, recipe_id.strip())
             return plan_meal(title, days, meal, ingredients, steps)
         return await skylight._run(run())
 

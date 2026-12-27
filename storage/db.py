@@ -85,6 +85,35 @@ CREATE TABLE IF NOT EXISTS unit_weights (
     lb_per_unit  REAL NOT NULL,
     samples      INTEGER NOT NULL DEFAULT 1
 );
+-- Recipes: id, title and image only (Spoonacular's terms allow storing nothing else).
+CREATE TABLE IF NOT EXISTS recipe_lists (
+    ts           TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+    week         TEXT NOT NULL,
+    filters_key  TEXT NOT NULL,
+    recipe_id    TEXT NOT NULL,
+    title        TEXT NOT NULL,
+    image        TEXT,
+    position     INTEGER  -- NULL once a refresh replaced this list
+);
+CREATE TABLE IF NOT EXISTS recipe_choices (
+    ts           TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+    recipe_id    TEXT,    -- NULL for recipes the user brought themselves
+    title        TEXT NOT NULL,
+    choice       TEXT NOT NULL CHECK (choice IN ('picked', 'cooked', 'skipped')),
+    note         TEXT
+);
+CREATE TABLE IF NOT EXISTS recipe_cache (  -- TheMealDB only
+    recipe_id    TEXT PRIMARY KEY,
+    ts           TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+    data         TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS weekly_staples (
+    item_name    TEXT PRIMARY KEY,
+    item         TEXT NOT NULL,
+    quantity     REAL NOT NULL DEFAULT 1,
+    unit         TEXT,
+    note         TEXT
+);
 """
 
 # Columns added after the first release: (table, column, ddl). Existing rows default to cleared=1 so the
@@ -93,6 +122,7 @@ MIGRATIONS = [
     ("add_history", "basket_id", "TEXT"),
     ("add_history", "est_line_total", "REAL"),
     ("add_history", "cleared", "INTEGER NOT NULL DEFAULT 1"),
+    ("planned_meals", "recipe_id", "TEXT"),
 ]
 
 

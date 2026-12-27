@@ -1,7 +1,7 @@
 # household-mcp
 
 A personal [MCP](https://modelcontextprotocol.io) server that lets Claude handle everyday chores for you, from your
-phone or computer. It is one server made of **three separate products**, each with its own set of tools:
+phone or computer. It is one server made of **several separate products**, each with its own set of tools:
 
 | | Product | What it does | Status |
 |---|---|---|---|
@@ -153,6 +153,30 @@ search terms are trimmed to Kroger's 8-word limit, and the server was built and 
 # Other modules
 
 These share the server but are secondary to the grocery workflow.
+
+## Weekly recipes
+Ask "what should we have for dinner this week?" before the weekly order. The server fetches candidate
+dinners (6, or about 20 with the optional Spoonacular key); Claude picks the top 5 in chat (so you change the criteria by talking), then stages the missing ingredients
+through the normal King Soopers review and approval steps. Each pick goes on the
+[Skylight meal plan](#groceries-on-the-skylight) for the day you choose. TheMealDB recipes are saved there in full;
+Spoonacular ones by name only, which the server enforces.
+
+| Tool | Purpose |
+|---|---|
+| `recipes_get_weekly` | This week's candidates, unranked, with optional ingredient, time and protein filters |
+| `recipes_get_details` | Full ingredients and steps for the ones you pick |
+| `recipes_record_choice` | Remembers picked, cooked or skipped, with your notes |
+| `recipes_grocery_context` | Weekly staples, what's in the cart, and what's probably still at home |
+| `recipes_update_staples` | Edits your standing weekly list (never touches the cart) |
+
+- **Sources** are a list in `modules/recipes/sources.py`: [Spoonacular](https://spoonacular.com/food-api)
+  (optional, off without a free key in `SPOONACULAR_API_KEY`; 50 points a day) and [TheMealDB](https://www.themealdb.com) (no key;
+  it has no cook times, servings or nutrition, so time and protein limits don't apply to it). Reddit needs approval for any API use, and most recipe sites forbid
+  scraping or AI use, so they are left out. Paste in a recipe you found elsewhere and the cart flow works the same.
+- **Weekly list:** kept from Monday to Sunday. Spoonacular's terms allow storing only a recipe's id, title and image,
+  so its details are fetched again on each call; never cache them. TheMealDB recipes are cached.
+- **No repeats:** recipes rest 3 weeks after being shown, 6 after being picked and 12 after being skipped.
+- **At home** is a guess from what was added through this server and typical shelf life, so Claude asks when it matters.
 
 ## ESPN Fantasy Football (read-only)
 Ask Claude about your ESPN fantasy football league in plain English and get answers based on your real league data.
@@ -337,7 +361,7 @@ name and URL there.
 - **Endpoint auth:** single-owner OAuth 2.1 (`auth_provider.py`). Claude registers via DCR, only
   `https://claude.ai/api/mcp/auth_callback` is an allowed redirect, and you approve on `/login` with `OWNER_PASSWORD`.
   Tokens are hashed in SQLite; refresh tokens rotate; 5 bad passwords lock login for 15 minutes.
-- **Secrets** (`fly secrets set`): `KROGER_CLIENT_ID`, `KROGER_CLIENT_SECRET`, `KROGER_ZIP`, `TOKEN_ENCRYPTION_KEY`, `OWNER_PASSWORD`, for private ESPN leagues `ESPN_S2` and `SWID`, and optionally `GARMIN_EMAIL` / `GARMIN_PASSWORD` (fallback login only).
+- **Secrets** (`fly secrets set`): `KROGER_CLIENT_ID`, `KROGER_CLIENT_SECRET`, `KROGER_ZIP`, `TOKEN_ENCRYPTION_KEY`, `OWNER_PASSWORD`, optionally `SPOONACULAR_API_KEY` for more recipes, for private ESPN leagues `ESPN_S2` and `SWID`, and optionally `GARMIN_EMAIL` / `GARMIN_PASSWORD` (fallback login only).
   Non-secret config (`PUBLIC_URL`, `KROGER_REDIRECT_URI`) lives in `fly.toml`.
 - **Deploy:** `bash scripts/fly.sh deploy --ha=false --yes` (see the deploy token section). Run `uv run pytest` first.
 - **Kroger app registration** must list both `http://localhost:8000/callback` and `https://<your-app>.fly.dev/callback`.
